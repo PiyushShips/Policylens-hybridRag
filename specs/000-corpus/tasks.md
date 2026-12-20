@@ -1,13 +1,13 @@
 # 000-corpus: tasks
 
-**Status:** Draft, awaiting approval
+**Status:** Approved 2026-12-20
 **Plan:** `plan.md`
 
 Build in order. Stop after each task and wait for the user. "All checks" means the pytest suite in `tests/corpus/`.
 
 ## Foundations
 
-- [ ] **T1. Set up the project and make a sample PDF in each layout**
+- [x] **T1. Set up the project and make a sample PDF in each layout**
   - **Do:** add `pyproject.toml` (Python 3.13), `.gitignore`, `render.py` and three layouts. Render one placeholder document, which isn't a real policy, in each layout. Keep short tables on one page and fix the extra table column.
   - **Covers:** R5, R6, R7, R16
   - **Test:** in all three PDFs, every page has selectable text, a header, a footer and a page number. The title details and synthetic label are present. `pymupdf4llm` returns every section heading and a table with the right rows and columns. The user agrees the layouts look different.

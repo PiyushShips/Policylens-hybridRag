@@ -37,3 +37,6 @@ uploads/
 .DS_Store
 .vscode/
 .idea/
+
+# GSA PDFs stay out of git until cleared for publishing (000-corpus, R15)
+data/gsa/*.pdf

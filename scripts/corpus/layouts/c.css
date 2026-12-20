@@ -1,0 +1,10 @@
+/* C: compact, green accents, colored band, four-column details grid */
+body { margin: 0; font-family: sans-serif; font-size: 9pt; line-height: 1.25; }
+p { margin: 0; }
+ul, ol { margin-top: 0; margin-bottom: 0; }
+h1 { margin-top: 8pt; margin-bottom: 4pt; font-size: 17pt; color: #1e5b45; }
+h2 { margin-top: 8pt; margin-bottom: 4pt; font-size: 11pt; color: #1e5b45; }
+h3 { margin-top: 8pt; margin-bottom: 4pt; font-size: 9.5pt; color: #1e5b45; }
+table { border-collapse: collapse; width: 100%; }
+th { border: 1px solid #1e5b45; padding: 3px; text-align: left; background-color: #e3efe9; }
+td { border: 1px solid #1e5b45; padding: 3px; text-align: left; }

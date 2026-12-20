@@ -1,0 +1,10 @@
+/* A: modern sans, left-aligned title, two-column details table */
+body { margin: 0; font-family: sans-serif; font-size: 10pt; line-height: 1.35; }
+p { margin: 0; }
+ul, ol { margin-top: 0; margin-bottom: 0; }
+h1 { margin-top: 8pt; margin-bottom: 4pt; font-size: 21pt; color: #17365d; }
+h2 { margin-top: 8pt; margin-bottom: 4pt; font-size: 13pt; color: #17365d; }
+h3 { margin-top: 8pt; margin-bottom: 4pt; font-size: 11pt; }
+table { border-collapse: collapse; width: 100%; }
+th { border: 1px solid #555555; padding: 4px; text-align: left; background-color: #dce6f1; }
+td { border: 1px solid #555555; padding: 4px; text-align: left; }

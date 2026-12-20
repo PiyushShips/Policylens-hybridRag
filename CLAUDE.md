@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-Planning. No app code yet. Current feature: `000-corpus`, spec approved 2026-12-20, plan not started.
+Building `000-corpus`. Spec, plan and tasks approved 2026-12-20. Progress is in `specs/000-corpus/tasks.md`.
 
 ## Working rules
 
@@ -37,7 +37,10 @@ Planning. No app code yet. Current feature: `000-corpus`, spec approved 2026-12-
 
 ## Commands
 
-None yet. Add each command here once it exists and has been run successfully.
+- `uv sync`: install everything (Python 3.13)
+- `uv run pytest`: run all tests
+
+Add each new command here once it exists and has been run successfully.
 
 ## Skills
 

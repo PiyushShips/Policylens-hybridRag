@@ -1,6 +1,6 @@
 # 000-corpus: plan
 
-**Status:** Draft, awaiting approval
+**Status:** Approved 2026-12-20
 **Spec:** `spec.md`, approved 2026-12-20
 
 ## Approach
