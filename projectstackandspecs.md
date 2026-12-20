@@ -70,9 +70,9 @@ Limits checked 2026-12-19. Recheck before deploying.
 
 ## 1.4 Documents
 
-About 50 documents and 680 pages in total. The two sets are indexed, tested and reported separately.
+About 50 documents and 560 pages in total. The two sets are indexed, tested and reported separately.
 
-### Set 1: fictional company (40 documents, about 240 pages, to be written)
+### Set 1: fictional company (40 documents, about 120 pages; changed from 240 on 2026-12-20)
 
 Used in the live demo. The policies say "the Company" and never name one.
 

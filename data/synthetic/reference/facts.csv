@@ -1,0 +1,324 @@
+rule_id,policy_id,section,topic,rule,value,applies_to
+HR-01-R01,HR-01,3.1,annual-leave-entitlement,Annual leave each year in the UK,25 days,UK
+HR-01-R02,HR-01,3.2,annual-leave-entitlement,Annual leave each year in India,21 days,India
+HR-01-R03,HR-01,3.4,long-service-leave,Extra leave each year after 5 years' service,3 extra days,all
+HR-01-R04,HR-01,4.1,leave-request-notice,Notice needed for leave of up to 5 days,10 working days,all
+HR-01-R05,HR-01,4.4,leave-request-reply,Time a manager has to answer a leave request,3 working days,manager
+HR-01-R06,HR-01,5.1,leave-carry-over,Unused leave that can be carried over,5 days,all
+HR-01-R07,HR-01,5.2,leave-carry-over,Unused leave that can be carried over in India,10 days,India
+HR-01-R08,HR-01,5.3,leave-carry-over-deadline,Date by which carried-over leave must be used,31 March,all
+HR-01-R09,HR-01,6.1,leave-purchase,Extra leave that can be bought each year,5 days,all
+HR-01-R10,HR-01,4.2,long-leave-notice,Notice needed for leave of more than 5 days,30 calendar days,all
+HR-01-R11,HR-01,5.1,leave-carry-over-approval,Whether carrying leave over needs approval,don't need approval,all
+HR-02-R01,HR-02,3.1,sickness-reporting-time,When to report sickness on the first day,10:00,all
+HR-02-R02,HR-02,3.2,sickness-reporting-time,When shift workers report sickness,2 hours before the shift starts,shift worker
+HR-02-R03,HR-02,4.1,medical-certificate,Absence after which a medical certificate is needed,7 calendar days,all
+HR-02-R04,HR-02,4.2,medical-certificate,Absence after which a medical certificate is needed in India,3 calendar days,India
+HR-02-R05,HR-02,5.1,sick-pay,Full sick pay in any 12 months,12 weeks,all
+HR-02-R06,HR-02,5.2,sick-pay,Full sick pay during probation,2 weeks,new starter
+HR-02-R07,HR-02,6.1,return-to-work-meeting,When the return-to-work conversation happens,3 working days,manager
+HR-02-R08,HR-02,7.1,long-term-sickness,Absence that counts as long-term,4 weeks,all
+HR-02-R09,HR-02,4.5,leave-illness-certificate,When illness during leave needs a certificate,same rules apply,all
+HR-03-R01,HR-03,3.1,parental-service,Service needed for enhanced parental pay,6 months,all
+HR-03-R02,HR-03,4.1,birth-parent-leave,Fully paid leave for the birth parent,26 weeks,all
+HR-03-R03,HR-03,5.1,partner-leave,Fully paid leave for the other parent,6 weeks,all
+HR-03-R04,HR-03,6.1,adoption-leave,Fully paid leave for the main adopter,26 weeks,all
+HR-03-R05,HR-03,7.1,parental-leave-notice,Notice before parental leave starts,12 weeks,all
+HR-03-R06,HR-03,8.1,keeping-in-touch-days,Optional paid days worked during leave,10 days,all
+HR-03-R07,HR-03,9.1,parental-phased-return,Length of the phased return on full pay,4 weeks,all
+HR-04-R01,HR-04,3.1,remote-days,Remote working days allowed,3 days a week,all
+HR-04-R02,HR-04,3.2,remote-days,Remote working days allowed for interns,1 day a week,intern
+HR-04-R03,HR-04,3.4,remote-new-starter,Period before a new starter can work remotely,first 4 weeks,new starter
+HR-04-R04,HR-04,4.2,remote-request-reply,Time to decide a remote work request,10 working days,manager
+HR-04-R05,HR-04,5.1,core-hours,Core hours,10:00 to 16:00,all
+HR-04-R06,HR-04,6.1,home-office-allowance,Home office allowance in the UK,GBP 250,UK
+HR-04-R07,HR-04,6.2,home-office-allowance,Home office allowance in India,"INR 20,000",India
+HR-04-R08,HR-04,4.4,remote-review,When a remote work pattern is reviewed,after 3 months and then once a year,all
+HR-04-R09,HR-04,5.3,remote-camera,When cameras must be on,it is your choice,all
+HR-04-R10,HR-04,5.5,remote-technical-problem,What to do if home working fails,agree whether to travel,all
+HR-04-R11,HR-04,6.5,home-office-items,Who keeps items bought with the allowance,keep the items,all
+HR-04-R12,HR-04,8.3,home-printing,Printing at home,avoid printing at home,all
+HR-04-R13,HR-04,9.2,remote-end-notice,Notice to end a remote work arrangement,2 weeks' notice,manager
+HR-05-R01,HR-05,3.1,working-abroad-limit,Working days abroad each calendar year,20 working days,all
+HR-05-R02,HR-05,3.2,working-abroad-consecutive,Longest single period abroad,10 working days in a row,all
+HR-05-R03,HR-05,3.3,working-abroad-contractors,Whether contractors may work abroad under this policy,may not,contractor
+HR-05-R04,HR-05,4.1,working-abroad-notice,Notice for a request to work abroad,30 calendar days,all
+HR-05-R05,HR-05,4.3,working-abroad-approval,Who gives final approval,Head of People,all
+HR-05-R06,HR-05,5.1,working-abroad-device,Device that must be used abroad,Company laptop,all
+HR-06-R01,HR-06,3.1,weekly-hours,Standard weekly hours in the UK,37.5 hours,UK
+HR-06-R02,HR-06,3.2,weekly-hours,Standard weekly hours in India,40 hours,India
+HR-06-R03,HR-06,4.1,core-hours,Core hours,10:00 to 16:00,all
+HR-06-R04,HR-06,5.2,overtime-rate,Standard overtime rate,1.5 times,all
+HR-06-R05,HR-06,5.3,overtime-rate-sunday,Overtime rate on Sundays and public holidays,2 times,all
+HR-06-R06,HR-06,5.4,overtime-senior,Whether directors and executives receive overtime pay,not paid for overtime,director
+HR-06-R07,HR-06,6.1,on-call-allowance,On-call allowance in the UK,GBP 30 a night,UK
+HR-06-R08,HR-06,6.2,on-call-allowance,On-call allowance in India,"INR 1,500 a night",India
+HR-06-R09,HR-06,7.1,daily-rest,Rest between working days,11 hours,all
+HR-07-R01,HR-07,4.1,gift-limit,Highest value of a gift that can be accepted,GBP 50,all
+HR-07-R02,HR-07,4.2,gift-limit,Highest value of business hospitality for sales employees,GBP 100,sales employee
+HR-07-R03,HR-07,4.4,gift-register,Time to record a gift,5 working days,all
+HR-07-R04,HR-07,5.2,conflict-declaration,Time to declare a conflict of interest,10 working days,all
+HR-07-R05,HR-07,5.4,annual-declaration,When the yearly declaration is completed,every January,all
+HR-07-R06,HR-07,8.1,media-contact,Who handles media questions,Head of Legal and Compliance,all
+HR-07-R07,HR-07,9.1,speak-up-channel,Confidential way to report a concern,Lanternline,all
+HR-08-R01,HR-08,5.1,harassment-acknowledgement,Time to acknowledge a report,2 working days,all
+HR-08-R02,HR-08,5.3,harassment-manager-report,Time for a manager to pass on a report,1 working day,manager
+HR-08-R03,HR-08,6.2,harassment-investigation,Target time to finish an investigation,30 calendar days,all
+HR-08-R04,HR-08,6.5,harassment-outcome,Time to send the outcome after the investigation,5 working days,all
+HR-08-R05,HR-08,7.1,appeal-window,Time to appeal,10 working days,all
+HR-08-R06,HR-08,8.1,harassment-training,How often anti-harassment training is repeated,every 12 months,all
+HR-09-R01,HR-09,4.3,suspension-review,How often a suspension is reviewed,every 10 working days,all
+HR-09-R02,HR-09,5.1,hearing-notice,Notice of a disciplinary hearing,5 working days,all
+HR-09-R03,HR-09,6.1,first-warning-period,Time a first written warning stays active,6 months,all
+HR-09-R04,HR-09,6.2,final-warning-period,Time a final written warning stays active,12 months,all
+HR-09-R05,HR-09,7.1,discipline-probation,Process used for new starters in probation,one meeting,new starter
+HR-09-R06,HR-09,8.1,appeal-window,Time to appeal,10 working days,all
+HR-09-R07,HR-09,7.1,hearing-notice,Notice of the single meeting for new starters,2 working days,new starter
+HR-10-R01,HR-10,3.2,grievance-deadline,Time to raise a formal grievance,3 months,all
+HR-10-R02,HR-10,4.1,grievance-acknowledgement,Time to acknowledge a grievance,3 working days,all
+HR-10-R03,HR-10,4.2,grievance-meeting,Time to hold the grievance meeting,10 working days,all
+HR-10-R04,HR-10,4.4,grievance-outcome,Time to send the decision after the meeting,5 working days,all
+HR-10-R05,HR-10,5.1,appeal-window,Time to appeal,10 working days,all
+HR-11-R01,HR-11,3.1,review-months,Months when reviews take place,June and December,all
+HR-11-R02,HR-11,3.3,review-probation,Whether new starters in probation join the review cycle,do not take part,new starter
+HR-11-R03,HR-11,4.1,self-review,When the self-review is due before the meeting,5 working days,all
+HR-11-R04,HR-11,5.1,rating-scale,Number of performance ratings,four ratings,all
+HR-11-R05,HR-11,6.2,improvement-plan,Length of an improvement plan,60 calendar days,all
+HR-11-R06,HR-11,7.1,rating-challenge,Time to challenge a rating,10 working days,all
+HR-12-R01,HR-12,3.1,pay-date,Pay date in the UK,28th,UK
+HR-12-R02,HR-12,3.2,pay-date,Pay date in India,last working day,India
+HR-12-R03,HR-12,4.1,pay-review,When pay is reviewed,April,all
+HR-12-R04,HR-12,5.1,bonus-limit,Highest yearly bonus,10% of basic salary,all
+HR-12-R05,HR-12,5.2,bonus-limit,Highest yearly bonus for directors,20% of basic salary,director
+HR-12-R06,HR-12,5.3,bonus-sales,What sales employees receive in place of the bonus,commission,sales employee
+HR-12-R07,HR-12,5.5,bonus-start-date,Latest start date to qualify for that year's bonus,1 October,all
+HR-13-R01,HR-13,3.1,expense-deadline,Time to submit a claim,30 calendar days,all
+HR-13-R02,HR-13,3.3,receipt-threshold,Spend above which a receipt is needed,GBP 10,all
+HR-13-R03,HR-13,3.5,expense-payment,Time to pay an approved claim,10 working days,all
+HR-13-R04,HR-13,4.1,expense-preapproval,Spend that needs approval in advance,GBP 500,all
+HR-13-R05,HR-13,5.1,flight-class,Standard class of air travel,economy,all
+HR-13-R06,HR-13,5.2,flight-class,Flight length at which executives may fly business class,8 hours,executive
+HR-13-R07,HR-13,6.1,hotel-limit,Hotel limit in the UK,GBP 140 a night,UK
+HR-13-R08,HR-13,6.2,hotel-limit,Hotel limit in India,"INR 8,000 a night",India
+HR-13-R09,HR-13,7.1,meal-limit,Daily meal limit in the UK,GBP 35 a day,UK
+HR-13-R10,HR-13,7.2,meal-limit,Daily meal limit in India,"INR 2,000 a day",India
+HR-13-R11,HR-13,8.1,mileage-rate,Mileage rate in the UK,GBP 0.40 a mile,UK
+HR-13-R12,HR-13,2.1,expense-contractors,Whether contractors may claim expenses,only if their contract says so,contractor
+HR-13-R13,HR-13,3.3,receipt-threshold-india,Spend above which a receipt is needed in India,"INR 1,000",India
+HR-13-R14,HR-13,4.1,expense-preapproval-india,Spend that needs approval in advance in India,"INR 50,000",India
+HR-13-R15,HR-13,4.3,travel-booking,How to book travel,Use the Company's travel booking service,all
+HR-13-R16,HR-13,6.3,hotel-above-limit,Who can agree a hotel above the limit,ask your manager,all
+HR-13-R17,HR-13,7.4,alcohol,When alcohol can be claimed,part of a meal with a customer,all
+HR-14-R01,HR-14,3.1,training-budget,Yearly training budget in the UK,GBP 800,UK
+HR-14-R02,HR-14,3.2,training-budget,Yearly training budget in India,"INR 50,000",India
+HR-14-R03,HR-14,3.3,training-budget-intern,Yearly training budget for UK interns,GBP 200,intern
+HR-14-R04,HR-14,4.1,study-leave,Paid study leave each year,5 days,all
+HR-14-R05,HR-14,5.1,security-training-new,Time for new starters to finish security training,30 calendar days,new starter
+HR-14-R06,HR-14,5.2,security-training-repeat,How often security training is repeated,every 12 months,all
+HR-14-R07,HR-14,6.1,training-repayment,Period after a costly course when leavers repay part of it,12 months,all
+HR-15-R01,HR-15,3.1,internal-advert,Time a role is advertised internally first,5 working days,all
+HR-15-R02,HR-15,4.2,interview-panel,Smallest interview panel,two people,all
+HR-15-R03,HR-15,5.1,referral-bonus,Referral bonus in the UK,"GBP 1,000",UK
+HR-15-R04,HR-15,5.2,referral-bonus,Referral bonus in India,"INR 60,000",India
+HR-15-R05,HR-15,5.3,referral-payment,Service the new colleague completes before the bonus is paid,6 months,all
+HR-15-R06,HR-15,5.4,referral-own-team,Whether managers can claim for their own team,cannot claim,manager
+HR-15-R07,HR-15,7.1,candidate-records,Time unsuccessful candidates' records are kept,6 months,all
+HR-16-R01,HR-16,3.1,probation-length,Length of probation,6 months,all
+HR-16-R02,HR-16,3.2,probation-length,Length of probation for directors,9 months,director
+HR-16-R03,HR-16,3.4,probation-extension,Longest extension of probation,3 months,all
+HR-16-R04,HR-16,4.1,probation-reviews,Months when probation reviews happen,"months 1, 3 and 5",new starter
+HR-16-R05,HR-16,5.2,security-training-new,Time for new starters to finish security training,30 calendar days,new starter
+HR-16-R06,HR-16,6.1,probation-notice,Notice period during probation,1 week,new starter
+HR-17-R01,HR-17,3.1,outside-work-approval,When approval is needed,before starting,all
+HR-17-R02,HR-17,3.2,outside-work-limit,Most hours of outside work,10 hours a week,all
+HR-17-R03,HR-17,3.3,outside-work-reply,Time to answer a request,10 working days,manager
+HR-17-R04,HR-17,3.4,outside-work-renewal,How long an approval lasts,12 months,all
+HR-17-R05,HR-17,4.1,outside-work-competitor,Whether employees may work for a competitor,never approved,all
+HR-18-R01,HR-18,3.1,notice-period,Standard notice period in the UK,1 month,UK
+HR-18-R02,HR-18,3.2,notice-period,Standard notice period in India,2 months,India
+HR-18-R03,HR-18,3.3,notice-period-director,Notice period for directors and executives,3 months,director
+HR-18-R04,HR-18,3.4,probation-notice,Notice period during probation,1 week,new starter
+HR-18-R05,HR-18,4.1,equipment-return,When equipment is returned,last working day,all
+HR-18-R06,HR-18,4.2,equipment-return-remote,Time for remote leavers to send equipment back,5 working days,all
+HR-18-R07,HR-18,5.1,leaver-access,When system access ends,18:00 on the last working day,all
+HR-18-R08,HR-18,7.1,reference-content,What a reference contains,job title and dates of employment,all
+IT-01-R01,IT-01,5.1,classification-levels,The four information levels,"Public, Internal, Confidential and Restricted",all
+IT-01-R02,IT-01,6.3,laptop-screen-lock,Time before a Company computer locks itself,5 minutes,all
+IT-01-R03,IT-01,8.2,critical-updates,Time to install critical security updates,7 calendar days,all
+IT-01-R04,IT-01,10.1,incident-reporting-time,Time to report a suspected incident,1 hour,all
+IT-01-R05,IT-01,11.2,security-training-repeat,How often security training is repeated,every 12 months,all
+IT-01-R06,IT-01,12.2,security-exception,Longest period for a security exception,6 months,all
+IT-01-R07,IT-01,13.1,security-policy-review,How often this policy is reviewed,every 12 months,all
+IT-02-R01,IT-02,3.1,personal-use,When personal use is allowed,during breaks,all
+IT-02-R02,IT-02,3.2,personal-use,Whether contractors may use Company systems personally,not allowed any personal use,contractor
+IT-02-R03,IT-02,4.2,removable-storage,Whether USB storage works on Company computers,blocked,all
+IT-02-R04,IT-02,5.1,personal-email-use,Whether Company email can be used for personal accounts,must not,all
+IT-02-R05,IT-02,6.2,web-log-retention,Time web activity records are kept,90 calendar days,all
+IT-02-R06,IT-02,6.4,monitoring-approval,Who must approve a review of one person's activity,Head of Legal and Compliance,all
+IT-03-R01,IT-03,3.1,password-length,Shortest password,14 characters,all
+IT-03-R02,IT-03,3.2,password-length,Shortest password for system administrators,20 characters,system administrator
+IT-03-R03,IT-03,3.4,password-expiry,When a password must be changed,only when there is a sign,all
+IT-03-R04,IT-03,3.5,password-reuse,Previous passwords that can't be reused,last 10 passwords,all
+IT-03-R05,IT-03,4.1,mfa-scope,Where multi-factor authentication is needed,every Company system,all
+IT-03-R06,IT-03,4.3,mfa-sms,Whether text message codes can be used,not accepted,all
+IT-03-R07,IT-03,5.1,account-lockout,Failed attempts before an account locks,6 failed attempts,all
+IT-03-R08,IT-03,5.2,account-lockout-time,Time an account stays locked,30 minutes,all
+IT-03-R09,IT-03,3.3,password-mix,"Whether symbols, numbers and capitals are required",no requirement,all
+IT-03-R10,IT-03,5.4,temporary-password,Time a temporary password works,24 hours,all
+IT-03-R11,IT-03,6.1,password-manager,Where the password manager comes from,installed on your Company laptop,all
+IT-03-R12,IT-03,6.3,shared-password-change,When a team password is changed,whenever someone leaves the team,all
+IT-03-R13,IT-03,7.1,password-exposed,How fast an exposed password is changed,straight away,all
+IT-04-R01,IT-04,4.2,access-request-time,Time to decide an access request,2 working days,all
+IT-04-R02,IT-04,5.1,access-review,How often standard access is reviewed,every 6 months,all
+IT-04-R03,IT-04,5.2,access-review,How often administrator access is reviewed,every 3 months,system administrator
+IT-04-R04,IT-04,6.1,contractor-access,Longest period before contractor access expires,90 calendar days,contractor
+IT-04-R05,IT-04,6.3,dormant-account,Time without use before an account is disabled,45 calendar days,all
+IT-04-R06,IT-04,7.1,mover-access,Time to remove old access after a job change,5 working days,all
+IT-04-R07,IT-04,7.2,leaver-access,When system access ends,18:00 on the last working day,all
+IT-04-R08,IT-04,8.2,emergency-access,Longest period for emergency access,24 hours,all
+IT-05-R01,IT-05,3.2,public-wifi,Condition for using public wifi,only with the VPN,all
+IT-05-R02,IT-05,4.1,vpn-session,Longest VPN session,10 hours,all
+IT-05-R03,IT-05,4.2,vpn-session,Longest VPN session for on-call engineers,14 hours,on-call engineer
+IT-05-R04,IT-05,4.3,vpn-idle,Idle time before the VPN disconnects,30 minutes,all
+IT-05-R05,IT-05,5.1,vpn-devices,Devices that may connect to the VPN,Company laptops only,all
+IT-05-R06,IT-05,6.1,vpn-abroad,Approval needed to connect from outside the UK and India,Working Abroad Policy,all
+IT-06-R01,IT-06,3.1,byod-devices,Personal devices that may be used,phones and tablets only,all
+IT-06-R02,IT-06,3.2,byod-contractors,Whether contractors may use personal devices,may not,contractor
+IT-06-R03,IT-06,3.3,byod-limit,Number of personal devices each person can register,2 devices,all
+IT-06-R04,IT-06,4.1,byod-apps,Company services available on a personal device,email and calendar,all
+IT-06-R05,IT-06,5.1,byod-screen-lock,Time before a personal device locks,2 minutes,all
+IT-06-R06,IT-06,5.3,byod-updates,Time to install system updates,14 calendar days,all
+IT-06-R07,IT-06,6.1,byod-loss,Time to report a lost personal device,1 hour,all
+IT-06-R08,IT-06,4.2,byod-files,Whether Company files can be opened on a personal device,not available,all
+IT-06-R09,IT-06,5.1,byod-code,Shortest device code,6 digits,all
+IT-06-R10,IT-06,6.2,byod-erase,What is erased after a loss,erase the managed area,all
+IT-06-R11,IT-06,6.4,byod-leaving,How Company information is removed when someone leaves,managed area is erased,all
+IT-07-R01,IT-07,3.1,laptop-replacement,How often laptops are replaced,every 4 years,all
+IT-07-R02,IT-07,4.1,laptop-screen-lock,Time before a Company computer locks itself,5 minutes,all
+IT-07-R03,IT-07,4.2,critical-updates,Time to install critical security updates,7 calendar days,all
+IT-07-R04,IT-07,4.4,laptop-admin-rights,Who may have administrator rights,system administrators,system administrator
+IT-07-R05,IT-07,5.1,laptop-loss,Time to report a lost laptop,1 hour,all
+IT-07-R06,IT-07,5.2,laptop-theft-police,Time to report a theft to the police,24 hours,all
+IT-08-R01,IT-08,3.1,classification-levels,The four information levels,"Public, Internal, Confidential and Restricted",all
+IT-08-R02,IT-08,3.2,default-classification,Level for information with no label,Internal,all
+IT-08-R03,IT-08,5.2,restricted-sharing,How Restricted information may be sent outside the Company,encrypted,all
+IT-08-R04,IT-08,5.4,restricted-printing,Whether Restricted information may be printed,must not be printed,all
+IT-08-R05,IT-08,5.5,restricted-printing,Who may print Restricted contracts,Legal and Compliance,all
+IT-08-R06,IT-08,7.1,classification-review,How often owners review labels,every 12 months,all
+IT-09-R01,IT-09,4.1,payroll-records,Time payroll records are kept,7 years,all
+IT-09-R02,IT-09,4.2,personnel-records,Time personnel files are kept after leaving in the UK,6 years,UK
+IT-09-R03,IT-09,4.3,personnel-records,Time personnel files are kept after leaving in India,8 years,India
+IT-09-R04,IT-09,4.4,candidate-records,Time unsuccessful candidates' records are kept,6 months,all
+IT-09-R05,IT-09,5.1,email-retention,Time emails are kept,2 years,all
+IT-09-R06,IT-09,5.2,security-log-retention,Time security logs are kept,12 months,all
+IT-09-R07,IT-09,5.3,web-log-retention,Time web activity records are kept,90 calendar days,all
+IT-09-R08,IT-09,5.4,cctv-retention,Time camera recordings are kept,30 calendar days,all
+IT-10-R01,IT-10,3.1,disk-encryption,Encryption on Company laptops,full-disk encryption,all
+IT-10-R02,IT-10,3.3,encryption-in-transit,Oldest protocol allowed for data in transit,TLS 1.2,all
+IT-10-R03,IT-10,4.1,key-rotation,How often encryption keys are replaced,every 12 months,all
+IT-10-R04,IT-10,4.2,key-access,People needed to recover a master key,two people,system administrator
+IT-10-R05,IT-10,4.4,key-loss,Time to report a lost or exposed key,1 hour,all
+IT-11-R01,IT-11,3.1,incident-reporting-time,Time to report a suspected incident,1 hour,all
+IT-11-R02,IT-11,3.2,incident-channel,Where to report an incident,Fernlight,all
+IT-11-R03,IT-11,4.2,critical-response,Time to respond to a critical incident,15 minutes,on-call engineer
+IT-11-R04,IT-11,4.3,high-response,Time to respond to a high incident,2 hours,all
+IT-11-R05,IT-11,5.3,legal-notification,Time to tell the Head of Legal and Compliance about exposed personal data,24 hours,all
+IT-11-R06,IT-11,7.1,incident-review,Time to hold the review after a critical incident,10 working days,all
+IT-12-R01,IT-12,3.1,email-forwarding,Whether email can be forwarded automatically outside,not allowed,all
+IT-12-R02,IT-12,3.3,attachment-limit,Largest attachment,20 MB,all
+IT-12-R03,IT-12,4.1,phishing-report,How to report a suspicious email,Report button,all
+IT-12-R04,IT-12,5.1,phishing-test,How often phishing tests are sent,every 3 months,all
+IT-12-R05,IT-12,5.3,phishing-training,Time to finish extra training after two failed tests,10 working days,all
+IT-12-R06,IT-12,6.1,bank-detail-change,How a change of bank details is checked,phone call,all
+IT-13-R01,IT-13,3.1,software-source,Where approved software is installed from,software catalogue,all
+IT-13-R02,IT-13,3.3,software-request,Time to decide a software request,5 working days,all
+IT-13-R03,IT-13,4.1,software-exception,"Who may install tools that aren't in the catalogue, for testing",system administrators,system administrator
+IT-13-R04,IT-13,4.3,browser-extensions,Whether browser extensions need approval,need the same approval,all
+IT-13-R05,IT-13,5.1,software-removal,Time to remove unapproved software,2 working days,all
+IT-14-R01,IT-14,3.2,service-review,Time to review a new cloud service or AI tool,15 working days,all
+IT-14-R02,IT-14,4.1,cloud-location,Where Company data is stored,UK or India,all
+IT-14-R03,IT-14,4.3,cloud-restricted,Who approves storing Restricted information in the cloud,Head of Information Security,all
+IT-14-R04,IT-14,5.1,cloud-trial,Longest free trial,30 calendar days,all
+IT-14-R05,IT-14,6.1,cloud-service-review,How often approved services are reviewed,every 12 months,all
+IT-15-R01,IT-15,3.2,service-review,Time to review a new cloud service or AI tool,15 working days,all
+IT-15-R02,IT-15,4.1,ai-allowed-data,Information that may be entered in approved AI tools,Public and Internal,all
+IT-15-R03,IT-15,4.2,ai-allowed-data,Who may use Confidential information in the approved legal AI tool,Legal and Compliance,all
+IT-15-R04,IT-15,5.1,ai-human-check,Who is responsible for checking AI output,person who uses an AI tool,all
+IT-15-R05,IT-15,6.1,ai-disclosure,When customers are told about AI,before the conversation starts,all
+IT-15-R06,IT-15,7.2,ai-recording,What is needed before an AI tool records a meeting,everyone agrees,all
+IT-16-R01,IT-16,3.1,vendor-assessment,When a vendor is assessed,before a contract is signed,all
+IT-16-R02,IT-16,3.4,vendor-short-form,Contract value below which a short questionnaire is enough,"GBP 5,000",all
+IT-16-R03,IT-16,4.1,vendor-review,How often high-risk vendors are reviewed,every 12 months,all
+IT-16-R04,IT-16,4.2,vendor-review-low,How often low-risk vendors are reviewed,every 3 years,all
+IT-16-R05,IT-16,5.2,vendor-incident,Time for a vendor to tell the Company about an incident,24 hours,all
+IT-16-R06,IT-16,6.2,vendor-data-deletion,Time for a vendor to delete Company data at the end,30 calendar days,all
+IT-17-R01,IT-17,3.1,backup-frequency,How often systems are backed up,every day,all
+IT-17-R02,IT-17,3.2,backup-retention,Time backups are kept,35 calendar days,all
+IT-17-R03,IT-17,4.1,restore-critical,Target time to restore critical systems,4 hours,all
+IT-17-R04,IT-17,4.2,restore-standard,Target time to restore other systems,2 working days,all
+IT-17-R05,IT-17,5.1,restore-test,How often restores are tested,every 6 months,all
+IT-17-R06,IT-17,6.1,local-files,Whether files saved only on a laptop are backed up,not backed up,all
+HR-01-OLD-R01,HR-01-OLD,3.1,annual-leave-entitlement,Annual leave each year in the UK,22 days,UK
+HR-01-OLD-R02,HR-01-OLD,3.2,annual-leave-entitlement,Annual leave each year in India,18 days,India
+HR-01-OLD-R03,HR-01-OLD,4.1,leave-request-notice,Notice needed for leave of up to 5 days,15 working days,all
+HR-01-OLD-R04,HR-01-OLD,4.3,leave-request-reply,Time a manager has to answer a leave request,5 working days,manager
+HR-01-OLD-R05,HR-01-OLD,5.1,leave-carry-over,Unused leave that can be carried over,3 days,all
+HR-01-OLD-R06,HR-01-OLD,5.2,leave-carry-over-deadline,Date by which carried-over leave must be used,31 January,all
+HR-01-OLD-R07,HR-01-OLD,4.2,long-leave-notice,Notice needed for leave of more than 5 days,60 calendar days,all
+HR-01-OLD-R08,HR-01-OLD,5.1,leave-carry-over-approval,Whether carrying leave over needs approval,approval of their manager,all
+HR-01-OLD-R09,HR-01-OLD,5.3,leave-carry-over,Unused leave that can be carried over in India,same limit,India
+HR-01-OLD-R10,HR-01-OLD,5.5,leave-purchase,Extra leave that can be bought each year,not able to buy,all
+HR-01-OLD-R11,HR-01-OLD,3.6,long-service-leave,Extra leave each year after 5 years' service,no additional entitlement,all
+HR-01-OLD-R12,HR-01-OLD,6.2,leave-illness-certificate,When illness during leave needs a certificate,every request,all
+HR-04-OLD-R01,HR-04-OLD,3.1,remote-days,Remote working days allowed,2 days a week,all
+HR-04-OLD-R02,HR-04-OLD,3.3,remote-new-starter,Period before a new starter can work remotely,first 3 months,new starter
+HR-04-OLD-R03,HR-04-OLD,4.2,remote-request-reply,Time to decide a remote work request,15 working days,manager
+HR-04-OLD-R04,HR-04-OLD,5.1,core-hours,Core hours,09:30 to 16:30,all
+HR-04-OLD-R05,HR-04-OLD,6.1,home-office-allowance,Home office allowance in the UK,GBP 150,UK
+HR-04-OLD-R06,HR-04-OLD,2.2,remote-days,Remote working days allowed for interns,not eligible,intern
+HR-04-OLD-R07,HR-04-OLD,4.3,remote-review,When a remote work pattern is reviewed,lasts for 12 months,all
+HR-04-OLD-R08,HR-04-OLD,5.2,remote-camera,When cameras must be on,during all meetings,all
+HR-04-OLD-R09,HR-04-OLD,5.3,remote-technical-problem,What to do if home working fails,travel to the office or take annual leave,all
+HR-04-OLD-R10,HR-04-OLD,6.2,home-office-allowance,Home office allowance in India,no separate allowance,India
+HR-04-OLD-R11,HR-04-OLD,6.3,home-office-items,Who keeps items bought with the allowance,must be returned,all
+HR-04-OLD-R12,HR-04-OLD,8.3,home-printing,Printing at home,must not be printed at home,all
+HR-04-OLD-R13,HR-04-OLD,9.1,remote-end-notice,Notice to end a remote work arrangement,4 weeks' notice,manager
+HR-13-OLD-R01,HR-13-OLD,3.1,expense-deadline,Time to submit a claim,60 calendar days,all
+HR-13-OLD-R02,HR-13-OLD,3.2,receipt-threshold,Spend above which a receipt is needed,GBP 25,all
+HR-13-OLD-R03,HR-13-OLD,4.1,expense-preapproval,Spend that needs approval in advance,GBP 300,all
+HR-13-OLD-R04,HR-13-OLD,6.1,hotel-limit,Hotel limit in the UK,GBP 120 a night,UK
+HR-13-OLD-R05,HR-13-OLD,6.2,hotel-limit,Hotel limit in India,"INR 6,500 a night",India
+HR-13-OLD-R06,HR-13-OLD,7.1,meal-limit,Daily meal limit in the UK,GBP 30 a day,UK
+HR-13-OLD-R07,HR-13-OLD,2.2,expense-contractors,Whether contractors may claim expenses,may not claim,contractor
+HR-13-OLD-R08,HR-13-OLD,3.2,receipt-threshold-india,Spend above which a receipt is needed in India,"INR 2,500",India
+HR-13-OLD-R09,HR-13-OLD,3.4,expense-payment,Time to pay an approved claim,next monthly salary,all
+HR-13-OLD-R10,HR-13-OLD,4.1,expense-preapproval-india,Spend that needs approval in advance in India,"INR 30,000",India
+HR-13-OLD-R11,HR-13-OLD,4.3,travel-booking,How to book travel,may book their own travel,all
+HR-13-OLD-R12,HR-13-OLD,5.1,flight-class,Flight length at which executives may fly business class,6 hours,executive
+HR-13-OLD-R13,HR-13-OLD,5.3,mileage-rate,Mileage rate in the UK,GBP 0.35 a mile,UK
+HR-13-OLD-R14,HR-13-OLD,6.3,hotel-above-limit,Who can agree a hotel above the limit,agreed by a director,all
+HR-13-OLD-R15,HR-13-OLD,7.2,meal-limit,Daily meal limit in India,"INR 1,500 a day",India
+HR-13-OLD-R16,HR-13-OLD,7.3,alcohol,When alcohol can be claimed,not reimbursed in any circumstances,all
+IT-03-OLD-R01,IT-03-OLD,3.1,password-length,Shortest password,10 characters,all
+IT-03-OLD-R02,IT-03-OLD,3.3,password-expiry,When a password must be changed,every 90 days,all
+IT-03-OLD-R03,IT-03-OLD,3.4,password-reuse,Previous passwords that can't be reused,last 5 passwords,all
+IT-03-OLD-R04,IT-03-OLD,4.1,mfa-scope,Where multi-factor authentication is needed,only for the VPN,all
+IT-03-OLD-R05,IT-03-OLD,4.2,mfa-sms,Whether text message codes can be used,accepted,all
+IT-03-OLD-R06,IT-03-OLD,5.1,account-lockout,Failed attempts before an account locks,10 failed attempts,all
+IT-03-OLD-R07,IT-03-OLD,3.2,password-mix,"Whether symbols, numbers and capitals are required",must include a capital letter,all
+IT-03-OLD-R08,IT-03-OLD,3.6,password-length,Shortest password for system administrators,same standard,system administrator
+IT-03-OLD-R09,IT-03-OLD,5.2,account-lockout-time,Time an account stays locked,opened by the service desk,all
+IT-03-OLD-R10,IT-03-OLD,5.3,temporary-password,Time a temporary password works,48 hours,all
+IT-03-OLD-R11,IT-03-OLD,6.2,password-manager,Where the password manager comes from,not supplied by the Company,all
+IT-03-OLD-R12,IT-03-OLD,6.3,password-exposed,How fast an exposed password is changed,on the same day,all
+IT-03-OLD-R13,IT-03-OLD,6.4,shared-password-change,When a team password is changed,every 90 days,all
+IT-06-OLD-R01,IT-06-OLD,3.1,byod-devices,Personal devices that may be used,"phones, tablets and laptops",all
+IT-06-OLD-R02,IT-06-OLD,3.3,byod-limit,Number of personal devices each person can register,3 devices,all
+IT-06-OLD-R03,IT-06-OLD,5.1,byod-screen-lock,Time before a personal device locks,5 minutes,all
+IT-06-OLD-R04,IT-06-OLD,5.2,byod-updates,Time to install system updates,30 calendar days,all
+IT-06-OLD-R05,IT-06-OLD,6.1,byod-loss,Time to report a lost personal device,24 hours,all
+IT-06-OLD-R06,IT-06-OLD,2.1,byod-contractors,Whether contractors may use personal devices,"employees, interns and contractors",contractor
+IT-06-OLD-R07,IT-06-OLD,4.2,byod-files,Whether Company files can be opened on a personal device,open documents,all
+IT-06-OLD-R08,IT-06-OLD,5.3,byod-code,Shortest device code,4 digits,all
+IT-06-OLD-R09,IT-06-OLD,6.2,byod-erase,What is erased after a loss,erase the whole device,all
+IT-06-OLD-R10,IT-06-OLD,8.1,byod-leaving,How Company information is removed when someone leaves,users must remove,all

@@ -1,6 +1,6 @@
 # 000-corpus: policy documents
 
-**Status:** Approved 2026-12-20
+**Status:** Approved 2026-12-20. Complete 2026-12-20
 **Depends on:** nothing
 **Used by:** 001-ingestion, 002-test-set and every later spec
 
@@ -46,7 +46,7 @@ Check: all seven are present in every PDF. Each superseded policy names the vers
 
 **R6. Policies vary in length and layout.**
 Check:
-- Each PDF is 2–25 pages, and Set 1 totals 200–280 pages (proposed range around the plan's 240).
+- Each PDF is 2–25 pages, and Set 1 totals 100–150 pages (changed from 200–280 on 2026-12-20, see decision 4).
 - There are at least 3 visibly different layouts (proposed).
 - At least 10 policies contain a table, 8 have an appendix and 20 refer to another policy by name (proposed).
 - Every PDF has a header, a footer and page numbers.
@@ -106,14 +106,16 @@ Check: every PDF and the `data/synthetic/` readme include "Synthetic policies fo
 Approved by the user on 2026-12-20.
 
 1. **Countries:** the Company operates in the UK and India.
-2. **Writing:** Claude drafts the policies from the approved fact sheet, in batches of about 5. The user reviews each batch before the next one starts.
+2. **Writing:** Claude drafts the policies from the approved fact sheet, in batches of about 5. The user reviews each batch before the next one starts. *Changed 2026-12-20:* the user asked for this work to be finished without stopping, so Claude runs T3-T18 in one go and the user reviews the profile, fact sheet and policies together at the end (T19). Nothing is marked as approved by the user before then.
 3. **Proposed numbers:** the numbers marked "proposed" apply for now and are reviewed after the first batch. Any change is made here first.
+4. **Length, 2026-12-20:** the user chose about 120 pages for Set 1 in place of 240. The first policy covered its subject fully in 3 pages, against a planned 7, so the longer target would have needed padding.
+5. **Proposed numbers, 2026-12-20:** the user accepted the remaining proposed numbers as they are, and accepted the finished set.
 
 ## Done when
 
-- [ ] The company profile and fact sheet are approved
-- [ ] All 40 policies exist as PDFs and match the fact sheet
-- [ ] Every planted conflict, exception and gap is listed
-- [ ] All 10 GSA documents are saved, with sources, dates and checksums
-- [ ] Both metrics meet their targets
-- [ ] The user has reviewed the finished set
+- [x] The company profile and fact sheet are approved
+- [x] All 40 policies exist as PDFs and match the fact sheet
+- [x] Every planted conflict, exception and gap is listed
+- [x] All 10 GSA documents are saved, with sources, dates and checksums
+- [x] Both metrics meet their targets
+- [x] The user has reviewed the finished set

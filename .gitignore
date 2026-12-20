@@ -38,5 +38,6 @@ uploads/
 .vscode/
 .idea/
 
-# GSA PDFs stay out of git until cleared for publishing (000-corpus, R15)
-data/gsa/*.pdf
+# GSA PDFs that aren't cleared for publishing (000-corpus, R15; see data/gsa/sources.csv)
+data/gsa/gsa-access-control.pdf
+data/gsa/gsa-identification-authentication.pdf

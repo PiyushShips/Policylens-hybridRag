@@ -5,7 +5,7 @@
 
 ## Approach
 
-Facts come first, documents second. We agree the company profile, then a fact sheet holding every key rule, then the list of planted cases. Claude writes each policy from those facts as a simple HTML file. A small script turns each file into a PDF using PyMuPDF, which is already in the stack. A second script reads the finished PDFs and checks them against the fact sheet, because the PDFs are what the app will index. Policies are written in 8 batches of 5, and the user reviews each batch before the next starts. The GSA documents are a separate, smaller job: download, record and check.
+Facts come first, documents second. We agree the company profile, then a fact sheet holding every key rule, then the list of planted cases. Claude writes each policy from those facts as a simple HTML file. A small script turns each file into a PDF using PyMuPDF, which is already in the stack. A second script reads the finished PDFs and checks them against the fact sheet, because the PDFs are what the app will index. Policies are written in 8 batches of 5 and checked after each batch. The user reviews everything together at the end (spec decision 2, changed 2026-12-20). The GSA documents are a separate, smaller job: download, record and check.
 
 ## What was tested before planning
 
@@ -107,7 +107,7 @@ The values above are examples, not decided rules.
 | A value is present but in the wrong sentence | Each batch's rules are read in context, as well as searched for |
 | A "gap" is answered in different words | Search the terms, then read the closest sections (T17) |
 | GSA has replaced or moved a file | T2 downloads everything near the start and records any page count difference |
-| User review becomes the bottleneck: about 240 pages | Batches of 5, each with a short summary of its rules and planted cases |
+| User review becomes the bottleneck: about 120 pages | Batches of 5, each with a short summary of its rules and planted cases |
 
 ## Coverage
 

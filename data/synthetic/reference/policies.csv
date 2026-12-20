@@ -1,0 +1,41 @@
+policy_id,title,set_group,version,effective_date,status,owner,replaced_by,layout,target_pages,batch
+HR-01,Annual Leave Policy,hr,3.0,2026-01-01,current,Head of People,,a,4,1
+HR-02,Sick Leave Policy,hr,2.1,2025-09-01,current,Head of People,,b,3,2
+HR-03,Parental Leave Policy,hr,2.0,2026-04-01,current,Head of People,,b,4,2
+HR-04,Remote Work Policy,hr,3.0,2026-02-01,current,Head of People,,c,3,3
+HR-05,Working Abroad Policy,hr,1.2,2025-11-01,current,Head of People,,a,2,3
+HR-06,Working Hours and Overtime Policy,hr,2.0,2025-07-01,current,Head of People,,a,3,2
+HR-07,Code of Conduct,hr,4.0,2026-01-01,current,Head of Legal and Compliance,,b,6,5
+HR-08,Anti-Harassment Policy,hr,2.2,2025-10-01,current,Head of People,,b,4,5
+HR-09,Discipline Policy,hr,2.0,2025-06-01,current,Head of People,,a,4,5
+HR-10,Grievances Policy,hr,2.0,2025-06-01,current,Head of People,,c,2,5
+HR-11,Performance Reviews Policy,hr,3.1,2026-03-01,current,Head of People,,a,4,6
+HR-12,Pay and Bonuses Policy,hr,2.0,2026-04-01,current,Head of People,,b,4,6
+HR-13,Expenses and Travel Policy,hr,4.0,2026-01-01,current,Head of Finance,,c,4,2
+HR-14,Training and Development Policy,hr,1.3,2025-08-01,current,Head of People,,a,2,6
+HR-15,Recruitment and Referrals Policy,hr,2.0,2025-12-01,current,Head of People,,b,3,6
+HR-16,Probation and Onboarding Policy,hr,2.1,2025-09-01,current,Head of People,,c,2,6
+HR-17,Outside Work Policy,hr,1.1,2025-05-01,current,Head of Legal and Compliance,,c,2,5
+HR-18,Leaving the Company Policy,hr,2.0,2026-02-01,current,Head of People,,a,3,8
+IT-01,Information Security Policy,it,5.0,2026-01-15,current,Head of Information Security,,b,10,1
+IT-02,Acceptable Use Policy,it,3.0,2026-01-15,current,Head of Information Security,,a,4,4
+IT-03,Passwords and Multi-Factor Authentication Policy,it,4.0,2026-03-01,current,Head of Information Security,,c,2,1
+IT-04,Access Control Policy,it,3.2,2025-11-15,current,Head of Information Security,,b,4,4
+IT-05,VPN and Remote Access Policy,it,2.0,2025-10-15,current,Head of Technology,,c,2,3
+IT-06,Personal Devices Policy,it,3.0,2026-02-15,current,Head of Information Security,,a,2,4
+IT-07,Company Laptops Policy,it,2.1,2025-08-15,current,Head of Technology,,a,2,3
+IT-08,Data Classification Policy,it,2.0,2026-01-15,current,Head of Information Security,,a,4,7
+IT-09,Data Retention Policy,it,2.0,2025-12-15,current,Head of Legal and Compliance,,b,4,7
+IT-10,Encryption Policy,it,1.4,2025-09-15,current,Head of Information Security,,c,2,7
+IT-11,Incident Reporting Policy,it,3.0,2026-04-15,current,Head of Information Security,,b,4,7
+IT-12,Email and Phishing Policy,it,2.0,2025-07-15,current,Head of Information Security,,a,2,7
+IT-13,Software Installation Policy,it,2.0,2025-10-15,current,Head of Technology,,c,2,4
+IT-14,Cloud Services Policy,it,1.2,2025-11-15,current,Head of Technology,,a,2,8
+IT-15,AI Tools Policy,it,1.1,2026-05-01,current,Head of Information Security,,b,2,8
+IT-16,Vendor Security Policy,it,2.0,2025-12-15,current,Head of Information Security,,b,4,8
+IT-17,Backup and Recovery Policy,it,2.3,2025-08-15,current,Head of Technology,,c,2,8
+HR-01-OLD,Annual Leave Policy,superseded,2.0,2023-01-01,superseded,Head of People,HR-01,b,2,1
+HR-04-OLD,Remote Work Policy,superseded,2.0,2023-06-01,superseded,Head of People,HR-04,a,2,3
+HR-13-OLD,Expenses and Travel Policy,superseded,3.0,2023-04-01,superseded,Head of Finance,HR-13,a,2,2
+IT-03-OLD,Passwords and Multi-Factor Authentication Policy,superseded,3.0,2023-09-01,superseded,Head of Information Security,IT-03,b,2,1
+IT-06-OLD,Personal Devices Policy,superseded,2.0,2023-05-15,superseded,Head of Information Security,IT-06,b,2,4

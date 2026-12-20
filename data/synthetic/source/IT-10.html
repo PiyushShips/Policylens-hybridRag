@@ -1,0 +1,43 @@
+<h2>1. Purpose</h2>
+<p>1.1 Encryption turns information into a form that only someone with the right key can read. If a laptop is stolen or a message is intercepted, encryption keeps the contents private. This policy says when it is required and how keys are looked after.</p>
+<h2>2. Scope</h2>
+<p>2.1 The policy applies to all devices, systems, backups and services that store or send Company information, including those run by vendors.</p>
+<p>2.2 Most people don't need to do anything, because encryption is built into Company laptops, Tollgate and Quillbox. The detailed rules are mainly for people who build or run systems.</p>
+<h2>3. When encryption is required</h2>
+<p>3.1 Every Company laptop uses full-disk encryption. It is switched on before you receive the laptop, and you must not turn it off.</p>
+<p>3.2 Confidential and Restricted information must be encrypted wherever it is stored, including in databases, shared storage and cloud services.</p>
+<p>3.3 Information must be encrypted whenever it travels across a network. Systems must use TLS 1.2 or later. Older versions are switched off.</p>
+<p>3.4 Restricted information that is sent outside the Company must be shared through a Quillbox link, as described in the Data Classification Policy. Don't send it as an ordinary attachment, even if the file has a password.</p>
+<p>3.5 All backups are encrypted. The key is stored separately from the backup.</p>
+<p>3.6 Phones and tablets that are registered under the Personal Devices Policy must have the encryption that is built into the device switched on.</p>
+<h2>4. Looking after keys</h2>
+<p>4.1 Encryption keys are replaced every 12 months. They are replaced immediately if there is any sign that someone else has seen them.</p>
+<p>4.2 Recovering a master key needs two people working together. Both must be system administrators who have been named in advance, and the recovery is recorded.</p>
+<p>4.3 Keys are kept in the approved key store. They must never be kept in code, documents, email or chat, or on a personal device.</p>
+<p>4.4 A lost or exposed key must be reported as a security incident within 1 hour.</p>
+<p>4.5 Each key has one purpose and a named owner. A key that protects test data must not also protect real data.</p>
+<p>4.6 When a system is closed down, its keys are kept until the last encrypted record has reached the end of its retention period. They are then destroyed.</p>
+<p>4.7 A list of keys, their owners and their replacement dates is kept by Information Security. The list doesn't contain the keys themselves.</p>
+<h2>5. Approved methods</h2>
+<p>5.1 Use only methods on the approved list. Don't invent your own method or change an approved one.</p>
+<table>
+<tr><th>Use</th><th>Approved method</th></tr>
+<tr><td>Stored files and databases</td><td>AES with a key of 256 bits</td></tr>
+<tr><td>Web and system connections</td><td>TLS 1.2 or TLS 1.3</td></tr>
+<tr><td>Stored passwords</td><td>A slow hashing method approved by Information Security</td></tr>
+<tr><td>Digital signatures</td><td>A method on Information Security's current list</td></tr>
+</table>
+<p>5.2 Information Security reviews the list every 12 months, and sooner if a weakness is discovered in one of the methods.</p>
+<p>5.3 Systems that use an older method must have a plan to change it. The system owner must ask for an exception under the Information Security Policy in the meantime.</p>
+<p>5.4 Certificates must be issued through the Company's approved provider. Technology keeps a list of them and replaces each one at least 14 calendar days before it expires.</p>
+<h2>6. Travelling with encrypted devices</h2>
+<p>6.1 Some countries limit the use of encryption. Information Security checks this when you ask to work abroad or travel on business.</p>
+<p>6.2 If an official asks you to unlock your laptop, stay calm and do as you are told. Report it as an incident as soon as you can, so that your passwords can be changed.</p>
+<h2>7. When encryption gets in the way</h2>
+<p>7.1 If you can't open an encrypted file that you need, contact the service desk through Fernlight. Don't ask the sender to send it again without protection.</p>
+<p>7.2 If a customer or vendor can't receive encrypted information, stop and ask Information Security for a safe alternative.</p>
+<h2>8. Responsibilities</h2>
+<p>8.1 System owners make sure that their systems meet this policy. Technology manages certificates and the encryption of laptops and backups.</p>
+<p>8.2 Information Security maintains the approved list, runs the key store and checks every year that encryption is working as it should.</p>
+<p>8.3 Vendors must meet the same standard. This is checked under the Vendor Security Policy.</p>
+<p>8.4 Breaking this policy on purpose, for example by switching off encryption, is dealt with under the Discipline Policy.</p>
