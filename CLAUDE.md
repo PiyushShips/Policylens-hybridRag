@@ -1,0 +1,47 @@
+# PolicyLens
+
+A portfolio RAG app that answers questions about HR and IT security policies, cites the exact section, and says "I don't know" when the documents don't cover the question.
+
+## Read first
+
+- `projectstackandspecs.md`: the locked plan (stack, documents, specs, targets). It wins if another file disagrees.
+- `docs/constitution.md`: the principles every feature must follow.
+- `specs/<feature>/`: `spec.md`, then `plan.md`, then `tasks.md` for the feature in progress.
+
+## Status
+
+Planning. No app code yet. Current feature: `000-corpus`, spec approved 2026-12-20, plan not started.
+
+## Working rules
+
+1. Don't write code without an approved spec and task. "Approved" means the file's status line says so, and only the user can approve.
+2. Stop after each stage (spec, plan, each task) and wait for the user. An "ok" to an explanation is not approval to build.
+3. If something needs to change, update the spec first, then the plan and tasks, then the code.
+4. Use only the locked stack. To change it, bring evidence and ask first.
+5. Never invent or estimate a result. Only numbers from saved files in `eval/results/` go in the README.
+6. Never tune on Set 2 (GSA) or on the final part of Set 1.
+7. Keep secrets in `.env`, which is never committed. Don't ask the user to paste keys into chat.
+8. Commit or push only when the user asks.
+
+## Stack
+
+- **Frontend:** React, Vite, TypeScript, Tailwind
+- **Backend:** Python, FastAPI
+- **Pipeline:** LangChain (LCEL), `pymupdf4llm` for PDF parsing
+- **Databases:** Chroma (baseline), Qdrant hybrid search (final)
+- **Models:** OpenAI `text-embedding-3-small`, `gpt-6-luna` for answers, `gpt-6.1-terra` as judge
+- **Rerankers:** FlashRank (live only if it passes 008), Cohere `rerank-v5.0-fast` (test only, never live on a trial key)
+- **Tests:** pytest, GitHub Actions
+
+**Not using:** Docling, Streamlit, Pinecone, LangGraph, Next.js.
+
+## Commands
+
+None yet. Add each command here once it exists and has been run successfully.
+
+## Skills
+
+- `/write-spec <feature>`: draft a spec, then stop for approval
+- `/plan-feature <feature>`: turn an approved spec into a plan and tasks, then stop for approval
+
+`/build-task`, `/run-eval` and `/update-results` come later, as listed in the plan.
