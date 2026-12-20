@@ -39,6 +39,7 @@ Building `000-corpus`. Spec, plan and tasks approved 2026-12-20. Progress is in 
 
 - `uv sync`: install everything (Python 3.13)
 - `uv run pytest`: run all tests
+- `uv run python scripts/corpus/fetch_gsa.py`: download any GSA PDFs that are missing
 
 Add each new command here once it exists and has been run successfully.
 

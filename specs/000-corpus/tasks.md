@@ -12,7 +12,7 @@ Build in order. Stop after each task and wait for the user. "All checks" means t
   - **Covers:** R5, R6, R7, R16
   - **Test:** in all three PDFs, every page has selectable text, a header, a footer and a page number. The title details and synthetic label are present. `pymupdf4llm` returns every section heading and a table with the right rows and columns. The user agrees the layouts look different.
 
-- [ ] **T2. Download the GSA documents**
+- [x] **T2. Download the GSA documents**
   - **Do:** write `fetch_gsa.py`, save the 10 PDFs and fill in `sources.csv`. Keep all of them out of git for now, with `publish` set to `don't publish`.
   - **Covers:** R13, R14, R15
   - **Test:** 10 PDFs open. Each page count matches the plan or has a note. Recalculated checksums match. No required field is empty. `.gitignore` excludes all 10.
