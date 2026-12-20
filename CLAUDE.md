@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-Building `000-corpus`. Spec, plan and tasks approved 2026-12-20. Progress is in `specs/000-corpus/tasks.md`.
+`000-corpus` is complete (2026-12-20). Current feature: `001-ingestion`, spec approved 2026-12-20, plan not started. No app code yet.
 
 ## Working rules
 
