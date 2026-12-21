@@ -20,7 +20,7 @@ Build in order, and stop after each task for the user. Tests are in `tests/inges
   - **Covers:** R7, R8, R9
   - **Test:** in all 40 Set 1 policies, sections match the headings in the source files exactly. In the 9 GSA documents with an outline, every numbered outline entry is found, and no numbers are skipped between neighboring sections (added 2026-12-21). The 2019 Rules of Behavior gives sections 1 to 11 in order. No two sections in a document share a reference, including in Time and Leave and the IT Security Policy. Text with no clear section is kept as "unknown".
 
-- [ ] **T4. Read the document details**
+- [x] **T4. Read the document details**
   - **Do:** read title, number, version, effective date and status from the Set 1 PDFs. For GSA, use `sources.csv` and what the PDF prints.
   - **Covers:** R4, R5
   - **Test:** all five details match `policies.csv` for all 40 policies. Exactly 6 documents are superseded. A detail that isn't found gives "unknown".

@@ -28,7 +28,8 @@ Throwaway tests on 2026-12-21, outside the project, on all 50 PDFs. These are pl
 
 ```text
 policylens/ingestion/
-  documents.py       # expected documents, their details, and errors for bad files
+  documents.py       # expected documents, and errors for bad files
+  details.py         # title, number, version, date and status
   read.py            # PDF -> clean blocks with page numbers
   sections.py        # blocks -> sections
   chunks.py          # sections -> chunks, including tables and long sections
