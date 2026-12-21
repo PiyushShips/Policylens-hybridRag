@@ -15,10 +15,10 @@ Build in order, and stop after each task for the user. Tests are in `tests/inges
   - **Covers:** R10, R11
   - **Test:** all 11 effective dates and 3 headings that the parser missed are present. At least 99% of the words in each PDF are kept, not counting removed material. No block contains the synthetic label, "Docusign Envelope ID" or a "Page 2 of 3" line. No contents-page entries remain. The removed list contains no policy text.
 
-- [ ] **T3. Find the sections (riskiest)**
+- [x] **T3. Find the sections (riskiest)**
   - **Do:** write `sections.py` with the rules in the plan. Record the choice in `docs/decisions/001-finding-sections.md`.
   - **Covers:** R7, R8, R9
-  - **Test:** in all 40 Set 1 policies, sections match the headings in the source files exactly. In the 9 GSA documents with an outline, every numbered outline entry is found. The 2019 Rules of Behavior gives sections 1 to 11 in order. No two sections in a document share a reference, including in Time and Leave and the IT Security Policy. Text with no clear section is kept as "unknown".
+  - **Test:** in all 40 Set 1 policies, sections match the headings in the source files exactly. In the 9 GSA documents with an outline, every numbered outline entry is found, and no numbers are skipped between neighboring sections (added 2026-12-21). The 2019 Rules of Behavior gives sections 1 to 11 in order. No two sections in a document share a reference, including in Time and Leave and the IT Security Policy. Text with no clear section is kept as "unknown".
 
 - [ ] **T4. Read the document details**
   - **Do:** read title, number, version, effective date and status from the Set 1 PDFs. For GSA, use `sources.csv` and what the PDF prints.
@@ -28,7 +28,7 @@ Build in order, and stop after each task for the user. Tests are in `tests/inges
 - [ ] **T5. Turn sections into chunks**
   - **Do:** write `chunks.py`. Split long sections between paragraphs or table rows, repeat column headings, and rejoin tables that cross a page.
   - **Covers:** R3, R6, R7, R12, R13
-  - **Test:** every chunk has every field, with no "unknown" in Set 1. No chunk is over 400 words unless it is a single paragraph or row, which is listed. No chunk mixes two sections. In Set 1, each chunk starts and ends on its stated pages, and every table row is in one chunk with its column headings. A sample table that crosses a page keeps its headings.
+  - **Test:** every chunk has every field, with no "unknown" in Set 1. No chunk is over 400 words unless it is a single paragraph or row, which is listed. No chunk mixes two sections. In Set 1, the title block is in the section 1 chunk. In Set 1, each chunk starts and ends on its stated pages, and every table row is in one chunk with its column headings. A sample table that crosses a page keeps its headings.
 
 - [ ] **T6. Run everything and save the reports**
   - **Do:** write `report.py` and the command. Save both chunk files and both reports. Add the command to `CLAUDE.md`.

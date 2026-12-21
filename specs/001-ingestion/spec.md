@@ -75,7 +75,7 @@ Check: for every Set 1 chunk, the start of its text is on its first page and the
 
 ### Sections
 
-**R7. Each chunk belongs to one section.** In Set 1, a section is a numbered heading or an appendix, and paragraph numbers such as 4.2 stay in the text.
+**R7. Each chunk belongs to one section.** In Set 1, a section is a numbered heading or an appendix, and paragraph numbers such as 4.2 stay in the text. The title block at the top of each policy is kept with section 1 (decision 5).
 Check: every section and appendix in all 40 policies has at least one chunk, and no chunk contains text from two sections.
 
 **R8. Section references are unique within a document.** When numbering restarts, the chapter is included.
@@ -132,6 +132,7 @@ Approved by the user on 2026-12-20.
 2. **GSA dates:** the effective date is "unknown" unless the PDF states one. The app relies on status, not dates, to choose the current version.
 3. **Tuning on Set 2:** fixes for reading errors, such as a missed heading, are allowed. Set 2 search or answer scores are never used to choose chunk sizes or other settings.
 4. **Proposed numbers:** accepted for now. If the 400-word limit changes later, 003 and 004 must both be run again.
+5. **Title block in Set 1 (added 2026-12-21):** the title, number, version, date, status and owner printed above section 1 are kept in the section 1 chunk. This loses no text and leaves no "unknown" section. The downside is that a question about the owner is cited to section 1.
 
 ## Done when
 

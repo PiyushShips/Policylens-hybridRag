@@ -72,8 +72,8 @@ Command: `uv run python -m policylens.ingestion`
 
 ## How sections are decided
 
-1. **Set 1:** a heading such as `4. Booking leave` or `Appendix A. ...` starts a section. Smaller unnumbered headings stay in the text.
-2. **GSA with an outline:** each numbered or appendix entry starts a section, at the position the outline gives. Chapter entries set the chapter.
+1. **Set 1:** a heading such as `4. Booking leave` or `Appendix A. ...` starts a section. Smaller unnumbered headings stay in the text. When chunks are made, the title block joins section 1 (spec decision 5, added 2026-12-21).
+2. **GSA with an outline:** each numbered or appendix entry starts a section, at the position the outline gives. Chapter entries set the chapter. *Added 2026-12-21, during T3:* outlines can leave sections out, so a numbered heading or paragraph also starts a section when its number fits between its neighbors.
 3. **GSA without an outline:** top-level numbers that continue in order start a section.
 4. **Unnumbered headings:** before the first numbered section, a heading such as "Purpose" becomes its own section, with an "unknown" number. Later ones, such as the repeated "Control:" in Access Control, stay in the text of their numbered section.
 5. **Headings with no text of their own:** these don't become chunks. The heading is kept in the first section below them.
