@@ -1,7 +1,7 @@
 """Turn a document's sections into chunks that carry everything a citation needs.
 
 A chunk is one whole section. A section over the word limit is split between
-paragraphs or table rows, and a split table repeats its column headings.
+paragraphs or table rows, and a split table repeats its title and column headings.
 """
 
 import re
@@ -42,6 +42,7 @@ class Unit:
     text: str
     header: str = ""  # column headings, for a table row
     table: int = 0  # which table the row belongs to
+    label: str = ""  # the heading directly above that table
     keep_with_next: bool = False
     keep_with_previous: bool = False
 
@@ -51,7 +52,9 @@ def count_words(text: str) -> int:
     return len(re.findall(r"[^\s|]+", "\n".join(lines)))
 
 
-def table_units(block: Block, table: int, continued_header: str = "") -> list[Unit]:
+def table_units(
+    block: Block, table: int, continued_header: str = "", label: str = ""
+) -> list[Unit]:
     """Split a table into rows. A continued table takes its column headings from
     the page before, because the parser mistakes its first row for headings."""
     header, separator, *rows = block.text.splitlines()
@@ -65,7 +68,9 @@ def table_units(block: Block, table: int, continued_header: str = "") -> list[Un
         header = original
     header = f"{header}\n{separator}"
     return [
-        Unit(block.page, row, header, table, keep_with_previous=first_is_rest_of_row and not i)
+        Unit(
+            block.page, row, header, table, label, keep_with_previous=first_is_rest_of_row and not i
+        )
         for i, row in enumerate(rows)
     ]
 
@@ -100,7 +105,7 @@ def reprinted_headings(blocks: list[Block]) -> list[str]:
 
 
 def split_units(blocks: list[Block]) -> list[Unit]:
-    units, table, header = [], 0, ""
+    units, table, header, label = [], 0, "", ""
     for index, block in enumerate(blocks):
         if block.kind != "table":
             units.append(Unit(block.page, block.text, keep_with_next=block.kind == "heading"))
@@ -108,7 +113,8 @@ def split_units(blocks: list[Block]) -> list[Unit]:
         source = _continued_table(blocks, index)
         if source is None:
             table += 1
-        rows = table_units(block, table, header if source is not None else "")
+            label = units[-1].text if units and units[-1].keep_with_next else ""
+        rows = table_units(block, table, header if source is not None else "", label)
         if not rows:  # only column headings
             rows = [Unit(block.page, block.text)]
         elif rows[0].keep_with_previous and source == index - 2:
@@ -125,6 +131,8 @@ def join_units(units: list[Unit]) -> str:
             text += f"\n{unit.text}"
         else:
             start = f"{unit.header}\n{unit.text}" if unit.table else unit.text
+            if unit.label and not text:  # a split table says again what it is
+                start = f"{unit.label}\n\n{start}"
             text += f"\n\n{start}" if text else start
         table = unit.table
     return text

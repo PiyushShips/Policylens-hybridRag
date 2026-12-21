@@ -122,6 +122,16 @@ def test_only_expected_text_is_removed(result, doc_id):
             )
 
 
+def test_split_table_rows_are_repaired(read_results):
+    """Each category keeps its own rules. Page 3 opens with the rest of "Privacy"."""
+    blocks = read_results["gsa-it-rules-of-behavior-2019"].blocks
+    rows = [r for b in blocks if b.kind == "table" for r in b.text.splitlines()]
+    personal = next(r for r in rows if r.startswith("|Personal Use|"))
+    assert all(f"({n})" in personal for n in (1, 2, 3))
+    assert "These rules only apply to personal devices being used" in "\n".join(rows)
+    assert [r[:20] for r in rows if r.startswith("||")] == ["||(2) Protect Person"]
+
+
 def test_contents_pages_are_found(read_results):
     found = {
         doc_id: sorted({r.block.page for r in result.removed if r.reason == "contents"})

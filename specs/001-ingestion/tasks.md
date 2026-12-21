@@ -40,12 +40,12 @@ Build in order, and stop after each task for the user. Tests are in `tests/inges
   - **Covers:** metric: rules in the right chunk
   - **Test:** the result is saved beside its 100% target, with every miss listed. The check fails on a sample with a value in the wrong section.
 
-- [ ] **T8. Review five documents by hand**
+- [x] **T8. Review five documents by hand**
   - **Do:** compare chunks with the PDF pages for HR-13, IT-03-OLD, IT-01 and Rules of Behavior 2019 in full, and for at least 30 chunks across the chapters of Time and Leave. Also check one GSA table that crosses a page. Claude does the first comparison and the user confirms it. Each record says who checked what.
   - **Covers:** R6, R12, R15, metric: correct section, Set 2
   - **Test:** five records are saved, listing what was compared and every error. The Set 2 score is saved beside its 90% target. Reading errors are fixed and T6-T7 are run again.
 
-- [ ] **T9. Finish and accept**
+- [x] **T9. Finish and accept**
   - **Do:** go through the spec's "Done when" list and update the status in `CLAUDE.md`.
   - **Covers:** all requirements
   - **Test:** all tests pass, all three metrics are saved and compared with their targets, and the user accepts the results.

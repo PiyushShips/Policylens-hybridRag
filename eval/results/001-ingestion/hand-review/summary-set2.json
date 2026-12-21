@@ -1,0 +1,25 @@
+{
+  "feature": "001-ingestion",
+  "date": "2026-12-21",
+  "status": "compared by Claude, then confirmed by the user from a spot check",
+  "chunk_file_sha256": "008e49742b22c929f4cec7adfecdbc37f5c3a491025e19cde43158d56a8f2013",
+  "metric": "Correct section, Set 2: hand-checked chunks with the right section number and heading",
+  "checked": 50,
+  "correct": 50,
+  "value": 1.0,
+  "target": 0.9,
+  "met": true,
+  "numbered_sections_only": {
+    "checked": 46,
+    "correct": 46
+  },
+  "by_document": {
+    "gsa-it-rules-of-behavior-2019": 14,
+    "gsa-time-and-leave": 36
+  },
+  "note": "A sample, so 100% here does not mean every Set 2 section is right. \"unknown\" counts as correct only where the PDF prints no section number or heading.",
+  "checked_by": {
+    "claude": 50,
+    "user": 2
+  }
+}

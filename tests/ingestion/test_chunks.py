@@ -208,6 +208,21 @@ def test_long_table_repeats_its_headings():
         assert count_words(join_units(part)) <= MAX_WORDS
 
 
+def test_long_table_repeats_the_heading_above_it():
+    rows = "\n".join(f"|item {n} {'word ' * 48}|{n}|" for n in range(20))
+    blocks = [block("For Guam", "heading"), block(f"{HEADER}\n{rows}", "table")]
+    parts = [join_units(p) for p in split_section(split_units(blocks))]
+    assert len(parts) > 1
+    assert all(p.startswith(f"For Guam\n\n{HEADER}") for p in parts)
+    assert all(p.count("For Guam") == 1 and count_words(p) <= MAX_WORDS for p in parts)
+
+
+def test_split_holiday_table_names_its_territory(read_results):
+    chunks = make_chunks(read_results["gsa-time-and-leave"])
+    last = [c for c in chunks if c.section == "Appendix B"][-1]
+    assert last.text.startswith("For the Virgin Islands\n\n|Date|Authority|Name|")
+
+
 def test_long_section_splits_between_paragraphs():
     paragraphs = [f"{n} " + "word " * 149 for n in range(5)]
     blocks = [block(p) for p in paragraphs]

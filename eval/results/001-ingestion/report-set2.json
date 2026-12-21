@@ -2,13 +2,13 @@
   "feature": "001-ingestion",
   "set": 2,
   "run_date": "2026-12-21",
-  "git_commit": "20e3d32c3cc35f94244540c12120ce3cf69c9a92",
+  "git_commit": "e63dba390387a54bd2da0ab29b03551533b3528b",
   "uncommitted_changes": true,
   "settings": {
     "max_words": 400,
     "pymupdf": "2.3"
   },
-  "chunk_file_sha256": "558052a402b9e88d313d98d3a368b01282cc520ee84df529d26996ad9d2546fe",
+  "chunk_file_sha256": "008e49742b22c929f4cec7adfecdbc37f5c3a491025e19cde43158d56a8f2013",
   "documents": 10,
   "superseded_documents": [
     "gsa-it-rules-of-behavior-2019"
@@ -36,7 +36,7 @@
       "target": 0.99,
       "met": true,
       "words": 137591,
-      "missing_words": 46
+      "missing_words": 43
     }
   },
   "by_document": {
@@ -59,7 +59,7 @@
     "gsa-maintaining-discipline": {
       "pages": 25,
       "chunks": 33,
-      "longest_chunk_words": 396,
+      "longest_chunk_words": 400,
       "chunks_with_unknown_section": 9,
       "reprinted_headings_dropped": 0,
       "text_kept": 0.9996
@@ -115,10 +115,10 @@
     "gsa-it-rules-of-behavior-2019": {
       "pages": 5,
       "chunks": 14,
-      "longest_chunk_words": 371,
+      "longest_chunk_words": 378,
       "chunks_with_unknown_section": 2,
       "reprinted_headings_dropped": 0,
-      "text_kept": 0.998
+      "text_kept": 1.0
     }
   }
 }

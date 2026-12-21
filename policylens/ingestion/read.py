@@ -6,7 +6,7 @@ that gets removed is kept in a list, so it can be checked.
 """
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 
@@ -88,6 +88,38 @@ def clean_text(markdown: str, kind: str) -> str:
     return "\n".join(line for line in lines if line.strip()).strip()
 
 
+def _characters(text: str) -> Counter:
+    return Counter(re.sub(r"[\W_]", "", text))
+
+
+def repair_table(text: str, area: pymupdf.Rect, page: pymupdf.Page) -> str:
+    """Reread a table whose first cells are blank because the parser split its rows.
+
+    PyMuPDF's own table finder follows the drawn lines. Its version is used only if
+    it has the same characters and columns, and fewer blank first cells.
+    """
+
+    def blanks(table):
+        return sum(line.startswith("||") for line in table.splitlines())
+
+    lines = text.splitlines()
+    if len(lines) < 3 or not blanks("\n".join(lines[2:])):
+        return text
+    for found in page.find_tables().tables:
+        if (pymupdf.Rect(found.bbox) & area).get_area() < 0.7 * area.get_area():
+            continue
+        rows = [[" ".join((cell or "").split()) for cell in row] for row in found.extract()]
+        reread = [f"|{'|'.join(row)}|" for row in rows]
+        candidate = "\n".join([reread[0], "|" + "---|" * len(rows[0]), *reread[1:]])
+        if (
+            _characters(candidate) == _characters(text)
+            and candidate.splitlines()[1] == lines[1]
+            and blanks(candidate) < blanks(text)
+        ):
+            return candidate
+    return text
+
+
 def page_blocks(pdf: pymupdf.Document) -> list[Block]:
     blocks = []
     for number, page in enumerate(
@@ -103,6 +135,8 @@ def page_blocks(pdf: pymupdf.Document) -> list[Block]:
                 text = clean_text(pdf[number - 1].get_text(clip=area, flags=PLAIN), kind)
             if text:
                 text = restore_hyphens(text, page_text)
+                if kind == "table":
+                    text = repair_table(text, pymupdf.Rect(box["bbox"]), pdf[number - 1])
                 blocks.append(Block(number, kind, text, tuple(box["bbox"])))
     return blocks
 

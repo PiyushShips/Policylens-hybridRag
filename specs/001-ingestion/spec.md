@@ -138,8 +138,8 @@ Approved by the user on 2026-12-20.
 
 ## Done when
 
-- [ ] Every chunk has all fields or "unknown"
-- [ ] All 50 documents are processed, and the report is saved for each set
-- [ ] Five documents are checked by hand, including at least two from GSA
-- [ ] All three metrics are saved and compared with their targets
-- [ ] The user has reviewed the results
+- [x] Every chunk has all fields or "unknown"
+- [x] All 50 documents are processed, and the report is saved for each set
+- [x] Five documents are checked by hand, including at least two from GSA
+- [x] All three metrics are saved and compared with their targets
+- [x] The user has reviewed the results (accepted 2026-12-21)

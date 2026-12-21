@@ -2,7 +2,7 @@
   "feature": "001-ingestion",
   "set": 1,
   "run_date": "2026-12-21",
-  "git_commit": "20e3d32c3cc35f94244540c12120ce3cf69c9a92",
+  "git_commit": "e63dba390387a54bd2da0ab29b03551533b3528b",
   "uncommitted_changes": true,
   "settings": {
     "max_words": 400,
