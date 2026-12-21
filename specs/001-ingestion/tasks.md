@@ -25,7 +25,7 @@ Build in order, and stop after each task for the user. Tests are in `tests/inges
   - **Covers:** R4, R5
   - **Test:** all five details match `policies.csv` for all 40 policies. Exactly 6 documents are superseded. A detail that isn't found gives "unknown".
 
-- [ ] **T5. Turn sections into chunks**
+- [x] **T5. Turn sections into chunks**
   - **Do:** write `chunks.py`. Split long sections between paragraphs or table rows, repeat column headings, and rejoin tables that cross a page.
   - **Covers:** R3, R6, R7, R12, R13
   - **Test:** every chunk has every field, with no "unknown" in Set 1. No chunk is over 400 words unless it is a single paragraph or row, which is listed. No chunk mixes two sections. In Set 1, the title block is in the section 1 chunk. In Set 1, each chunk starts and ends on its stated pages, and every table row is in one chunk with its column headings. A sample table that crosses a page keeps its headings.
