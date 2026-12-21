@@ -10,7 +10,7 @@ Build in order, and stop after each task for the user. Tests are in `tests/inges
   - **Covers:** R1, R2
   - **Test:** exactly 40 and 10 documents are listed, and the 40 match `policies.csv` (read by the test only). Each kind of bad file stops with an error that names it. A missing GSA file's message includes the download command.
 
-- [ ] **T2. Read PDFs into clean blocks**
+- [x] **T2. Read PDFs into clean blocks**
   - **Do:** write `read.py`. Recover empty blocks, drop headers, footers and contents pages, and keep a list of what was removed.
   - **Covers:** R10, R11
   - **Test:** all 11 effective dates and 3 headings that the parser missed are present. At least 99% of the words in each PDF are kept, not counting removed material. No block contains the synthetic label, "Docusign Envelope ID" or a "Page 2 of 3" line. No contents-page entries remain. The removed list contains no policy text.
