@@ -20,7 +20,7 @@ Throwaway tests on 2026-12-21, outside the project, on all 50 PDFs. These are pl
 | 9 of the 10 GSA PDFs have a built-in outline, with levels and positions. It includes headings that the parser labeled as list items, such as Telework 4.4 and 8.4 | The outline is the main guide to sections in those 9 |
 | The 2019 Rules of Behavior has no outline | It needs the numbering rule: 1, 2, 3 and so on, in order |
 | The IT Security Policy PDF contains a second document, the GSA Cybersecurity Handbook, from page 24. Its sections 1, 2 and 3 repeat earlier numbers | "Handbook" is treated like a chapter in the section reference |
-| When a table continues on a new page, the parser turns its first row into column headings | Continued tables get the original headings back, and that row becomes a normal row |
+| When a table continues on a new page, the parser turns its first row into column headings | Continued tables get the original headings back, and that row becomes a normal row. If the PDF printed the headings again, the extra copy is dropped and counted in the report (spec decision 6, added 2026-12-21) |
 | No GSA PDF was found to state an effective date for the document itself | All 10 will be "unknown", as spec decision 2 allows |
 | A second run with the network blocked gave identical output for all 50 PDFs. It took 29 seconds with 4 processes | R14 looks achievable, and tests can parse everything once and share it |
 
@@ -35,6 +35,8 @@ policylens/ingestion/
   chunks.py          # sections -> chunks, including tables and long sections
   report.py          # counts and metrics
   __main__.py        # runs everything
+scripts/ingestion/
+  check_rules.py     # fact sheet rules against the chunks (added in T7; ingestion can't read the answer key)
 tests/ingestion/     # one test file for each module, plus checks on the full output
 data/chunks/
   set1.jsonl  set2.jsonl                     # generated, not in git

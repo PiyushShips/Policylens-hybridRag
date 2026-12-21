@@ -91,6 +91,7 @@ Check: at least 99% (proposed) of the words in each PDF, not counting the materi
 
 **R11. Repeated page headers, footers, page numbers and contents pages are removed.**
 Check: no chunk contains the synthetic label, "Docusign Envelope ID" or a "Page 2 of 3" line. No chunk is made up of contents-page entries.
+When a table continues on a new page, column headings that the PDF prints again also count as repeated text (decision 6). The report counts them.
 
 **R12. Tables stay readable.**
 Check: every table row in Set 1 is in one chunk, together with its column headings. In Set 2, this is checked in the hand review, including one table that crosses a page.
@@ -133,6 +134,7 @@ Approved by the user on 2026-12-20.
 3. **Tuning on Set 2:** fixes for reading errors, such as a missed heading, are allowed. Set 2 search or answer scores are never used to choose chunk sizes or other settings.
 4. **Proposed numbers:** accepted for now. If the 400-word limit changes later, 003 and 004 must both be run again.
 5. **Title block in Set 1 (added 2026-12-21):** the title, number, version, date, status and owner printed above section 1 are kept in the section 1 chunk. This loses no text and leaves no "unknown" section. The downside is that a question about the owner is cited to section 1.
+6. **Reprinted column headings (added 2026-12-21):** when a table is rejoined across pages, its headings are kept once in each chunk. The extra copies in the PDF are treated as repeated text under R11, so R10 doesn't count them as lost. The 99% target is unchanged.
 
 ## Done when
 

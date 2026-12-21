@@ -30,12 +30,12 @@ Build in order, and stop after each task for the user. Tests are in `tests/inges
   - **Covers:** R3, R6, R7, R12, R13
   - **Test:** every chunk has every field, with no "unknown" in Set 1. No chunk is over 400 words unless it is a single paragraph or row, which is listed. No chunk mixes two sections. In Set 1, the title block is in the section 1 chunk. In Set 1, each chunk starts and ends on its stated pages, and every table row is in one chunk with its column headings. A sample table that crosses a page keeps its headings.
 
-- [ ] **T6. Run everything and save the reports**
+- [x] **T6. Run everything and save the reports**
   - **Do:** write `report.py` and the command. Save both chunk files and both reports. Add the command to `CLAUDE.md`.
   - **Covers:** R1, R3, R5, R9, R10, R11, R14, metric: text kept
   - **Test:** the output has exactly the 50 expected documents. Two runs with the network off give identical chunk files. So does a run with the reference folder missing (tested on a copy). Text kept is reported for each set beside its 99% target.
 
-- [ ] **T7. Check the fact sheet rules against the chunks**
+- [x] **T7. Check the fact sheet rules against the chunks**
   - **Do:** for each of the 323 rules, look for its value in the chunks for its section, and add the result to the Set 1 report.
   - **Covers:** metric: rules in the right chunk
   - **Test:** the result is saved beside its 100% target, with every miss listed. The check fails on a sample with a value in the wrong section.

@@ -87,6 +87,18 @@ def _continued_table(blocks: list[Block], index: int) -> int | None:
     return None
 
 
+def reprinted_headings(blocks: list[Block]) -> list[str]:
+    """Column headings that a PDF prints again where a table continues."""
+    found = []
+    for index, block in enumerate(blocks):
+        source = _continued_table(blocks, index) if block.kind == "table" else None
+        if source is not None:
+            heading = block.text.splitlines()[0]
+            if heading == blocks[source].text.splitlines()[0]:
+                found.append(heading)
+    return found
+
+
 def split_units(blocks: list[Block]) -> list[Unit]:
     units, table, header = [], 0, ""
     for index, block in enumerate(blocks):

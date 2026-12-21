@@ -1,0 +1,124 @@
+{
+  "feature": "001-ingestion",
+  "set": 2,
+  "run_date": "2026-12-21",
+  "git_commit": "20e3d32c3cc35f94244540c12120ce3cf69c9a92",
+  "uncommitted_changes": true,
+  "settings": {
+    "max_words": 400,
+    "pymupdf": "2.3"
+  },
+  "chunk_file_sha256": "558052a402b9e88d313d98d3a368b01282cc520ee84df529d26996ad9d2546fe",
+  "documents": 10,
+  "superseded_documents": [
+    "gsa-it-rules-of-behavior-2019"
+  ],
+  "pages": 443,
+  "chunks": 766,
+  "longest_chunk_words": 400,
+  "chunks_over_limit": [],
+  "chunks_with_unknown": {
+    "version": 640,
+    "effective_date": 766,
+    "section": 78,
+    "heading": 21
+  },
+  "removed_blocks": {
+    "page number": 390,
+    "contents": 24,
+    "repeated": 414
+  },
+  "reprinted_headings_dropped": 4,
+  "metrics": {
+    "text_kept": {
+      "value": 0.9996,
+      "lowest_document": 0.9964,
+      "target": 0.99,
+      "met": true,
+      "words": 137591,
+      "missing_words": 46
+    }
+  },
+  "by_document": {
+    "gsa-telework": {
+      "pages": 23,
+      "chunks": 46,
+      "longest_chunk_words": 400,
+      "chunks_with_unknown_section": 8,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 1.0
+    },
+    "gsa-time-and-leave": {
+      "pages": 147,
+      "chunks": 322,
+      "longest_chunk_words": 397,
+      "chunks_with_unknown_section": 14,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 0.9999
+    },
+    "gsa-maintaining-discipline": {
+      "pages": 25,
+      "chunks": 33,
+      "longest_chunk_words": 396,
+      "chunks_with_unknown_section": 9,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 0.9996
+    },
+    "gsa-grievance-procedures": {
+      "pages": 20,
+      "chunks": 37,
+      "longest_chunk_words": 379,
+      "chunks_with_unknown_section": 9,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 1.0
+    },
+    "gsa-performance-appraisal": {
+      "pages": 54,
+      "chunks": 52,
+      "longest_chunk_words": 398,
+      "chunks_with_unknown_section": 9,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 1.0
+    },
+    "gsa-it-rules-of-behavior": {
+      "pages": 9,
+      "chunks": 15,
+      "longest_chunk_words": 365,
+      "chunks_with_unknown_section": 9,
+      "reprinted_headings_dropped": 3,
+      "text_kept": 0.9964
+    },
+    "gsa-it-security-policy": {
+      "pages": 74,
+      "chunks": 135,
+      "longest_chunk_words": 400,
+      "chunks_with_unknown_section": 9,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 0.9999
+    },
+    "gsa-access-control": {
+      "pages": 52,
+      "chunks": 66,
+      "longest_chunk_words": 400,
+      "chunks_with_unknown_section": 4,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 0.9993
+    },
+    "gsa-identification-authentication": {
+      "pages": 34,
+      "chunks": 46,
+      "longest_chunk_words": 400,
+      "chunks_with_unknown_section": 5,
+      "reprinted_headings_dropped": 1,
+      "text_kept": 0.9982
+    },
+    "gsa-it-rules-of-behavior-2019": {
+      "pages": 5,
+      "chunks": 14,
+      "longest_chunk_words": 371,
+      "chunks_with_unknown_section": 2,
+      "reprinted_headings_dropped": 0,
+      "text_kept": 0.998
+    }
+  }
+}

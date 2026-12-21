@@ -41,6 +41,8 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run pytest`: run all tests
 - `uv run python scripts/corpus/fetch_gsa.py`: download any GSA PDFs that are missing
 - `uv run python scripts/corpus/render.py`: rebuild the synthetic policy PDFs from their sources
+- `uv run python -m policylens.ingestion`: turn all 50 PDFs into chunk files in `data/chunks/`, with reports in `eval/results/001-ingestion/`
+- `uv run python -m scripts.ingestion.check_rules`: check the 323 fact sheet rules against the chunks and add the result to the Set 1 report. Run it after every ingestion run, which rewrites that report
 
 Add each new command here once it exists and has been run successfully.
 
