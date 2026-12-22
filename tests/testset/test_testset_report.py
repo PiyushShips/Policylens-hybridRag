@@ -25,10 +25,15 @@ def write_files(tmp_path, questions):
     return questions_file, chunk_files
 
 
-def run(tmp_path, questions):
+REVIEW_HEADER = "question_id,reviewed_by,date,action,note,pdf_page,evidence,search_terms,cleared_chunks\n"
+
+
+def run(tmp_path, questions, review_rows=("S2-002,user,2026-12-22,kept,,,,car park*,",)):
     questions_file, chunk_files = write_files(tmp_path, questions)
     report_file = tmp_path / "report.json"
-    code = main(questions_file, chunk_files, report_file, tmp_path / "hand-review.csv")
+    review = tmp_path / "hand-review.csv"
+    review.write_text(REVIEW_HEADER + "".join(row + "\n" for row in review_rows))
+    code = main(questions_file, chunk_files, report_file, review)
     return code, json.loads(report_file.read_text()) if report_file.exists() else None
 
 
@@ -37,7 +42,9 @@ def test_valid_questions_pass_and_report_is_saved(tmp_path):
     assert code == 0
     assert report["counts"] == {"questions": 9, "set1": 7, "set2": 2}
     assert report["checks"]["format"] == {"passed": True, "errors": []}
-    assert report["checks"]["R6_sections_exist"]["passed"]
+    for name in ("R6_sections_exist", "R9_not_covered", "R11_no_copied_wording", "R12_distinct"):
+        assert report["checks"][name]["passed"], name
+    assert report["metrics"]["copied_wording"] == {"value": 0, "target": 0, "met": True}
     assert report["metrics"]["correct_sections_found"] == {"value": 1.0, "target": 1.0, "met": True}
     assert {"run_date", "git_commit", "versions", "files"} <= set(report)
     assert set(report["files"]) == {"questions_sha256", "chunks_set1_sha256", "chunks_set2_sha256"}
@@ -62,11 +69,23 @@ def test_format_errors_fail_and_skip_r6(tmp_path):
 def test_removed_id_in_hand_review_is_caught(tmp_path):
     questions_file, chunk_files = write_files(tmp_path, [question("S1-001", "fact")])
     review = tmp_path / "hand-review.csv"
-    review.write_text(
-        "question_id,reviewed_by,date,action,note,pdf_page,evidence\n"
-        "S1-001,user,2026-12-22,removed,duplicate,,\n"
-    )
+    review.write_text(REVIEW_HEADER + "S1-001,user,2026-12-22,removed,duplicate,,,,\n")
     assert main(questions_file, chunk_files, tmp_path / "report.json", review) == 1
+
+
+def test_near_miss_without_search_words_fails_the_run(tmp_path):
+    code, report = run(tmp_path, one_of_each_type(), review_rows=())
+    assert code == 1
+    assert report["checks"]["R9_not_covered"]["failures"] == [{"id": "S2-002", "reason": "no search terms"}]
+
+
+def test_duplicate_text_fails_the_run(tmp_path):
+    twin = question("S1-008", "fact", question="Sample question S1-001?")
+    code, report = run(tmp_path, one_of_each_type()[:7] + [twin] + one_of_each_type()[7:])
+    assert code == 1
+    assert report["checks"]["R12_distinct"]["failures"] == [
+        {"ids": ["S1-001", "S1-008"], "reason": "same question text"}
+    ]
 
 
 def test_missing_chunk_files_stop_with_a_clear_message(tmp_path, capsys):

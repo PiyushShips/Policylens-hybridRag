@@ -10,7 +10,7 @@ Build in order, and stop after each task for the user. Tests are in `tests/tests
   - **Covers:** R6, R17
   - **Test:** a sample file with one valid question of each type loads cleanly. A missing field, a wrong type name, a reused ID or an unanswerable question with sections are each rejected with a message that names the question. A section that matches no chunk, or matches only an "unknown" section, fails R6. A GSA section is only matched when its chapter matches. The scripts import nothing outside the standard library and the project.
 
-- [ ] **T2. Wording, duplicate and not-covered checks**
+- [x] **T2. Wording, duplicate and not-covered checks**
   - **Do:** add R9, R11 and R12 to `checks.py`.
   - **Covers:** R9, R11, R12
   - **Test:** on sample data, a question sharing 6 words in a row with its section fails and the words are listed. Sharing 5 passes, and punctuation and capitals don't matter. Two questions with the same text fail. Two with the same sections and answer are flagged but don't fail. A gap search term `bereave*` finds "bereavement". A gap with no matching chunk passes, and one with a match lists the chunk ID.

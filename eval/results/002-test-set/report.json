@@ -1,6 +1,6 @@
 {
   "run_date": "2026-12-22",
-  "git_commit": "d392bf7294463143d1b1d35033e5107679f3f776",
+  "git_commit": "1b6072bd734e6b45178ae51e46613c48b7bfc732",
   "uncommitted_changes": false,
   "versions": [],
   "counts": {
@@ -18,12 +18,32 @@
       "questions": 0,
       "all_sections_found": 0,
       "failures": []
+    },
+    "R9_not_covered": {
+      "passed": true,
+      "searches": [],
+      "failures": []
+    },
+    "R11_no_copied_wording": {
+      "passed": true,
+      "run_length": 6,
+      "failures": []
+    },
+    "R12_distinct": {
+      "passed": true,
+      "failures": [],
+      "flagged": []
     }
   },
   "metrics": {
     "correct_sections_found": {
       "value": null,
       "target": 1.0,
+      "met": true
+    },
+    "copied_wording": {
+      "value": 0,
+      "target": 0,
       "met": true
     }
   },

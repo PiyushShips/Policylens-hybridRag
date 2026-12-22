@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` spec, plan and tasks approved (2026-12-22); T1 done, T2 next.
+`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` spec, plan and tasks approved (2026-12-22); T1-T2 done, T3 next.
 
 ## Working rules
 
