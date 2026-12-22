@@ -38,6 +38,7 @@ FIELDS = {
     "answer": str,
     "sections": list,
     "paragraphs": list,
+    "also_acceptable": list,
     "rule_ids": list,
     "gap_id": str,
     "written_by": str,
@@ -111,13 +112,14 @@ def field_errors(question: dict) -> list[str]:
     if gap and gap != NEAR_MISS and not re.fullmatch(r"G\d{2}", gap):
         error(f"gap_id must be empty, {NEAR_MISS!r} or a gap ID such as G01")
 
-    for section in question["sections"]:
-        if (
-            not isinstance(section, dict)
-            or set(section) != set(SECTION_KEYS)
-            or not all(isinstance(section[key], str) and section[key] for key in SECTION_KEYS)
-        ):
-            error(f"each section needs exactly {', '.join(SECTION_KEYS)}, all filled in: {section!r}")
+    for field in ("sections", "also_acceptable"):
+        for section in question[field]:
+            if (
+                not isinstance(section, dict)
+                or set(section) != set(SECTION_KEYS)
+                or not all(isinstance(section[key], str) and section[key] for key in SECTION_KEYS)
+            ):
+                error(f"each entry in {field} needs exactly {', '.join(SECTION_KEYS)}, all filled in: {section!r}")
     for field in ("paragraphs", "rule_ids"):
         if not all(isinstance(item, str) and item for item in question[field]):
             error(f"{field} must be a list of non-empty text")
@@ -128,8 +130,8 @@ def field_errors(question: dict) -> list[str]:
     if unanswerable == question["answerable"]:
         error("answerable must be false for type unanswerable, and true for every other type")
     if not question["answerable"]:
-        if question["sections"] or question["paragraphs"] or question["rule_ids"]:
-            error("an unanswerable question can't have sections, paragraphs or rule IDs")
+        if question["sections"] or question["paragraphs"] or question["rule_ids"] or question["also_acceptable"]:
+            error("an unanswerable question can't have sections, paragraphs, rule IDs or also-acceptable sections")
         if question["answer"] != NOT_COVERED:
             error(f"an unanswerable question's answer must be {NOT_COVERED!r}")
     else:

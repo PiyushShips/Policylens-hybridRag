@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` spec, plan and tasks approved (2026-12-22); T1-T2 done, T3 next.
+`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is next.
 
 ## Working rules
 
@@ -43,7 +43,8 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run python scripts/corpus/render.py`: rebuild the synthetic policy PDFs from their sources
 - `uv run python -m policylens.ingestion`: turn all 50 PDFs into chunk files in `data/chunks/`, with reports in `eval/results/001-ingestion/`
 - `uv run python -m scripts.ingestion.check_rules`: check the 323 fact sheet rules against the chunks and add the result to the Set 1 report. Run it after every ingestion run, which rewrites that report
-- `uv run python -m scripts.testset.check`: check `eval/questions.jsonl` against the chunks and save `eval/results/002-test-set/report.json`. Rerun it after every ingestion run, since it compares the questions with the chunk files
+- `uv run python -m scripts.testset.check`: check `eval/questions.jsonl` against the chunks and save `eval/results/002-test-set/report.json`. Rerun it after every ingestion run, since it compares the questions with the chunk files. The test set is frozen: to change `eval/questions.jsonl`, raise `version` on every question and add an entry to `eval/questions-changelog.md`, or the check fails
+- `uv run python -m scripts.testset.split`: fill in the tuning/final `part` of every question in `eval/questions.jsonl`. Run once; running it again changes nothing and reports "No change"
 
 Add each new command here once it exists and has been run successfully.
 

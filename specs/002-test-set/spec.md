@@ -1,6 +1,6 @@
 # 002-test-set: test questions with known answers
 
-**Status:** Approved 2026-12-22
+**Status:** Approved 2026-12-22 (Change 1 approved 2026-12-22)
 **Depends on:** 000-corpus (complete 2026-12-20), 001-ingestion (complete 2026-12-21)
 **Used by:** 003-baseline, 004-hybrid, 005-answers, 008-reranker
 
@@ -37,6 +37,7 @@ Write the questions that every later feature is scored on: about 120 on Set 1 an
 | Answerable | Yes or no |
 | Correct answer | A short answer, or "not covered" |
 | Correct sections | Document ID, chapter and section of each section needed to answer. Empty when not covered |
+| Also acceptable | Other sections that state the whole answer on their own, such as a summary appendix that repeats a limit. Usually empty (added 2026-12-22) |
 | Rule IDs | The `facts.csv` rules the answer depends on, if any (Set 1 only) |
 | Gap ID | The planted gap it is based on, if any |
 | Test set version | For example `1.0` |
@@ -88,6 +89,9 @@ Check: for each one, a search of all chunks in its set, using the gap's search t
 **R10. Set 2 answers are checked against the PDF.**
 Check: the hand-review record gives the PDF page for every Set 2 answerable question, and confirms that the answer is stated there.
 
+**R18. Sections that repeat the whole answer are recorded as also acceptable** (added 2026-12-22). A section counts only if it states the whole answer by itself. A section that repeats one part of a longer answer is not recorded.
+Check: every also-acceptable section matches a chunk under the same rules as R6 and isn't also a correct section. For Set 1 questions with rule IDs, every other section of the same policy that states all of the question's rule values is listed in the report as a candidate. Each candidate is either recorded as also acceptable or marked in the hand review as not a whole answer, with the reason. Every also-acceptable section is confirmed in the hand review. For Set 2 and for Set 1 questions without rule IDs, candidates are found by hand.
+
 ### Wording
 
 **R11. Questions don't copy the policy wording** (plan rule 2.6.7).
@@ -123,6 +127,7 @@ Check: the build steps need no API key, and the report records that no search re
 | Answer key agreement, Set 1 | Questions with rule IDs whose sections and values match `facts.csv` (R7) | 100% |
 | Hand review | Questions with a reviewer and date (R16) | 100% |
 | Copied wording | Questions with a 6-word run from their sections (R11) | 0 (proposed) |
+| Candidates settled | R18 candidates either recorded as also acceptable or rejected in the hand review | 100% |
 
 This feature produces no search score. The first Recall@5 and MRR come from 003.
 
@@ -140,14 +145,18 @@ Approved by the user on 2026-12-22, following the recommendations in the draft.
 
 1. **Who writes the questions:** Claude drafts them in batches of about 30, and the user reviews and rewrites each batch before the next one starts. The user also writes at least 10 Set 1 questions of their own (proposed), so the phrasing isn't all one style.
 2. **Questions that need two sections:** every section needed is stored. 003 counts a hit when any of them is in the top 5, and also reports a stricter "all sections found" number for these questions. The final rule is set in the 003 spec.
-3. **Proposed numbers:** the numbers in R1-R5, R11 and R13 apply for now and are reviewed after the first batch. Any change is made here first.
+3. **Proposed numbers:** the numbers in R1-R5, R11 and R13 apply for now and are reviewed after the first batch. Any change is made here first. *Reviewed 2026-12-22, after batch B:* the user kept all the numbers unchanged.
 4. **Casual wording:** about 10 Set 1 questions (proposed) are deliberately casual or misspelled, and labelled so 003 can report them separately. Set 2 has none.
 5. **Set 2 review:** for each Set 2 answer, Claude records the PDF page and the exact sentence, so the user only opens that page to confirm it.
 
+**Change 1, 2026-12-22 (approved by the user 2026-12-22):** during batch E, several Set 1 policies turned out to end with a summary appendix that repeats their main limits. Up to 12 approved Set 1 questions have their answer value repeated in such an appendix, so a search that finds the appendix would wrongly count as a miss. The user chose to fix this before freezing. Added: the "Also acceptable" field, R18, the "Candidates settled" metric, and decision 6. No question, answer or correct section changes.
+
+6. **Also-acceptable sections in scoring:** 003 counts a hit when a correct section or an also-acceptable section is in the top 5. For questions with several correct sections, the stricter "all sections found" number in decision 2 uses the correct sections only. The final rule is set in the 003 spec.
+
 ## Done when
 
-- [ ] `eval/questions.jsonl` holds about 120 Set 1 and 30 Set 2 questions, with 20-30 unanswerable
-- [ ] Every check in R1-R17 passes, and the report is saved in `eval/results/002-test-set/`
-- [ ] Set 1 is split into tuning (about 30%) and final, and Set 2 is all final
-- [ ] The user has reviewed every question by hand
-- [ ] The test set is frozen as version 1.0
+- [x] `eval/questions.jsonl` holds about 120 Set 1 and 30 Set 2 questions, with 20-30 unanswerable
+- [x] Every check in R1-R18 passes, and the report is saved in `eval/results/002-test-set/`
+- [x] Set 1 is split into tuning (about 30%) and final, and Set 2 is all final
+- [x] The user has reviewed every question by hand
+- [x] The test set is frozen as version 1.0

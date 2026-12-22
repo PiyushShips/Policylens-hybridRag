@@ -21,6 +21,7 @@ def question(id, type, set=1, sections=None, **changes):
         "answer": "a sample answer" if answerable else "not covered",
         "sections": sections if sections is not None else ([section("HR-01", "3")] if answerable else []),
         "paragraphs": [],
+        "also_acceptable": [],
         "rule_ids": [],
         "gap_id": "" if answerable else "G03",
         "written_by": "claude",
@@ -34,8 +35,15 @@ def question(id, type, set=1, sections=None, **changes):
 def one_of_each_type():
     """One valid question of each of the seven types."""
     return [
-        question("S1-001", "fact", paragraphs=["3.1"], rule_ids=["HR-01-R01"]),
-        question("S1-002", "exception", paragraphs=["3.2"], rule_ids=["HR-01-R02"]),
+        question("S1-001", "fact", paragraphs=["3.1"], rule_ids=["HR-01-R01"], answer="25 days a year"),
+        question(
+            "S1-002",
+            "exception",
+            paragraphs=["3.2"],
+            rule_ids=["HR-01-R02"],
+            question="How much leave do staff in India get?",
+            answer="21 days a year",
+        ),
         question("S1-003", "current-version"),
         question("S1-004", "old-version", sections=[section("HR-01-OLD", "3")]),
         question("S1-005", "two-sections", sections=[section("HR-01", "3"), section("HR-01", "5")]),
@@ -52,6 +60,7 @@ def chunk(doc_id, number, chapter="none", part=1):
         "doc_id": doc_id,
         "chapter": chapter,
         "section": number,
+        "status": "superseded" if doc_id.endswith("-OLD") or doc_id.endswith("-2019") else "current",
         "text": "sample text",
     }
 

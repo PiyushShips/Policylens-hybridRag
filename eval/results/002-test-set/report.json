@@ -1,12 +1,14 @@
 {
   "run_date": "2026-12-22",
-  "git_commit": "1b6072bd734e6b45178ae51e46613c48b7bfc732",
+  "git_commit": "aa5ee7e57a4279ac44481042883951376ffaad01",
   "uncommitted_changes": false,
-  "versions": [],
+  "versions": [
+    "1.0"
+  ],
   "counts": {
-    "questions": 0,
-    "set1": 0,
-    "set2": 0
+    "questions": 150,
+    "set1": 120,
+    "set2": 30
   },
   "checks": {
     "format": {
@@ -15,13 +17,274 @@
     },
     "R6_sections_exist": {
       "passed": true,
-      "questions": 0,
-      "all_sections_found": 0,
+      "questions": 127,
+      "all_sections_found": 127,
+      "failures": []
+    },
+    "R7_answer_key": {
+      "passed": true,
+      "questions": 98,
+      "agree": 98,
+      "failures": []
+    },
+    "R8_exceptions_and_versions": {
+      "passed": true,
       "failures": []
     },
     "R9_not_covered": {
       "passed": true,
-      "searches": [],
+      "searches": [
+        {
+          "id": "S1-026",
+          "terms": [
+            "jury"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-027",
+          "terms": [
+            "parking",
+            "car park"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-028",
+          "terms": [
+            "dress code",
+            "clothing",
+            "uniform"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-029",
+          "terms": [
+            "volunteer*"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-030",
+          "terms": [
+            "health insurance",
+            "medical insurance",
+            "dental"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-057",
+          "terms": [
+            "bereave*",
+            "compassionate",
+            "funeral*"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-058",
+          "terms": [
+            "sabbatical",
+            "career break"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-059",
+          "terms": [
+            "relocat*"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-060",
+          "terms": [
+            "childcare",
+            "nursery",
+            "creche"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-086",
+          "terms": [
+            "pension*",
+            "provident fund",
+            "retirement"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-087",
+          "terms": [
+            "gym",
+            "wellbeing allowance"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-088",
+          "terms": [
+            "pets",
+            "dogs"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-089",
+          "terms": [
+            "company car",
+            "company cars",
+            "electric car*",
+            "charging point*"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-090",
+          "terms": [
+            "smok*",
+            "vaping"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-117",
+          "terms": [
+            "share option*",
+            "stock option*",
+            "share scheme*"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-118",
+          "terms": [
+            "heatwave",
+            "room temperature",
+            "air conditioning"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-119",
+          "terms": [
+            "prayer",
+            "quiet room"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S1-120",
+          "terms": [
+            "birthday*"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S2-026",
+          "terms": [
+            "dress code",
+            "attire",
+            "clothing",
+            "dress"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S2-027",
+          "terms": [
+            "furniture",
+            "ergonomic*",
+            "home office",
+            "office chair*",
+            "stipend"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S2-028",
+          "terms": [
+            "cash award*",
+            "award amount*",
+            "bonus*",
+            "performance award*"
+          ],
+          "matches": {
+            "gsa-time-and-leave:chapter-12:4.2.4:1": [
+              "performance award*"
+            ],
+            "gsa-time-and-leave:chapter-12:5.1.2:1": [
+              "cash award*"
+            ]
+          },
+          "cleared": [
+            "gsa-time-and-leave:chapter-12:4.2.4:1",
+            "gsa-time-and-leave:chapter-12:5.1.2:1"
+          ]
+        },
+        {
+          "id": "S2-029",
+          "terms": [
+            "parking",
+            "car park*",
+            "parking permit*"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "S2-030",
+          "terms": [
+            "phone bill*",
+            "stipend",
+            "reimburs*",
+            "mobile allowance*"
+          ],
+          "matches": {
+            "gsa-telework:7.1:1": [
+              "reimburs*"
+            ],
+            "gsa-time-and-leave:chapter-15:1.1:1": [
+              "reimburs*"
+            ],
+            "gsa-time-and-leave:chapter-20:4:1": [
+              "reimburs*"
+            ],
+            "gsa-grievance-procedures:7:1": [
+              "reimburs*"
+            ]
+          },
+          "cleared": [
+            "gsa-grievance-procedures:7:1",
+            "gsa-telework:7.1:1",
+            "gsa-time-and-leave:chapter-15:1.1:1",
+            "gsa-time-and-leave:chapter-20:4:1"
+          ]
+        }
+      ],
       "failures": []
     },
     "R11_no_copied_wording": {
@@ -33,11 +296,320 @@
       "passed": true,
       "failures": [],
       "flagged": []
+    },
+    "R18_also_acceptable": {
+      "passed": true,
+      "candidates": [
+        {
+          "id": "S1-001",
+          "section": "HR-03 | none | Appendix A",
+          "settled": "accepted"
+        },
+        {
+          "id": "S1-006",
+          "section": "IT-02 | none | 6",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-008",
+          "section": "IT-10 | none | 5",
+          "settled": "accepted"
+        },
+        {
+          "id": "S1-010",
+          "section": "IT-13 | none | 6",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-018",
+          "section": "HR-13-OLD | none | Appendix A",
+          "settled": "accepted"
+        },
+        {
+          "id": "S1-034",
+          "section": "HR-12 | none | 5",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-035",
+          "section": "HR-13 | none | Appendix A",
+          "settled": "accepted"
+        },
+        {
+          "id": "S1-037",
+          "section": "HR-15 | none | 5",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-041",
+          "section": "IT-08 | none | 5",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-041",
+          "section": "IT-08 | none | Appendix A",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-045",
+          "section": "HR-01 | none | Appendix A",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-047",
+          "section": "HR-13 | none | Appendix A",
+          "settled": "accepted"
+        },
+        {
+          "id": "S1-052",
+          "section": "IT-03-OLD | none | 6",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-053",
+          "section": "IT-17 | none | Appendix A",
+          "settled": "accepted"
+        },
+        {
+          "id": "S1-062",
+          "section": "HR-03 | none | 6",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-062",
+          "section": "HR-03 | none | 9",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-068",
+          "section": "HR-15 | none | 7",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-069",
+          "section": "HR-16 | none | 5",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-069",
+          "section": "HR-16 | none | 8",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-077",
+          "section": "IT-03 | none | Appendix A",
+          "settled": "accepted"
+        },
+        {
+          "id": "S1-102",
+          "section": "HR-07 | none | 8",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-102",
+          "section": "HR-07 | none | 9",
+          "settled": "rejected"
+        },
+        {
+          "id": "S1-105",
+          "section": "IT-10 | none | 5",
+          "settled": "rejected"
+        }
+      ],
+      "settled": 23,
+      "accepted": 7,
+      "failures": []
+    },
+    "R13_R14_split": {
+      "passed": true,
+      "set1_tuning": 35,
+      "set1_final": 85,
+      "by_type": {
+        "current-version": {
+          "tuning": 3,
+          "final": 7
+        },
+        "exception": {
+          "tuning": 6,
+          "final": 14
+        },
+        "fact": {
+          "tuning": 15,
+          "final": 35
+        },
+        "old-version": {
+          "tuning": 1,
+          "final": 3
+        },
+        "process": {
+          "tuning": 2,
+          "final": 5
+        },
+        "two-sections": {
+          "tuning": 3,
+          "final": 8
+        },
+        "unanswerable": {
+          "tuning": 5,
+          "final": 13
+        }
+      },
+      "failures": []
+    },
+    "R15_frozen": {
+      "passed": true,
+      "version": "1.0",
+      "frozen": true,
+      "changelog_versions": [
+        "1.0"
+      ],
+      "failures": []
+    },
+    "R16_hand_review": {
+      "passed": true,
+      "reviewed": 150,
+      "questions": 150,
+      "failures": []
     }
+  },
+  "frozen": {
+    "version": "1.0",
+    "questions_sha256": "4c5f50d2967fcbc7a00d30abc629a214319d560075341bf734059d2b17478c82"
+  },
+  "R17_no_paid_service": {
+    "api_key_needed": false,
+    "search_results_used": false,
+    "how_checked": "the scripts import only the standard library and project code, and tests/testset/test_freeze.py runs the check with no API keys and the network blocked"
+  },
+  "mix": {
+    "counts": {
+      "R1_by_set": {
+        "set1": {
+          "total": 120,
+          "answerable": 102,
+          "unanswerable": 18
+        },
+        "set2": {
+          "total": 30,
+          "answerable": 25,
+          "unanswerable": 5
+        }
+      },
+      "by_part": {
+        "set1": {
+          "tuning": 35,
+          "final": 85
+        },
+        "set2": {
+          "final": 30
+        }
+      },
+      "by_type": {
+        "set1": {
+          "fact": 50,
+          "exception": 20,
+          "current-version": 10,
+          "old-version": 4,
+          "two-sections": 11,
+          "process": 7,
+          "unanswerable": 18
+        },
+        "set2": {
+          "fact": 14,
+          "process": 4,
+          "exception": 1,
+          "two-sections": 3,
+          "current-version": 1,
+          "old-version": 2,
+          "unanswerable": 5
+        }
+      },
+      "R2_set1_by_policy": {
+        "HR-01": 6,
+        "HR-02": 4,
+        "HR-03": 4,
+        "HR-04": 4,
+        "HR-05": 3,
+        "HR-06": 4,
+        "HR-07": 3,
+        "HR-08": 1,
+        "HR-09": 3,
+        "HR-10": 1,
+        "HR-11": 3,
+        "HR-12": 4,
+        "HR-13": 8,
+        "HR-14": 3,
+        "HR-15": 2,
+        "HR-16": 2,
+        "HR-17": 1,
+        "HR-18": 3,
+        "IT-01": 1,
+        "IT-02": 2,
+        "IT-03": 5,
+        "IT-04": 3,
+        "IT-05": 4,
+        "IT-06": 3,
+        "IT-07": 2,
+        "IT-08": 2,
+        "IT-09": 2,
+        "IT-10": 3,
+        "IT-11": 2,
+        "IT-12": 2,
+        "IT-13": 2,
+        "IT-14": 2,
+        "IT-15": 2,
+        "IT-16": 2,
+        "IT-17": 2
+      },
+      "R3_set2_by_document": {
+        "gsa-telework": 3,
+        "gsa-time-and-leave": 5,
+        "gsa-maintaining-discipline": 3,
+        "gsa-grievance-procedures": 2,
+        "gsa-performance-appraisal": 2,
+        "gsa-it-rules-of-behavior": 3,
+        "gsa-it-security-policy": 3,
+        "gsa-access-control": 2,
+        "gsa-identification-authentication": 2,
+        "gsa-it-rules-of-behavior-2019": 2
+      },
+      "R3_time_and_leave_chapters": [
+        "Chapter 11: Court Leave",
+        "Chapter 2: Hours of Duty/Work Schedules",
+        "Chapter 6: Annual Leave",
+        "Chapter 7: Sick Leave"
+      ],
+      "R5_from_gaps": 17,
+      "by_writer": {
+        "claude": 140,
+        "user": 10
+      },
+      "by_style": {
+        "normal": 139,
+        "casual": 11
+      }
+    },
+    "targets_met": true,
+    "flags": []
   },
   "metrics": {
     "correct_sections_found": {
-      "value": null,
+      "value": 1.0,
+      "target": 1.0,
+      "met": true
+    },
+    "answer_key_agreement_set1": {
+      "value": 1.0,
+      "target": 1.0,
+      "met": true
+    },
+    "candidates_settled": {
+      "value": 1.0,
+      "target": 1.0,
+      "met": true
+    },
+    "hand_review": {
+      "value": 1.0,
       "target": 1.0,
       "met": true
     },
@@ -48,7 +620,7 @@
     }
   },
   "files": {
-    "questions_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "questions_sha256": "4c5f50d2967fcbc7a00d30abc629a214319d560075341bf734059d2b17478c82",
     "chunks_set1_sha256": "8313e85958587c528e99498796974d431409802987d14ff262d4a5508b22f67c",
     "chunks_set2_sha256": "008e49742b22c929f4cec7adfecdbc37f5c3a491025e19cde43158d56a8f2013"
   }

@@ -172,3 +172,192 @@ def check_not_covered(
         elif uncleared:
             failures.append({"id": question["id"], "reason": "matches not cleared in hand review", "chunks": uncleared})
     return {"searches": results, "failures": failures}
+
+
+# --- Answer key and versions (T4) ------------------------------------------------
+
+FACTS = ROOT / "data/synthetic/reference/facts.csv"
+CURRENT, SUPERSEDED = "current", "superseded"
+
+
+def load_rules(path: Path = FACTS) -> dict[str, dict]:
+    with path.open(newline="", encoding="utf-8") as f:
+        return {row["rule_id"]: row for row in csv.DictReader(f)}
+
+
+def exception_cases(path: Path = PLANTED_CASES) -> list[dict]:
+    """Each planted exception: the general rule first, then the exception to it."""
+    with path.open(newline="", encoding="utf-8") as f:
+        return [row for row in csv.DictReader(f) if row["type"] == "exception"]
+
+
+def contains(text: str, value: str) -> bool:
+    """Whole-value match, any case, so "5 days" isn't found inside "25 days"."""
+    flat = " ".join(text.split())
+    return re.search(rf"(?<![\w.]){re.escape(value)}(?!\w)", flat, re.I) is not None
+
+
+def check_answer_key(questions: list[dict], rules: dict[str, dict]) -> dict:
+    """R7: each rule's section is a correct section, and the answer states its value.
+
+    A rule's section is a paragraph such as 3.2. Set 1 chunks are whole sections,
+    so 3.2 belongs to section 3, as in `scripts/ingestion/check_rules.py`.
+    """
+    failures = []
+    checked = [q for q in questions if q["set"] == 1 and q["rule_ids"]]
+    for question in checked:
+        cited = {(s["doc_id"], s["section"]) for s in question["sections"] if s["chapter"] == "none"}
+        for rule_id in question["rule_ids"]:
+            rule = rules.get(rule_id)
+            if rule is None:
+                failures.append({"id": question["id"], "rule": rule_id, "reason": "rule is not in facts.csv"})
+                continue
+            section = rule["section"].split(".")[0]
+            if (rule["policy_id"], section) not in cited:
+                failures.append({"id": question["id"], "rule": rule_id,
+                                 "reason": f"sections don't include {rule['policy_id']} section {section}"})
+            if not contains(question["answer"], rule["value"]):
+                failures.append({"id": question["id"], "rule": rule_id,
+                                 "reason": f"answer doesn't state the value {rule['value']!r}"})
+    passed = len({q["id"] for q in checked} - {f["id"] for f in failures})
+    return {"questions": len(checked), "agree": passed, "failures": failures}
+
+
+def document_status(chunks_by_set: dict[int, list[dict]]) -> dict[tuple[int, str], str]:
+    return {(number, c["doc_id"]): c["status"] for number, chunks in chunks_by_set.items() for c in chunks}
+
+
+def names_group(text: str, group: str) -> bool:
+    """The group as whole words, any case, singular or plural: "new starters" names "new starter"."""
+    words = r"\s+".join(re.escape(word) for word in group.split())
+    return re.search(rf"(?<!\w){words}s?(?!\w)", text, re.I) is not None
+
+
+def check_versions_and_exceptions(
+    questions: list[dict],
+    chunks_by_set: dict[int, list[dict]],
+    rules: dict[str, dict],
+    cases: list[dict],
+) -> dict:
+    """R8: exception questions use the exception rule; version questions cite the right version.
+
+    Current-version questions cite only current documents and old-version
+    questions only superseded ones, in both sets. Exceptions are checked in Set 1,
+    where the answer key lists them.
+    """
+    status = document_status(chunks_by_set)
+    exception_rules = {case["second_rule"] for case in cases}
+    general_rules = {case["first_rule"] for case in cases}
+    failures = []
+    for question in questions:
+        kind, qid = question["type"], question["id"]
+        if kind in ("current-version", "old-version"):
+            wanted = CURRENT if kind == "current-version" else SUPERSEDED
+            wrong = [s["doc_id"] for s in question["sections"] if status.get((question["set"], s["doc_id"])) != wanted]
+            if wrong:
+                failures.append({"id": qid, "reason": f"{kind} question cites a document that isn't {wanted}", "documents": wrong})
+        if kind == "exception" and question["set"] == 1:
+            used = [rules[r] for r in question["rule_ids"] if r in exception_rules and r in rules]
+            if not used:
+                reason = ("uses only the general rule" if set(question["rule_ids"]) & general_rules
+                          else "names no exception rule from planted-cases.csv")
+                failures.append({"id": qid, "reason": reason})
+                continue
+            groups = sorted({rule["applies_to"] for rule in used})
+            if all(group == "all" for group in groups):
+                failures.append({"id": qid, "reason": "the answer key gives no group for this exception"})
+            elif not any(names_group(question["question"], group) for group in groups if group != "all"):
+                failures.append({"id": qid, "reason": f"question doesn't name who the exception is for: {', '.join(groups)}"})
+    return {"failures": failures}
+
+
+# --- Also-acceptable sections (T8a, R18) -------------------------------------------
+
+CONFIRMED = "R18 confirmed"  # written into the hand-review note when the user confirms
+
+
+def section_key(section: dict) -> tuple[str, str, str]:
+    return (section["doc_id"], section["chapter"], section["section"])
+
+
+def section_ref(key: tuple[str, str, str]) -> str:
+    """How a section is written in `rejected_alternatives`: "HR-13 | none | Appendix A"."""
+    return " | ".join(key)
+
+
+def parse_refs(value: str) -> set[tuple[str, str, str]]:
+    refs = set()
+    for item in split_terms(value):
+        parts = tuple(part.strip() for part in item.split("|"))
+        if len(parts) == 3:
+            refs.add(parts)
+    return refs
+
+
+def section_texts_by_key(chunks: list[dict]) -> dict[tuple[str, str, str], str]:
+    """All the text of each known section, with the parts of a split section joined."""
+    texts = {}
+    for chunk in chunks:
+        if chunk["section"] != UNKNOWN:
+            key = (chunk["doc_id"], chunk["chapter"], chunk["section"])
+            texts[key] = texts.get(key, "") + "\n" + chunk["text"]
+    return texts
+
+
+def alternative_candidates(question: dict, texts: dict, rules: dict[str, dict]) -> list[tuple[str, str, str]]:
+    """Other sections of the same policies that state every one of the question's rule values."""
+    question_rules = [rules[r] for r in question["rule_ids"] if r in rules]
+    if not question_rules:
+        return []
+    policies = {rule["policy_id"] for rule in question_rules}
+    own = {section_key(s) for s in question["sections"]}
+    return sorted(
+        key
+        for key, text in texts.items()
+        if key[0] in policies and key not in own and all(contains(text, rule["value"]) for rule in question_rules)
+    )
+
+
+def check_also_acceptable(
+    questions: list[dict],
+    chunks_by_set: dict[int, list[dict]],
+    rules: dict[str, dict],
+    review: dict[str, dict],
+) -> dict:
+    """R18: also-acceptable sections exist and aren't correct sections; every candidate is settled.
+
+    Candidates are found for Set 1 questions with rule IDs. Each must be in the
+    question's `also_acceptable` list or in `rejected_alternatives` in the hand review.
+    Questions with either list need the user's confirmation in the hand-review note.
+    """
+    texts = {n: section_texts_by_key(chunks) for n, chunks in chunks_by_set.items()}
+    failures, candidates, unconfirmed = [], [], []
+    for question in questions:
+        qid, row = question["id"], review.get(question["id"], {})
+        accepted = {section_key(s) for s in question["also_acceptable"]}
+        rejected = parse_refs(row.get("rejected_alternatives", ""))
+        known = texts.get(question["set"], {})
+        for key in sorted(accepted):
+            if key[2] == UNKNOWN:
+                failures.append({"id": qid, "section": section_ref(key), "reason": "also-acceptable section is unknown"})
+            elif key not in known:
+                failures.append({"id": qid, "section": section_ref(key), "reason": "no chunk has this also-acceptable section"})
+            if key in {section_key(s) for s in question["sections"]}:
+                failures.append({"id": qid, "section": section_ref(key), "reason": "also-acceptable section is already a correct section"})
+        found = alternative_candidates(question, known, rules) if question["set"] == 1 else []
+        for key in found:
+            settled = "accepted" if key in accepted else "rejected" if key in rejected else "unsettled"
+            candidates.append({"id": qid, "section": section_ref(key), "settled": settled})
+            if settled == "unsettled":
+                failures.append({"id": qid, "section": section_ref(key), "reason": "candidate not settled in also_acceptable or rejected_alternatives"})
+        if (accepted or rejected) and CONFIRMED not in row.get("note", ""):
+            unconfirmed.append(qid)
+    for qid in unconfirmed:
+        failures.append({"id": qid, "reason": "also-acceptable or rejected sections not yet confirmed by the user"})
+    settled = sum(c["settled"] != "unsettled" for c in candidates)
+    return {
+        "candidates": candidates,
+        "settled": settled,
+        "accepted": sum(len(q["also_acceptable"]) for q in questions),
+        "failures": failures,
+    }

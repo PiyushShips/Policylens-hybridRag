@@ -62,7 +62,7 @@ def test_id_of_removed_question_is_rejected():
 def test_unanswerable_with_sections_is_rejected():
     bad = question("S1-007", "unanswerable", sections=[section("HR-01", "3")])
     errors = errors_for(bad)
-    assert "S1-007: an unanswerable question can't have sections, paragraphs or rule IDs" in errors
+    assert "S1-007: an unanswerable question can't have sections, paragraphs, rule IDs or also-acceptable sections" in errors
 
 
 @pytest.mark.parametrize(
@@ -78,7 +78,8 @@ def test_unanswerable_with_sections_is_rejected():
         ({"gap_id": "G03"}, "only unanswerable questions have a gap_id"),
         ({"gap_id": "gap 3"}, "gap_id must be empty"),
         ({"sections": []}, "an answerable question needs at least one section"),
-        ({"sections": [{"doc_id": "HR-01", "section": "3"}]}, "each section needs exactly"),
+        ({"sections": [{"doc_id": "HR-01", "section": "3"}]}, "each entry in sections needs exactly"),
+        ({"also_acceptable": [{"doc_id": "HR-01"}]}, "each entry in also_acceptable needs exactly"),
         ({"rule_ids": [""]}, "rule_ids must be a list of non-empty text"),
     ],
 )

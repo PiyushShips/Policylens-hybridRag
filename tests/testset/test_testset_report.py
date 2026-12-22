@@ -25,10 +25,10 @@ def write_files(tmp_path, questions):
     return questions_file, chunk_files
 
 
-REVIEW_HEADER = "question_id,reviewed_by,date,action,note,pdf_page,evidence,search_terms,cleared_chunks\n"
+REVIEW_HEADER = "question_id,reviewed_by,date,action,note,pdf_page,evidence,search_terms,cleared_chunks,rejected_alternatives\n"
 
 
-def run(tmp_path, questions, review_rows=("S2-002,user,2026-12-22,kept,,,,car park*,",)):
+def run(tmp_path, questions, review_rows=("S2-002,user,2026-12-22,kept,,,,car park*,,",)):
     questions_file, chunk_files = write_files(tmp_path, questions)
     report_file = tmp_path / "report.json"
     review = tmp_path / "hand-review.csv"
@@ -69,7 +69,7 @@ def test_format_errors_fail_and_skip_r6(tmp_path):
 def test_removed_id_in_hand_review_is_caught(tmp_path):
     questions_file, chunk_files = write_files(tmp_path, [question("S1-001", "fact")])
     review = tmp_path / "hand-review.csv"
-    review.write_text(REVIEW_HEADER + "S1-001,user,2026-12-22,removed,duplicate,,,,\n")
+    review.write_text(REVIEW_HEADER + "S1-001,user,2026-12-22,removed,duplicate,,,,,\n")
     assert main(questions_file, chunk_files, tmp_path / "report.json", review) == 1
 
 
