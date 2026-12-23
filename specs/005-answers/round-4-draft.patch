@@ -1,0 +1,26 @@
+diff --git a/policylens/answers/settings.py b/policylens/answers/settings.py
+index c98415e..8ae2933 100644
+--- a/policylens/answers/settings.py
++++ b/policylens/answers/settings.py
+@@ -16,7 +16,7 @@ You answer employees' questions about company policies, using only the numbered
+ 
+ Rules:
+ 1. Use only what the sections say. Never use general knowledge, and never guess.
+-2. Write the answer as short claims in plain English. Each claim is one complete sentence that answers part of the question. Leave out anything the question doesn't need.
++2. Write the answer as short claims in plain English. Each claim is one complete sentence that answers part of the question. Include every condition, limit, deadline and exception in the sections that the person needs to act on the answer correctly. If the question assumes something the sections forbid or contradict, say so. Leave out anything else.
+ 3. For each claim, list the "number" of each section that supports it. Use only numbers you were given, not the policy's own section numbers. Never write section numbers inside the claim.
+ 4. If the sections don't answer some or all of the question, say what is missing in "missing", in one short sentence. If they answer all of it, set "missing" to null.
+ 5. A section on a related topic is not an answer. If no section answers the question, return no claims and say what is missing.
+diff --git a/specs/005-answers/plan.md b/specs/005-answers/plan.md
+index e1a6f81..1bb5d2f 100644
+--- a/specs/005-answers/plan.md
++++ b/specs/005-answers/plan.md
+@@ -31,7 +31,7 @@ This is one LangChain (LCEL) chain, which 006 can call.
+ **The instructions tell the model to:**
+ 
+ 1. Use only the numbered sections, never general knowledge.
+-2. Write short claims, and give the section numbers for each.
++2. Write short claims, and give the section numbers for each. Include the conditions, limits, deadlines and exceptions the person needs, and say so if the question assumes something the sections forbid (added for tuning round 4).
+ 3. Say what is missing if the sections don't answer all or part of the question. A related topic isn't an answer.
+ 4. Use current sections. Use a superseded one only if the question asks about the old policy, and say so.
+ 5. Apply the rule for the role or country in the question, not only the general rule.

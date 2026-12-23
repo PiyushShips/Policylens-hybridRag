@@ -227,7 +227,7 @@ def test_missing_chunk_file(setup, capsys):
 
 def test_mixed_versions(setup, capsys):
     questions = load(setup["questions_file"])
-    questions[3]["version"] = "1.1"
+    questions[3]["version"] = "1.0"
     write_lines(setup["questions_file"], questions)
     stops(setup, capsys, "mixes test set versions 1.0, 1.1")
 
@@ -307,5 +307,5 @@ def test_git_state_still_ignores_scripts_for_earlier_reports(setup):
 
 def test_inputs_give_the_version_and_checksums(setup):
     inputs = load_inputs(setup["questions_file"], setup["chunk_files"])
-    assert inputs.version == "1.0"
+    assert inputs.version == "1.1"
     assert all(len(value) == 64 for value in inputs.checksums.values())

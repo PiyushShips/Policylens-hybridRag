@@ -32,6 +32,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
 
 - [ ] **T6. Choose the settings (paid)**
   - **Do:** the user commits T1-T5 first. Run up to 6 tuning rounds, judge each one, choose by the plan's rule, run the 12 probes again with the winner, and write `docs/decisions/005-answers.md`.
+  - **Added 2026-12-23 (plan, proposed change 1):** rounds 1-3 are judged again with test set 1.1, using `--corrected-answers`, before the winner is chosen.
   - **Covers:** R3, R5, R6, R8, R9
   - **Test:** every round is saved with its reason. The winner follows the rule when worked out separately. All 12 probes pass. No final question has been answered. The user agrees to the settings.
 

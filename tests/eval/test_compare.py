@@ -292,7 +292,11 @@ def test_the_saved_before_file_compared_with_itself_has_no_moves(tmp_path):
     files = [tmp_path / BEFORE.name, tmp_path / f"copy-{BEFORE.name}"]
     for path in files:
         path.write_bytes(BEFORE.read_bytes())
-    assert main([str(path) for path in files]) == 0
+    # The run used version 1.0 of the test set, so it needs the questions from its own commit.
+    commit = json.loads(BEFORE.read_text())["run"]["git_commit"]
+    old = tmp_path / "questions.jsonl"
+    old.write_bytes(subprocess.check_output(["git", "show", f"{commit}:eval/questions.jsonl"], cwd=ROOT))
+    assert main([str(path) for path in files], questions_file=old) == 0
     [path] = tmp_path.glob("comparison-*.json")
     for name, count in (("set1_final", 72), ("set1_tuning", 30), ("set2", 25)):
         group = json.loads(path.read_text())["groups"][name]

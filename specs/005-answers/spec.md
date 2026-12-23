@@ -13,7 +13,7 @@ Turn search results into a short written answer that cites the exact policy sect
 **Inputs**
 
 - Vector search in Qdrant Edge, as chosen in `docs/decisions/004-search-for-answers.md`, with the chunks and vectors unchanged
-- `eval/questions.jsonl` version 1.0, with its correct answers and sections
+- `eval/questions.jsonl` version 1.1, with its correct answers and sections. Tuning rounds 1-3 were run and first judged with version 1.0
 - OpenAI `gpt-6-luna` for answers, and also as judge, in separate calls with separate instructions. It is paid. This replaces `gpt-6.1-terra` as judge (decision 6)
 
 **Outputs**

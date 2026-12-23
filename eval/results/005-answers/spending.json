@@ -1,5 +1,5 @@
 {
-  "total_usd": 0.0034994,
+  "total_usd": 0.0540528,
   "runs": [
     {
       "started": "2026-12-23T15:40:44+05:30",
@@ -14,6 +14,48 @@
       "calls": 12,
       "failed_calls": 0,
       "cost_usd": 0.0023925
+    },
+    {
+      "started": "2026-12-23T15:59:21+05:30",
+      "name": "answers, tuning",
+      "calls": 35,
+      "failed_calls": 0,
+      "cost_usd": 0.0058088
+    },
+    {
+      "started": "2026-12-23T16:00:00+05:30",
+      "name": "judge, tuning",
+      "calls": 30,
+      "failed_calls": 0,
+      "cost_usd": 0.0083638
+    },
+    {
+      "started": "2026-12-23T16:00:28+05:30",
+      "name": "answers, tuning",
+      "calls": 35,
+      "failed_calls": 0,
+      "cost_usd": 0.0075601
+    },
+    {
+      "started": "2026-12-23T16:00:36+05:30",
+      "name": "judge, tuning",
+      "calls": 29,
+      "failed_calls": 0,
+      "cost_usd": 0.009494
+    },
+    {
+      "started": "2026-12-23T16:01:01+05:30",
+      "name": "answers, tuning",
+      "calls": 35,
+      "failed_calls": 0,
+      "cost_usd": 0.0089411
+    },
+    {
+      "started": "2026-12-23T16:01:13+05:30",
+      "name": "judge, tuning",
+      "calls": 30,
+      "failed_calls": 0,
+      "cost_usd": 0.0103856
     }
   ]
 }

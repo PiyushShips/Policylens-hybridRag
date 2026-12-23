@@ -99,9 +99,9 @@ class World:
     def test_judge(self):
         judge_module.main(["--test", "--reason", "t"], lambda s: fake_judge_test(), self.results, self.spending)
 
-    def verdicts(self, path):
+    def verdicts(self, path, *options):
         return judge_module.main(
-            [str(path), "--reason", "a test"], self.judge, self.results, self.spending, self.private, **self.files,
+            [str(path), "--reason", "a test", *options], self.judge, self.results, self.spending, self.private, **self.files,
             count=len, repository=self.repository,
         )  # fmt: skip
 
@@ -355,3 +355,124 @@ def test_picks_cannot_change_once_final_answers_exist(world, tmp_path, capsys):
     final(world)
     assert grade_module.main(["pick"], tmp_path / "sample.json", world.results) == 1
     assert "can't be made or changed" in capsys.readouterr().err
+
+
+# Judging a tuning run again after expected answers were corrected (plan, proposed change 1)
+
+
+def commit(world):
+    git(world.repository, "add", ".")
+    git(world.repository, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "change")
+
+
+def correct(world, change, version="9.9"):
+    questions = load(world.files["questions_file"])
+    change(questions)
+    for question in questions:
+        question["version"] = version
+    write_lines(world.files["questions_file"], questions)
+    commit(world)
+
+
+def new_answer(questions):
+    next(q for q in questions if q["id"] == "S1-017")["answer"] = "A corrected answer."
+
+
+@pytest.fixture
+def tuned(world):
+    """A judged tuning run, with the questions file kept in the repository like the real one."""
+    (world.repository / "eval").mkdir()
+    path = world.repository / "eval/questions.jsonl"
+    path.write_bytes(world.files["questions_file"].read_bytes())
+    world.files["questions_file"] = path
+    commit(world)
+    world.test_judge()
+    assert world.run("tuning") == 0
+    [world.answers] = world.saved("tuning")
+    assert world.verdicts(world.answers) == 0
+    world.judged.clear()
+    return world
+
+
+def refuses(world, capsys, message, path=None):
+    before = {file: file.read_bytes() for file in world.results.glob("*-judged*")}
+    capsys.readouterr()
+    assert world.verdicts(path or world.answers, "--corrected-answers") == 1
+    assert message in capsys.readouterr().err
+    assert world.judged == []
+    assert {file: file.read_bytes() for file in world.results.glob("*-judged*")} == before
+
+
+def test_corrected_answers_are_judged_and_the_first_verdicts_kept(tuned, capsys):
+    first = tuned.answers.with_name(f"{tuned.answers.stem}-judged.json")
+    before = first.read_bytes()
+    correct(tuned, new_answer)
+    assert tuned.verdicts(tuned.answers) == 1  # without the option, it is still refused
+    assert tuned.judged == []
+    assert tuned.verdicts(tuned.answers, "--corrected-answers") == 0
+    assert "A corrected answer." in [shown["correct_answer"] for shown in tuned.judged]
+    again = read(tuned.answers.with_name(f"{tuned.answers.stem}-judged-9.9.json"))
+    assert again["test_set"]["version"] == "9.9"
+    assert again["test_set"]["questions_sha256"] != read(tuned.answers)["inputs"]["questions_sha256"]
+    assert again["answers"] == read(first)["answers"] and again["settings"] == read(first)["settings"]
+    assert first.read_bytes() == before
+    assert len(tuned.saved("tuning")) == 1  # it doesn't count as another tuning run
+    tuned.judged.clear()
+    refuses(tuned, capsys, "already exists")
+
+
+def swap(field, value):
+    def change(questions):
+        new_answer(questions)
+        questions[0][field] = value
+
+    return change
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        swap("question", "Another question?"),
+        swap("type", "process"),
+        swap("part", "final"),
+        swap("also_acceptable", [{"doc_id": "HR-01", "chapter": "none", "section": "3"}]),
+        lambda questions: questions[0].update(sections=questions[1]["sections"]),
+        lambda questions: questions.pop(),
+    ],
+    ids=["question", "type", "split", "also acceptable", "section", "removed"],
+)
+def test_any_other_change_to_the_questions_is_refused(tuned, capsys, change):
+    correct(tuned, change)
+    refuses(tuned, capsys, "more than the expected answers changed")
+
+
+def test_changed_chunks_are_refused(tuned, capsys):
+    correct(tuned, new_answer)
+    path = tuned.files["chunk_files"][1]
+    path.write_text(path.read_text().replace(SECTION_TEXT, "Other text", 1))
+    refuses(tuned, capsys, "made from other files")
+
+
+def test_nothing_to_correct_is_refused(tuned, capsys):
+    tuned.answers.with_name(f"{tuned.answers.stem}-judged.json").unlink()
+    refuses(tuned, capsys, "hasn't changed")
+
+
+def test_questions_that_do_not_match_the_saved_checksum_are_refused(tuned, capsys):
+    correct(tuned, new_answer)
+    record = read(tuned.answers)
+    record["inputs"]["questions_sha256"] = "0" * 64
+    tuned.answers.write_text(json.dumps(record))
+    refuses(tuned, capsys, "aren't the ones these answers were made from")
+    record["run"]["git_commit"] = "0" * 40
+    tuned.answers.write_text(json.dumps(record))
+    refuses(tuned, capsys, "can't be read from git")
+
+
+def test_final_answers_are_never_judged_again(tuned, capsys):
+    assert tuned.run("final") == 0
+    [path] = tuned.saved("final")
+    tuned.grade("sheet", path)
+    tuned.grade("save", download(tuned, path))
+    correct(tuned, new_answer)
+    refuses(tuned, capsys, "only tuning answers", path)

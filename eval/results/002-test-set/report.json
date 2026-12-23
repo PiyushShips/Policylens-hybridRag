@@ -1,9 +1,9 @@
 {
-  "run_date": "2026-12-22",
-  "git_commit": "aa5ee7e57a4279ac44481042883951376ffaad01",
+  "run_date": "2026-12-23",
+  "git_commit": "5057f097c0944247bfcd8e674a7e7562afcf8d7e",
   "uncommitted_changes": false,
   "versions": [
-    "1.0"
+    "1.1"
   ],
   "counts": {
     "questions": 150,
@@ -458,9 +458,10 @@
     },
     "R15_frozen": {
       "passed": true,
-      "version": "1.0",
+      "version": "1.1",
       "frozen": true,
       "changelog_versions": [
+        "1.1",
         "1.0"
       ],
       "failures": []
@@ -473,8 +474,8 @@
     }
   },
   "frozen": {
-    "version": "1.0",
-    "questions_sha256": "4c5f50d2967fcbc7a00d30abc629a214319d560075341bf734059d2b17478c82"
+    "version": "1.1",
+    "questions_sha256": "54b5b89bcce8dba6affa137fff2bce2da65d77c3998495b8d37f1a2cc026550c"
   },
   "R17_no_paid_service": {
     "api_key_needed": false,
@@ -620,7 +621,7 @@
     }
   },
   "files": {
-    "questions_sha256": "4c5f50d2967fcbc7a00d30abc629a214319d560075341bf734059d2b17478c82",
+    "questions_sha256": "54b5b89bcce8dba6affa137fff2bce2da65d77c3998495b8d37f1a2cc026550c",
     "chunks_set1_sha256": "8313e85958587c528e99498796974d431409802987d14ff262d4a5508b22f67c",
     "chunks_set2_sha256": "008e49742b22c929f4cec7adfecdbc37f5c3a491025e19cde43158d56a8f2013"
   }

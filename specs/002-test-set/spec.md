@@ -153,6 +153,8 @@ Approved by the user on 2026-12-22, following the recommendations in the draft.
 
 6. **Also-acceptable sections in scoring:** 003 counts a hit when a correct section or an also-acceptable section is in the top 5. For questions with several correct sections, the stricter "all sections found" number in decision 2 uses the correct sections only. The final rule is set in the 003 spec.
 
+**Change 2, 2026-12-23 (approved by the user 2026-12-23):** during 005, 8 Set 1 answers were found to disagree with the policy text or to leave out part of the rule. They were corrected in version 1.1, as R15 allows. The changelog lists each one, and says that the tuning scores were already known. No requirement changes.
+
 ## Done when
 
 - [x] `eval/questions.jsonl` holds about 120 Set 1 and 30 Set 2 questions, with 20-30 unanswerable

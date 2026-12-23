@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is complete (2026-12-23), with the "before" run in `eval/results/003-baseline/`. `004-hybrid` is complete (2026-12-23), with results in `eval/results/004-hybrid/`: hybrid showed no clear difference, so the user chose vector search alone. `005-answers` is in progress: its spec, plan and tasks are approved (2026-12-23). Build the first unticked task in `specs/005-answers/tasks.md`.
+`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen, now at version 1.1 (8 answers corrected 2026-12-23, see `eval/questions-changelog.md`), with results in `eval/results/002-test-set/`. `003-baseline` is complete (2026-12-23), with the "before" run in `eval/results/003-baseline/`. `004-hybrid` is complete (2026-12-23), with results in `eval/results/004-hybrid/`: hybrid showed no clear difference, so the user chose vector search alone. `005-answers` is in progress: its spec, plan and tasks are approved (2026-12-23). Build the first unticked task in `specs/005-answers/tasks.md`.
 
 ## Working rules
 

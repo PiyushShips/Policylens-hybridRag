@@ -180,6 +180,30 @@ Also changed: `.gitignore` (`data/grading/`), `pyproject.toml` (test folder), `/
 | The model's answers change between runs | The final questions are run twice, and the difference is reported |
 | The model name starts pointing to a newer version | The file records the model name OpenAI returns with each reply. A change between runs stops the comparison |
 
+## Proposed change 1: judge the tuning rounds again with test set 1.1
+
+**Status:** Approved 2026-12-23
+
+**Why:** rounds 1-3 were judged with version 1.0, and two of its tuning answers were wrong. `judge.py` refuses to judge them again, because the questions file has changed and a judged file already exists. Both refusals are right in general, so they stay as the default.
+
+**What changes in `judge.py`:** a new option, `--corrected-answers`.
+
+1. It works on tuning files only, never final ones.
+2. It reads the old questions file from git, at the commit saved in the answers file, and checks it against the saved checksum.
+3. It goes ahead only if nothing but the correct answers, their paragraph references and the version number changed. The chunks must be identical.
+4. It saves a new file, `<answers file>-judged-1.1.json`, with the test set version and checksum. The first verdicts are kept.
+5. The judge's model, instructions and settings don't change.
+
+**How the result is used**
+
+- All three rounds are judged again, once each, and compared only with each other. Every claim gets a new verdict, so scores other than correct answers may move a little too.
+- The winner rule doesn't change.
+- "If a target is still missed" in the tuning order means missed by the winner under that rule. If the winner meets every target, tuning stops and round 4 isn't run. If it misses one, round 4 uses `round-4-draft.patch`.
+
+**Tests, with made-up replies:** a changed answer is accepted. A changed question, type, section or split is refused, and so are changed chunks, a final file, a wrong checksum and a second run. The first judged file is untouched.
+
+**Expected cost (estimate, not a result):** about $0.03 for all three.
+
 ## Coverage
 
 | Requirement | Tasks |

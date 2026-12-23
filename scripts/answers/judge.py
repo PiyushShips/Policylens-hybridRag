@@ -2,8 +2,9 @@
 
 Usage: uv run --env-file .env python -m scripts.answers.judge --test --reason "why this run"
        uv run --env-file .env python -m scripts.answers.judge <answers file> --reason "why this run"
+       (add --corrected-answers to judge a tuning run again after expected answers were corrected)
 
-Both are paid. Final answers can only be judged once the user has graded their
+All are paid. Final answers can only be judged once the user has graded their
 sample, so that the verdicts can't influence them.
 
 `--test` It tries the judge on 12 made-up answers with known faults, and
@@ -14,6 +15,7 @@ writes the answers, so the user's own grading is the final check.
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -42,7 +44,7 @@ from scripts.answers.files import (
 from scripts.answers.grade import GRADES, check_graded
 from scripts.answers.probe import AT_ONCE, RESULTS, ROOT, as_chunks
 from scripts.answers.score import score
-from scripts.eval.inputs import InputError, load_inputs, sha256
+from scripts.eval.inputs import InputError, Inputs, load_inputs, sha256
 from scripts.testset.checks import CHUNK_FILES
 from scripts.testset.questions import QUESTIONS
 
@@ -52,6 +54,7 @@ JUDGE_REASONING = "medium"
 JUDGE_REPLY_TOKENS = 6_000
 MUST_PASS = 11
 EXPECTED_REPLY_TOKENS = 600  # for the estimate only
+CORRECTABLE = {"answer", "paragraphs", "version"}  # all that `--corrected-answers` lets differ
 NOT_IN_POLICIES = "The policies don't cover this question."
 
 JUDGE_INSTRUCTIONS = """\
@@ -211,6 +214,35 @@ def judge_settings() -> dict:
 # Judging a saved answer file (R11)
 
 
+def check_only_answers_changed(answers: dict, inputs: Inputs, questions_file: Path, repository: Path) -> None:
+    """Stop unless the expected answers are all that changed since a tuning run was answered.
+
+    The questions it used are read from git, at the commit the run recorded.
+    """
+    if answers["run"]["part"] != "tuning":
+        raise FileProblem("only tuning answers can be judged again with corrected expected answers")
+    different = [key for key, value in inputs.checksums.items() if answers["inputs"][key] != value]
+    if set(different) - {"questions_sha256"}:
+        raise FileProblem(f"the answers were made from other files: {', '.join(different)}")
+    if not different:
+        raise FileProblem("the questions file hasn't changed, so there is nothing to correct")
+    try:
+        name = questions_file.resolve().relative_to(repository.resolve()).as_posix()
+        command = ["git", "-C", str(repository), "show", f"{answers['run']['git_commit']}:{name}"]
+        old_file = subprocess.run(command, capture_output=True, check=True).stdout
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        raise FileProblem("the questions these answers were made from can't be read from git") from None
+    if hashlib.sha256(old_file).hexdigest() != answers["inputs"]["questions_sha256"]:
+        raise FileProblem("the questions in git aren't the ones these answers were made from")
+
+    def fixed(questions: list[dict]) -> list[dict]:
+        return [{key: value for key, value in question.items() if key not in CORRECTABLE} for question in questions]
+
+    old = [json.loads(line) for line in old_file.decode("utf-8").splitlines()]
+    if fixed(old) != fixed(inputs.questions):
+        raise FileProblem("more than the expected answers changed, so these answers can't be judged again")
+
+
 def judge_file(
     answers_file: Path,
     reason: str,
@@ -222,9 +254,12 @@ def judge_file(
     chunk_files: dict[int, Path],
     count: Callable[[str], int],
     repository: Path,
+    corrected: bool = False,
 ) -> Path:
     """Judge every answer that isn't a refusal, then work out the scores."""
-    path = answers_file.with_name(f"{answers_file.stem}-judged.json")
+    inputs = load_inputs(questions_file, chunk_files)
+    ending = f"judged-{inputs.version}" if corrected else "judged"
+    path = answers_file.with_name(f"{answers_file.stem}-{ending}.json")
     if path.exists():
         raise FileProblem(f"{path.name} already exists")
     git = git_state(repository, TRACKED)
@@ -236,10 +271,12 @@ def judge_file(
     answers = read(answers_file)
     if answers["run"]["part"] == "final":
         check_graded(results / GRADES, results)
-    inputs = load_inputs(questions_file, chunk_files)
-    different = [key for key, value in inputs.checksums.items() if answers["inputs"][key] != value]
-    if different:
-        raise FileProblem(f"the answers were made from other files: {', '.join(different)}")
+    if corrected:
+        check_only_answers_changed(answers, inputs, questions_file, repository)
+    else:
+        different = [key for key, value in inputs.checksums.items() if answers["inputs"][key] != value]
+        if different:
+            raise FileProblem(f"the answers were made from other files: {', '.join(different)}")
 
     questions, chunks = {q["id"]: q for q in inputs.questions}, inputs.chunks_by_id
     work = []
@@ -276,6 +313,7 @@ def judge_file(
     record = {
         "run": {"date": datetime.now().astimezone().isoformat(timespec="seconds"), **git, "reason": reason},
         "answers": {"file": answers_file.name, "sha256": sha256(answers_file)},
+        "test_set": {"version": inputs.version, "questions_sha256": inputs.checksums["questions_sha256"]},
         "settings": {**judge_settings(), "instructions_sha256": hashlib.sha256(JUDGE_INSTRUCTIONS.encode()).hexdigest()},
         "prices_per_million_usd": asdict(PRICES[JUDGE_MODEL]),
         "models_returned": sorted({verdict["usage"]["model"] for verdict in verdicts}),
@@ -302,12 +340,17 @@ def main(
     what.add_argument("answers_file", nargs="?", type=Path, help="the answers to judge")
     what.add_argument("--test", action="store_true", help="try the 12 made-up answers")
     parser.add_argument("--reason", required=True, help="why this run is needed")
+    parser.add_argument(
+        "--corrected-answers", action="store_true", help="judge a tuning run again after expected answers were corrected"
+    )
     options = parser.parse_args(arguments)
+    if options.test and options.corrected_answers:
+        parser.error("--corrected-answers needs a file of answers")
     if options.answers_file:
         try:
             path = judge_file(
                 options.answers_file, options.reason, make_ask, results, spending_file, private,
-                questions_file, chunk_files, count, repository,
+                questions_file, chunk_files, count, repository, options.corrected_answers,
             )  # fmt: skip
         except (OSError, InputError, AnswerError, SpendingLimit, FileProblem) as error:
             print(f"Stopped, and no verdicts were saved: {error}", file=sys.stderr)

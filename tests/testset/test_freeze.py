@@ -122,16 +122,16 @@ def test_frozen_only_enforces_after_freezing():
 # --- The real, frozen file ----------------------------------------------------------------
 
 
-def test_real_file_is_version_1_0_with_a_changelog_entry():
+def test_real_file_is_version_1_1_with_a_changelog_entry():
     versions = {json.loads(line)["version"] for line in QUESTIONS.open(encoding="utf-8")}
-    assert versions == {"1.0"}
-    assert "1.0" in changelog_versions(CHANGELOG)
+    assert versions == {"1.1"}
+    assert "1.1" in changelog_versions(CHANGELOG)
 
 
 def test_saved_report_shows_the_frozen_test_set():
     report = json.loads((RESULTS / "report.json").read_text(encoding="utf-8"))
-    assert report["versions"] == ["1.0"]
-    assert report["frozen"]["version"] == "1.0"
+    assert report["versions"] == ["1.1"]
+    assert report["frozen"]["version"] == "1.1"
     for name, check in report["checks"].items():
         assert check["passed"], name
         assert check.get("enforced", True), name
@@ -189,15 +189,15 @@ def test_one_changed_character_fails_until_version_and_changelog_are_updated(fro
     assert not report_of(frozen_copy)["checks"]["R15_frozen"]["passed"]
     assert run(frozen_copy) == 1, "a second run must not accept the change"
 
-    bumped = frozen_copy["questions"].read_text(encoding="utf-8").replace('"version": "1.0"', '"version": "1.1"')
+    bumped = frozen_copy["questions"].read_text(encoding="utf-8").replace('"version": "1.1"', '"version": "1.2"')
     frozen_copy["questions"].write_text(bumped, encoding="utf-8")
     assert run(frozen_copy) == 1
-    assert report_of(frozen_copy)["checks"]["R15_frozen"]["failures"] == ["the changelog has no entry for version 1.1"]
+    assert report_of(frozen_copy)["checks"]["R15_frozen"]["failures"] == ["the changelog has no entry for version 1.2"]
 
     log = frozen_copy["changelog"].read_text(encoding="utf-8")
-    frozen_copy["changelog"].write_text(log.replace("## 1.0", "## 1.1 (2026-12-23)\n\nTest change.\n\n## 1.0", 1), encoding="utf-8")
+    frozen_copy["changelog"].write_text(log.replace("## 1.1", "## 1.2 (2026-12-24)\n\nTest change.\n\n## 1.1", 1), encoding="utf-8")
     assert run(frozen_copy) == 0
-    assert report_of(frozen_copy)["frozen"]["version"] == "1.1"
+    assert report_of(frozen_copy)["frozen"]["version"] == "1.2"
 
 
 @needs_chunks
