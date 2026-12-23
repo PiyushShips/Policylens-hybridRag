@@ -180,7 +180,7 @@ def test_uncommitted_code_is_refused(world, capsys):
 
 def test_a_final_run_needs_settings_that_were_tuned(world, capsys):
     refused(world, capsys, "don't match any saved tuning run", "final")
-    world.run("tuning", "--sections", "8")
+    world.run("tuning", "--sections", "5")
     refused(world, capsys, "don't match any saved tuning run", "final")
 
 

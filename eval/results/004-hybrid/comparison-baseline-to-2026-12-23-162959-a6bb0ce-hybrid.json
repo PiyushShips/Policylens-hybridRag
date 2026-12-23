@@ -1,0 +1,571 @@
+{
+  "before": {
+    "file": "2026-12-23-162958-a6bb0ce-baseline.json",
+    "date": "2026-12-23T16:29:58+05:30",
+    "git_commit": "a6bb0ce6d6638e201c724ec517742c7c340486f8",
+    "uncommitted_changes": false,
+    "search": "baseline",
+    "reason": "rerun with test set 1.1: 8 expected answers corrected, no question or section changed"
+  },
+  "after": {
+    "file": "2026-12-23-162959-a6bb0ce-hybrid.json",
+    "date": "2026-12-23T16:29:59+05:30",
+    "git_commit": "a6bb0ce6d6638e201c724ec517742c7c340486f8",
+    "uncommitted_changes": false,
+    "search": "hybrid",
+    "reason": "rerun with test set 1.1: 8 expected answers corrected, no question or section changed"
+  },
+  "rule": "clear if a two-sided sign test on the questions that moved gives less than 0.05",
+  "not_found_counts_as": 11,
+  "groups": {
+    "set1_final": {
+      "scores": {
+        "questions": {
+          "before": 72,
+          "after": 72
+        },
+        "hits_at_5": {
+          "before": 72,
+          "after": 71
+        },
+        "recall_at_5": {
+          "before": 1.0,
+          "after": 0.9861
+        },
+        "mrr": {
+          "before": 0.9178,
+          "after": 0.8888
+        }
+      },
+      "up": 2,
+      "down": 7,
+      "same": 63,
+      "sign_test": 0.1797,
+      "verdict": "no clear difference",
+      "moved": [
+        {
+          "id": "S1-005",
+          "type": "fact",
+          "before": 2,
+          "after": 4
+        },
+        {
+          "id": "S1-016",
+          "type": "current-version",
+          "before": 2,
+          "after": 1
+        },
+        {
+          "id": "S1-035",
+          "type": "fact",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "id": "S1-070",
+          "type": "fact",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "id": "S1-080",
+          "type": "current-version",
+          "before": 2,
+          "after": 4
+        },
+        {
+          "id": "S1-082",
+          "type": "two-sections",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "id": "S1-091",
+          "type": "process",
+          "before": 3,
+          "after": 6
+        },
+        {
+          "id": "S1-100",
+          "type": "current-version",
+          "before": 4,
+          "after": 3
+        },
+        {
+          "id": "S1-104",
+          "type": "fact",
+          "before": 1,
+          "after": 2
+        }
+      ],
+      "all_sections_found": {
+        "questions": 11,
+        "before": 7,
+        "after": 7,
+        "gained": [],
+        "lost": []
+      },
+      "older_version_above": {
+        "questions": 7,
+        "before": 4,
+        "after": 3,
+        "fixed": [
+          "S1-016"
+        ],
+        "new": []
+      },
+      "by_type": {
+        "current-version": {
+          "questions": {
+            "before": 7,
+            "after": 7
+          },
+          "hits_at_5": {
+            "before": 7,
+            "after": 7
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.6785,
+            "after": 0.7261
+          }
+        },
+        "exception": {
+          "questions": {
+            "before": 14,
+            "after": 14
+          },
+          "hits_at_5": {
+            "before": 14,
+            "after": 14
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.9285,
+            "after": 0.9285
+          }
+        },
+        "fact": {
+          "questions": {
+            "before": 35,
+            "after": 35
+          },
+          "hits_at_5": {
+            "before": 35,
+            "after": 35
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.9571,
+            "after": 0.9071
+          }
+        },
+        "old-version": {
+          "questions": {
+            "before": 3,
+            "after": 3
+          },
+          "hits_at_5": {
+            "before": 3,
+            "after": 3
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.8333,
+            "after": 0.8333
+          }
+        },
+        "process": {
+          "questions": {
+            "before": 5,
+            "after": 5
+          },
+          "hits_at_5": {
+            "before": 5,
+            "after": 4
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 0.8
+          },
+          "mrr": {
+            "before": 0.8666,
+            "after": 0.8333
+          }
+        },
+        "two-sections": {
+          "questions": {
+            "before": 8,
+            "after": 8
+          },
+          "hits_at_5": {
+            "before": 8,
+            "after": 8
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 1.0,
+            "after": 0.9375
+          }
+        }
+      }
+    },
+    "set1_tuning": {
+      "scores": {
+        "questions": {
+          "before": 30,
+          "after": 30
+        },
+        "hits_at_5": {
+          "before": 30,
+          "after": 30
+        },
+        "recall_at_5": {
+          "before": 1.0,
+          "after": 1.0
+        },
+        "mrr": {
+          "before": 0.9111,
+          "after": 0.9027
+        }
+      },
+      "up": 1,
+      "down": 2,
+      "same": 27,
+      "sign_test": 1.0,
+      "verdict": "no clear difference",
+      "moved": [
+        {
+          "id": "S1-050",
+          "type": "current-version",
+          "before": 2,
+          "after": 4
+        },
+        {
+          "id": "S1-052",
+          "type": "old-version",
+          "before": 1,
+          "after": 2
+        },
+        {
+          "id": "S1-077",
+          "type": "exception",
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "all_sections_found": {
+        "questions": 3,
+        "before": 2,
+        "after": 3,
+        "gained": [
+          "S1-098"
+        ],
+        "lost": []
+      },
+      "older_version_above": {
+        "questions": 3,
+        "before": 0,
+        "after": 1,
+        "fixed": [],
+        "new": [
+          "S1-050"
+        ]
+      },
+      "by_type": {
+        "current-version": {
+          "questions": {
+            "before": 3,
+            "after": 3
+          },
+          "hits_at_5": {
+            "before": 3,
+            "after": 3
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.8333,
+            "after": 0.75
+          }
+        },
+        "exception": {
+          "questions": {
+            "before": 6,
+            "after": 6
+          },
+          "hits_at_5": {
+            "before": 6,
+            "after": 6
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.9166,
+            "after": 1.0
+          }
+        },
+        "fact": {
+          "questions": {
+            "before": 15,
+            "after": 15
+          },
+          "hits_at_5": {
+            "before": 15,
+            "after": 15
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.9222,
+            "after": 0.9222
+          }
+        },
+        "old-version": {
+          "questions": {
+            "before": 1,
+            "after": 1
+          },
+          "hits_at_5": {
+            "before": 1,
+            "after": 1
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 1.0,
+            "after": 0.5
+          }
+        },
+        "process": {
+          "questions": {
+            "before": 2,
+            "after": 2
+          },
+          "hits_at_5": {
+            "before": 2,
+            "after": 2
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 1.0,
+            "after": 1.0
+          }
+        },
+        "two-sections": {
+          "questions": {
+            "before": 3,
+            "after": 3
+          },
+          "hits_at_5": {
+            "before": 3,
+            "after": 3
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.8333,
+            "after": 0.8333
+          }
+        }
+      }
+    },
+    "set2": {
+      "scores": {
+        "questions": {
+          "before": 25,
+          "after": 25
+        },
+        "hits_at_5": {
+          "before": 24,
+          "after": 24
+        },
+        "recall_at_5": {
+          "before": 0.96,
+          "after": 0.96
+        },
+        "mrr": {
+          "before": 0.915,
+          "after": 0.9373
+        }
+      },
+      "up": 2,
+      "down": 1,
+      "same": 22,
+      "sign_test": 1.0,
+      "verdict": "no clear difference",
+      "moved": [
+        {
+          "id": "S2-018",
+          "type": "process",
+          "before": 2,
+          "after": 1
+        },
+        {
+          "id": "S2-023",
+          "type": "fact",
+          "before": 8,
+          "after": 10
+        },
+        {
+          "id": "S2-024",
+          "type": "old-version",
+          "before": 4,
+          "after": 3
+        }
+      ],
+      "all_sections_found": {
+        "questions": 3,
+        "before": 0,
+        "after": 0,
+        "gained": [],
+        "lost": []
+      },
+      "older_version_above": {
+        "questions": 1,
+        "before": 0,
+        "after": 0,
+        "fixed": [],
+        "new": []
+      },
+      "by_type": {
+        "current-version": {
+          "questions": {
+            "before": 1,
+            "after": 1
+          },
+          "hits_at_5": {
+            "before": 1,
+            "after": 1
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 1.0,
+            "after": 1.0
+          }
+        },
+        "exception": {
+          "questions": {
+            "before": 1,
+            "after": 1
+          },
+          "hits_at_5": {
+            "before": 1,
+            "after": 1
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 1.0,
+            "after": 1.0
+          }
+        },
+        "fact": {
+          "questions": {
+            "before": 14,
+            "after": 14
+          },
+          "hits_at_5": {
+            "before": 13,
+            "after": 13
+          },
+          "recall_at_5": {
+            "before": 0.9285,
+            "after": 0.9285
+          },
+          "mrr": {
+            "before": 0.9375,
+            "after": 0.9357
+          }
+        },
+        "old-version": {
+          "questions": {
+            "before": 2,
+            "after": 2
+          },
+          "hits_at_5": {
+            "before": 2,
+            "after": 2
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.625,
+            "after": 0.6666
+          }
+        },
+        "process": {
+          "questions": {
+            "before": 4,
+            "after": 4
+          },
+          "hits_at_5": {
+            "before": 4,
+            "after": 4
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 0.875,
+            "after": 1.0
+          }
+        },
+        "two-sections": {
+          "questions": {
+            "before": 3,
+            "after": 3
+          },
+          "hits_at_5": {
+            "before": 3,
+            "after": 3
+          },
+          "recall_at_5": {
+            "before": 1.0,
+            "after": 1.0
+          },
+          "mrr": {
+            "before": 1.0,
+            "after": 1.0
+          }
+        }
+      }
+    }
+  }
+}

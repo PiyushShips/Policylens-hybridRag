@@ -28,6 +28,6 @@ Rules:
 
 @dataclass(frozen=True)
 class AnswerSettings:
-    sections: int = 5
-    reasoning: str = "low"
+    sections: int = 8
+    reasoning: str = "medium"
     instructions: str = INSTRUCTIONS

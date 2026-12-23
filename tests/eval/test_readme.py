@@ -14,10 +14,10 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "eval/results"
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 SKILL = (ROOT / ".claude/skills/update-results/SKILL.md").read_text(encoding="utf-8")
-BASELINE = "003-baseline/2026-12-23-142442-72085e8.json"
-HYBRID = "004-hybrid/2026-12-23-150232-595cd98-hybrid.json"
-REPEAT = "004-hybrid/2026-12-23-150232-595cd98-hybrid-2.json"
-COMPARISON = "004-hybrid/comparison-baseline-to-2026-12-23-150232-595cd98-hybrid.json"
+BASELINE = "003-baseline/2026-12-23-162958-a6bb0ce-baseline.json"
+HYBRID = "004-hybrid/2026-12-23-162959-a6bb0ce-hybrid.json"
+REPEAT = "004-hybrid/2026-12-23-162959-a6bb0ce-hybrid-2.json"  # made by the tests
+COMPARISON = "004-hybrid/comparison-baseline-to-2026-12-23-162959-a6bb0ce-hybrid.json"
 
 
 # The README as it is now
@@ -106,6 +106,8 @@ def test_a_run_on_uncommitted_code_is_ignored(copy):
 
 
 def test_repeats_with_different_scores_are_refused(copy, capsys):
+    change(copy, HYBRID, lambda record: None, REPEAT)
+    assert run(copy) == 0  # a repeat with the same scores is fine
     change(copy, REPEAT, lambda record: record["scores"]["set2"].update(mrr=0.5))
     refused(copy, capsys, "repeated runs of hybrid have different scores")
 
@@ -127,8 +129,7 @@ def test_a_comparison_that_does_not_match_is_refused(copy, capsys):
 
 
 def test_different_inputs_are_refused(copy, capsys):
-    for file in (HYBRID, REPEAT):
-        change(copy, file, lambda record: record["inputs"].update(questions_sha256="different"))
+    change(copy, HYBRID, lambda record: record["inputs"].update(questions_sha256="different"))
     refused(copy, capsys, "hybrid used different inputs")
 
 

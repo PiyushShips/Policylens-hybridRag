@@ -28,19 +28,19 @@ These are search results only: did the right policy section come back, and how h
 
 | Search | Recall@5 | MRR | Compared with the baseline | Status |
 |---|---|---|---|---|
-| [Chroma, vector search](eval/results/003-baseline/2026-12-23-142442-72085e8.json) | 100.0% (72 of 72) | 0.9178 | - | Baseline |
-| [Qdrant Edge, vector search](eval/results/004-hybrid/2026-12-23-150231-595cd98-qdrant-vector.json) | 100.0% (72 of 72) | 0.9178 | No clear difference (0 up, 0 down) | **Chosen for the app**, not live yet |
-| [Qdrant Edge, hybrid search (vector + BM25)](eval/results/004-hybrid/2026-12-23-150232-595cd98-hybrid.json) | 98.6% (71 of 72) | 0.8888 | No clear difference (2 up, 7 down) | Experiment, not used |
+| [Chroma, vector search](eval/results/003-baseline/2026-12-23-162958-a6bb0ce-baseline.json) | 100.0% (72 of 72) | 0.9178 | - | Baseline |
+| [Qdrant Edge, vector search](eval/results/004-hybrid/2026-12-23-162959-a6bb0ce-qdrant-vector.json) | 100.0% (72 of 72) | 0.9178 | No clear difference (0 up, 0 down) | **Chosen for the app**, not live yet |
+| [Qdrant Edge, hybrid search (vector + BM25)](eval/results/004-hybrid/2026-12-23-162959-a6bb0ce-hybrid.json) | 98.6% (71 of 72) | 0.8888 | No clear difference (2 up, 7 down) | Experiment, not used |
 
 **Set 2: real GSA policies** (25 answerable questions)
 
 | Search | Recall@5 | MRR | Compared with the baseline | Status |
 |---|---|---|---|---|
-| [Chroma, vector search](eval/results/003-baseline/2026-12-23-142442-72085e8.json) | 96.0% (24 of 25) | 0.915 | - | Baseline |
-| [Qdrant Edge, vector search](eval/results/004-hybrid/2026-12-23-150231-595cd98-qdrant-vector.json) | 96.0% (24 of 25) | 0.915 | No clear difference (0 up, 0 down) | **Chosen for the app**, not live yet |
-| [Qdrant Edge, hybrid search (vector + BM25)](eval/results/004-hybrid/2026-12-23-150232-595cd98-hybrid.json) | 96.0% (24 of 25) | 0.9373 | No clear difference (2 up, 1 down) | Experiment, not used |
+| [Chroma, vector search](eval/results/003-baseline/2026-12-23-162958-a6bb0ce-baseline.json) | 96.0% (24 of 25) | 0.915 | - | Baseline |
+| [Qdrant Edge, vector search](eval/results/004-hybrid/2026-12-23-162959-a6bb0ce-qdrant-vector.json) | 96.0% (24 of 25) | 0.915 | No clear difference (0 up, 0 down) | **Chosen for the app**, not live yet |
+| [Qdrant Edge, hybrid search (vector + BM25)](eval/results/004-hybrid/2026-12-23-162959-a6bb0ce-hybrid.json) | 96.0% (24 of 25) | 0.9373 | No clear difference (2 up, 1 down) | Experiment, not used |
 
-Test set version 1.0. Scores are rounded down.
+Test set version 1.1. Scores are rounded down.
 
 <!-- results:end -->
 

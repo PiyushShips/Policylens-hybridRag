@@ -30,7 +30,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R7, R8, R9, R10, R13, R15, R16, R17
   - **Test:** scores match an example worked out by hand. A tuning run never reads a final question. A final run is refused if the code is uncommitted, if its settings don't match a saved tuning run, or after 2 final runs. A 7th tuning run is refused. A bug rerun needs a written reason. A run with an error isn't saved as a result, but its cost is. A 20-word copy from an uncleared PDF is withheld. The 36 picks cover every type and are the same each time. The grading sheet shows no judge verdict.
 
-- [ ] **T6. Choose the settings (paid)**
+- [x] **T6. Choose the settings (paid)**
   - **Do:** the user commits T1-T5 first. Run up to 6 tuning rounds, judge each one, choose by the plan's rule, run the 12 probes again with the winner, and write `docs/decisions/005-answers.md`.
   - **Added 2026-12-23 (plan, proposed change 1):** rounds 1-3 are judged again with test set 1.1, using `--corrected-answers`, before the winner is chosen.
   - **Covers:** R3, R5, R6, R8, R9

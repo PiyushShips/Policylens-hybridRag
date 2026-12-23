@@ -53,6 +53,8 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run python -m scripts.eval.readme`: rewrite the results table in `README.md` from the saved result files. Free. Follow `/update-results`, and never edit the table by hand
 - `uv run --env-file .env python -m scripts.answers.probe --reason "..."`: try the real answer model on 12 made-up cases, 6 of them attacks, and save every reply in `eval/results/005-answers/`. **Paid,** about a tenth of a cent a run. Every paid run in 005 is added to `spending.json` there, which stops at $1 a run and $3 in total
 - `uv run --env-file .env python -m scripts.answers.judge --test --reason "..."`: test the judge on 12 made-up answers with known faults. It must get at least 11 right before it judges anything real. **Paid,** about a quarter of a cent a run. Rerun it if the judge's instructions or model change
+- `uv run --env-file .env python -m scripts.answers.run tuning --reason "..."`: answer the 35 tuning questions and save every answer. Refuses uncommitted code. **Paid,** about a cent a run. At most 6 runs, and none once final answers exist. Follow `/run-eval`
+- `uv run --env-file .env python -m scripts.answers.judge <answers file> --reason "..."`: judge a saved answers file and save the scores next to it. **Paid,** about a cent for 35 questions. Add `--corrected-answers` to judge a tuning run again after expected answers were corrected
 - `uv run python -m scripts.answers.grade pick`: pick the 36 final questions for hand grading. Done once in 005 T5, and refused once final answers exist
 
 Add each new command here once it exists and has been run successfully.
