@@ -36,7 +36,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R3, R5, R6, R8, R9
   - **Test:** every round is saved with its reason. The winner follows the rule when worked out separately. All 12 probes pass. No final question has been answered. The user agrees to the settings.
 
-- [ ] **T7. Answer the final questions, then the user grades 36 (paid)**
+- [x] **T7. Answer the final questions, then the user grades 36 (paid)**
   - **Do:** the user commits T6 first. Answer Set 1 final and Set 2 twice with the fixed settings, and make the grading sheet from the first run. The user grades it.
   - **Covers:** R1, R2, R10, R13, R15, R17
   - **Test:** both files have the same settings and commit, and no missing field. Every citation matches a given chunk and the chunk file. No file holds the key or section text. All 36 answers have the user's verdicts, and no judge file for final questions exists yet.

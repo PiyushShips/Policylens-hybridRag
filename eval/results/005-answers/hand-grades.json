@@ -1,0 +1,293 @@
+{
+  "graded_by": "user",
+  "saved": "2026-12-23T16:52:08+05:30",
+  "answers_file": "2026-12-23-163820-0a9e3c7-answers-final.json",
+  "answers_sha256": "8bf2286de9dcd9dda9e6c327183dcca8f18069e6f7113cb3e4ea42074a3d4d2a",
+  "grades": [
+    {
+      "id": "S1-002",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-004",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-005",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "S1-006",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-012",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "S1-015",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-019",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-022",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "S1-025",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-027",
+      "answer": "correct",
+      "note": "",
+      "claims": []
+    },
+    {
+      "id": "S1-030",
+      "answer": "correct",
+      "note": "",
+      "claims": []
+    },
+    {
+      "id": "S1-031",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        false
+      ]
+    },
+    {
+      "id": "S1-036",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-048",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-058",
+      "answer": "correct",
+      "note": "",
+      "claims": []
+    },
+    {
+      "id": "S1-060",
+      "answer": "correct",
+      "note": "",
+      "claims": []
+    },
+    {
+      "id": "S1-063",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-065",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-079",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-080",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-094",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "S1-102",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S1-104",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "S1-116",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-004",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-005",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-007",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "S2-009",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-010",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-011",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "S2-016",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-021",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-023",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        true
+      ]
+    },
+    {
+      "id": "S2-024",
+      "answer": "correct",
+      "note": "",
+      "claims": [
+        false
+      ]
+    },
+    {
+      "id": "S2-026",
+      "answer": "correct",
+      "note": "",
+      "claims": []
+    },
+    {
+      "id": "S2-030",
+      "answer": "correct",
+      "note": "",
+      "claims": []
+    }
+  ]
+}
