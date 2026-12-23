@@ -1,6 +1,6 @@
 # 004-hybrid: vector and keyword search in Qdrant
 
-**Status:** Approved 2026-12-23 (Change 1 approved 2026-12-23)
+**Status:** Approved 2026-12-23 (Change 1 approved 2026-12-23). Complete 2026-12-23
 **Depends on:** 001-ingestion (complete 2026-12-21), 002-test-set (complete 2026-12-22), 003-baseline (complete 2026-12-23)
 **Used by:** 005-answers, 006-api, 008-reranker
 
@@ -145,8 +145,8 @@ Approved by the user on 2026-12-23, following the recommendations in the draft.
 
 ## Done when
 
-- [ ] Both sets are indexed in Qdrant Edge, and every check in R1-R16 passes
-- [ ] The vector-only control and the hybrid result are saved from committed code
-- [ ] The before and after comparison is saved, better or not
-- [ ] The user has chosen the search for 005, and the decision is recorded
-- [ ] The user has reviewed the results
+- [x] Both sets are indexed in Qdrant Edge, and every check in R1-R16 passes
+- [x] The vector-only control and the hybrid result are saved from committed code
+- [x] The before and after comparison is saved, better or not
+- [x] The user has chosen the search for 005 (vector search alone, 2026-12-23), and the decision is recorded
+- [x] The user has reviewed the results

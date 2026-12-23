@@ -20,7 +20,7 @@ Final draft, locked 2026-12-19. This is the single source of truth and replaces 
 | PDF parsing | PyMuPDF, through `pymupdf4llm` |
 | Embeddings | OpenAI `text-embedding-3-small` |
 | Baseline database | Chroma (vector search only) |
-| Final database | Qdrant, hybrid search (vector + BM25), run inside the backend with Qdrant Edge (changed from Qdrant Cloud on 2026-12-23) |
+| Final database | Qdrant, vector search only, run inside the backend with Qdrant Edge (changed on 2026-12-23: Edge instead of Qdrant Cloud, and no hybrid search, because 004 showed no clear gain; see `docs/decisions/004-search-for-answers.md`) |
 | Reranker, live candidate | FlashRank, smallest model; goes live only if it passes the checks in 008 |
 | Reranker, test only | Cohere `rerank-v5.0-fast`, free trial key |
 | Answer model | OpenAI `gpt-6-luna` |
@@ -37,7 +37,7 @@ Final draft, locked 2026-12-19. This is the single source of truth and replaces 
 ## 1.2 Architecture
 
 ```text
-Index:    policy PDFs -> pymupdf4llm -> section chunks -> embeddings + BM25 -> Qdrant
+Index:    policy PDFs -> pymupdf4llm -> section chunks -> embeddings -> Qdrant
                                                        -> embeddings -> Chroma (baseline only)
 Answer:   React <-> FastAPI <-> LangChain <-> Qdrant, then OpenAI -> cited answer, streamed
           (FlashRank sits between Qdrant and OpenAI only if it passes 008)
@@ -60,7 +60,7 @@ Limits checked 2026-12-19. Recheck before deploying.
 
 **Accepted tradeoffs**
 
-1. The live app uses hybrid search alone unless FlashRank passes the checks in 008. Cohere is never used live on a trial key: its terms don't permit production use.
+1. The live app uses vector search alone unless FlashRank passes the checks in 008. Cohere is never used live on a trial key: its terms don't permit production use.
 2. Slow first visit when the backend is asleep: show a "waking up" message and put a demo video in the README. Report wake-up time separately from p95 latency.
 3. Usage limits may reset when Render restarts, so use prepaid OpenAI credit with auto-recharge off.
 4. Keep a script that rebuilds the index. The weekly search test is no longer needed, because Qdrant Edge is never suspended (changed 2026-12-23).
@@ -155,17 +155,17 @@ Built in number order, except 008: its quality comparison runs after 004, and it
 | 005-answers | Cited answers, and "I don't know" when not covered | Faithfulness, citation, refusal and cost results saved and compared with the targets |
 | 006-api | Streaming chat, source lookup, health check, usage limits | Memory use fits Render Free (checked first); API tests pass; p95 latency and cost logged over 100+ requests |
 | 007-react-ui | Chat, clickable citations, "How it was retrieved" view | A visitor can ask a question and open its source |
-| 008-reranker | Compare hybrid alone, hybrid + FlashRank and hybrid + Cohere on the same questions | Quality and added delay saved for all three; go-live decision recorded with evidence |
+| 008-reranker | Compare vector search alone, with FlashRank and with Cohere on the same questions | Quality and added delay saved for all three; go-live decision recorded with evidence |
 
 **FlashRank goes live only if all three are true:**
 
-1. It clearly improves Recall@5 or MRR over hybrid alone. Set the exact margin in the 008 spec before running the comparison.
+1. It clearly improves Recall@5 or MRR over vector search alone. Set the exact margin in the 008 spec before running the comparison.
 2. The app stays within 512 MB on Render Free.
 3. p95 latency stays under 4 seconds.
 
-If it goes live, rerun the 005 answer tests with it on. Otherwise hybrid alone stays live. If FlashRank is live and fails or times out, the app falls back to the hybrid results.
+If it goes live, rerun the 005 answer tests with it on. Otherwise vector search alone stays live. If FlashRank is live and fails or times out, the app falls back to the vector search results.
 
-**README comparison table:** Chroma, Qdrant hybrid, hybrid + FlashRank, hybrid + Cohere, with Recall@5, MRR, added delay and which version is live.
+**README comparison table:** Chroma, Qdrant vector search, Qdrant hybrid, vector search + FlashRank, vector search + Cohere, with Recall@5, MRR, added delay and which version is live.
 
 **Corpus design (000):** vary length (2-25 pages), style and layout; include tables, appendices and cross-references; add exceptions by role or country; overlap related policies; add headers, footers and page numbers.
 
@@ -201,7 +201,7 @@ Targets, not results. Adjust after the baseline, with a written reason. Report S
 2. Change the spec first, then the plan and tasks, then the code.
 3. A feature isn't done until its result is saved, even if it is disappointing.
 4. Each result file records the date, git commit, settings and test set version.
-5. If documents, chunking or questions change, rerun both the baseline and hybrid.
+5. If documents, chunking or questions change, rerun the baseline, vector search in Qdrant and hybrid.
 6. Never tune on Set 2 or on the final part of Set 1.
 7. Write or rewrite the final questions by hand, without copying policy wording.
 8. Only measured numbers go in the README or resume. Headline numbers come from the live version; anything else is labeled as an experiment.

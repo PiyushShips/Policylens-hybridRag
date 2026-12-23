@@ -25,12 +25,12 @@ Build in order, and stop after each task for the user. Tests are in `tests/searc
   - **Covers:** R9, R10, R11
   - **Test:** 5-0 and 7-1 give "no clear difference", 6-0 and 8-1 give "clearly better", and 0-6 gives "clearly worse". A hand-worked example gives the right counts and lists every moved question with both positions, including one that drops out of the top 10. Gains and losses in "all sections found" and "older version above" are listed. Files with a different question, chunk or vector checksum are refused, and so is a changed `score.py`. Comparing the saved "before" file with itself gives no moves and "no clear difference".
 
-- [ ] **T5. The "after" runs**
+- [x] **T5. The "after" runs**
   - **Do:** the user commits T1-T4. Follow `/run-eval`: run `qdrant-vector` first and compare it with the baseline. Only if its scores match, run `hybrid`, then once more to check that it repeats. Save the comparison, and check by hand every question that moved, up to 10.
   - **Covers:** R7, R8, R9, R11, R12, R13
   - **Test:** all files record a commit and no uncommitted changes. The control's Recall@5 and MRR equal the baseline's for each set and part. Both hybrid runs have identical question lines. The settings equal the plan's. The counts in the comparison match a separate recalculation. The hand-checked questions are scored correctly.
 
-- [ ] **T6. Choose the search for 005**
+- [x] **T6. Choose the search for 005**
   - **Do:** show the user the comparison and the verdict. Write `docs/decisions/004-search-for-answers.md` with the options, evidence and the user's decision. If the decision changes the locked plan, update `projectstackandspecs.md`. Update `CLAUDE.md`.
   - **Covers:** R16
   - **Test:** every number in the decision record matches a saved file. It gives the options, both results, the verdict and the user's decision. The user has reviewed the results, whatever they are.

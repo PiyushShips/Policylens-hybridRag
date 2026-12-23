@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is complete (2026-12-23), with the "before" run in `eval/results/003-baseline/`. `004-hybrid` is next.
+`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is complete (2026-12-23), with the "before" run in `eval/results/003-baseline/`. `004-hybrid` is complete (2026-12-23), with results in `eval/results/004-hybrid/`: hybrid showed no clear difference, so the user chose vector search alone. `005-answers` is next.
 
 ## Working rules
 
@@ -28,7 +28,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - **Frontend:** React, Vite, TypeScript, Tailwind
 - **Backend:** Python, FastAPI
 - **Pipeline:** LangChain (LCEL), `pymupdf4llm` for PDF parsing
-- **Databases:** Chroma (baseline), Qdrant hybrid search, run inside the app with Qdrant Edge (final)
+- **Databases:** Chroma (baseline), Qdrant vector search, run inside the app with Qdrant Edge (final). Hybrid search was tested in 004 and isn't used
 - **Models:** OpenAI `text-embedding-3-small`, `gpt-6-luna` for answers, `gpt-6.1-terra` as judge
 - **Rerankers:** FlashRank (live only if it passes 008), Cohere `rerank-v5.0-fast` (test only, never live on a trial key)
 - **Tests:** pytest, GitHub Actions
@@ -48,6 +48,9 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run --env-file .env python -m policylens.search.build`: embed any new or changed chunks and questions with OpenAI (a paid call), rebuild the Chroma index in `data/chroma/`, and check it against an exact calculation. Text already saved in `data/embeddings/` costs nothing. Shows no scores
 - `uv run --env-file .env python -m scripts.eval.run baseline --reason "..."`: run and score all 150 questions with the baseline search, and save a new file in `eval/results/003-baseline/`. Refuses uncommitted code. Follow `/run-eval`
 - `uv run python -m policylens.search.build_hybrid`: rebuild the Qdrant Edge index in `data/qdrant/` from the saved vectors, and check that it is complete, exact and repeatable. Free, with no key or network. Run it after any change to the chunks, once `policylens.search.build` has embedded them. Shows no scores
+- `uv run python -m scripts.eval.run qdrant-vector --reason "..."` and the same with `hybrid`: run and score all 150 questions with Qdrant Edge, by meaning only or with keywords too, and save a new file in `eval/results/004-hybrid/`. Free, with no key. Follow `/run-eval`
+- `uv run python -m scripts.eval.compare <before file> <after file>`: compare two saved runs, with a verdict and every question that moved, and save it next to the after file
+- `uv run python -m scripts.eval.readme`: rewrite the results table in `README.md` from the saved result files. Free. Follow `/update-results`, and never edit the table by hand
 
 Add each new command here once it exists and has been run successfully.
 
@@ -57,5 +60,4 @@ Add each new command here once it exists and has been run successfully.
 - `/plan-feature <feature>`: turn an approved spec into a plan and tasks, then stop for approval
 - `/build-task <feature> <task>`: build one approved task, run its tests, then stop
 - `/run-eval <search and reason>`: run one search on the frozen test set, save the result, compare it with earlier runs, then stop
-
-`/update-results` comes after 004, as listed in the plan.
+- `/update-results`: update the README results table using only saved result files, check the text around it, then stop
