@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is complete (2026-12-23), with the "before" run in `eval/results/003-baseline/`. `004-hybrid` is complete (2026-12-23), with results in `eval/results/004-hybrid/`: hybrid showed no clear difference, so the user chose vector search alone. `005-answers` is next.
+`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is complete (2026-12-23), with the "before" run in `eval/results/003-baseline/`. `004-hybrid` is complete (2026-12-23), with results in `eval/results/004-hybrid/`: hybrid showed no clear difference, so the user chose vector search alone. `005-answers` is in progress: its spec, plan and tasks are approved (2026-12-23). Build the first unticked task in `specs/005-answers/tasks.md`.
 
 ## Working rules
 
@@ -29,7 +29,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - **Backend:** Python, FastAPI
 - **Pipeline:** LangChain (LCEL), `pymupdf4llm` for PDF parsing
 - **Databases:** Chroma (baseline), Qdrant vector search, run inside the app with Qdrant Edge (final). Hybrid search was tested in 004 and isn't used
-- **Models:** OpenAI `text-embedding-3-small`, `gpt-6-luna` for answers, `gpt-6.1-terra` as judge
+- **Models:** OpenAI `text-embedding-3-small`, `gpt-6-luna` for answers and as judge
 - **Rerankers:** FlashRank (live only if it passes 008), Cohere `rerank-v5.0-fast` (test only, never live on a trial key)
 - **Tests:** pytest, GitHub Actions
 

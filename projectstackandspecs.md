@@ -24,7 +24,7 @@ Final draft, locked 2026-12-19. This is the single source of truth and replaces 
 | Reranker, live candidate | FlashRank, smallest model; goes live only if it passes the checks in 008 |
 | Reranker, test only | Cohere `rerank-v5.0-fast`, free trial key |
 | Answer model | OpenAI `gpt-6-luna` |
-| Evaluation | pytest, own test questions, `gpt-6.1-terra` as judge |
+| Evaluation | pytest, own test questions, `gpt-6-luna` as judge (changed from `gpt-6.1-terra` on 2026-12-23 to cut cost; see `specs/005-answers/spec.md`, decision 6) |
 | Version control and tests | GitHub, GitHub Actions |
 | Development | Claude Code, spec-driven, plain Markdown specs |
 
