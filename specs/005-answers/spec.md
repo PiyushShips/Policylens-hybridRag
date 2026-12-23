@@ -162,8 +162,8 @@ Approved by the user on 2026-12-23, following the recommendations in the draft.
 
 ## Done when
 
-- [ ] Every check in R1-R17 passes
+- [x] Every check in R1-R17 passes
 - [x] The settings are chosen on tuning questions only and recorded
-- [ ] Set 1 final and Set 2 results are saved from committed code and compared with the targets
-- [ ] The user has graded the sample by hand, and the agreement with the judge is saved
-- [ ] The user has reviewed the results
+- [x] Set 1 final and Set 2 results are saved from committed code and compared with the targets
+- [x] The user has graded the sample by hand, and the agreement with the judge is saved
+- [x] The user has reviewed the results

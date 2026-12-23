@@ -131,7 +131,7 @@ docs/
 specs/
   000-corpus/  001-ingestion/  002-test-set/  003-baseline/
   004-hybrid/  005-answers/    006-api/       007-react-ui/
-  008-reranker/
+  008-reranker/  009-complete-answers/
 .claude/skills/            # the five skills in 2.4
 data/
   synthetic/               # Set 1
@@ -143,7 +143,7 @@ eval/
 
 ## 2.3 Specs
 
-Built in number order, except 008: its quality comparison runs after 004, and its Render checks run during 006.
+Built in number order, except 008 and 009. The quality comparison in 008 runs after 004, and its Render checks run during 006. 009 is built before 006 (added 2026-12-23, because 005 missed its target for correct answers).
 
 | Spec | What it must do | Done when |
 |---|---|---|
@@ -156,6 +156,7 @@ Built in number order, except 008: its quality comparison runs after 004, and it
 | 006-api | Streaming chat, source lookup, health check, usage limits | Memory use fits Render Free (checked first); API tests pass; p95 latency and cost logged over 100+ requests |
 | 007-react-ui | Chat, clickable citations, "How it was retrieved" view | A visitor can ask a question and open its source |
 | 008-reranker | Compare vector search alone, with FlashRank and with Cohere on the same questions | Quality and added delay saved for all three; go-live decision recorded with evidence |
+| 009-complete-answers | Answers that include everything the person needs, and never suggest there is no rule when one wasn't found | Before and after saved on the same new questions and compared with the targets; which version the app uses is recorded with evidence |
 
 **FlashRank goes live only if all three are true:**
 

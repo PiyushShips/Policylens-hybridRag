@@ -41,7 +41,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R1, R2, R10, R13, R15, R17
   - **Test:** both files have the same settings and commit, and no missing field. Every citation matches a given chunk and the chunk file. No file holds the key or section text. All 36 answers have the user's verdicts, and no judge file for final questions exists yet.
 
-- [ ] **T8. Judge, compare with the targets and report (paid)**
+- [x] **T8. Judge, compare with the targets and report (paid)**
   - **Do:** judge both final runs, score them, compare the user's verdicts with the judge's, and save the report. Update `CLAUDE.md`.
   - **Covers:** R3, R5, R10, R11, R13, R15
   - **Test:** the scores match a separate recalculation. The first run is the reported one. The report shows every metric next to its target, the difference between the two runs, every wrong answer and wrong refusal, and each current-version question. Agreement with the user is saved. Below 90%, the judge's scores are marked as not usable. The user reviews the results.

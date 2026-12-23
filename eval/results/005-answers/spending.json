@@ -1,5 +1,5 @@
 {
-  "total_usd": 0.1514489,
+  "total_usd": 0.2279539,
   "runs": [
     {
       "started": "2026-12-23T15:40:44+05:30",
@@ -98,6 +98,20 @@
       "calls": 115,
       "failed_calls": 0,
       "cost_usd": 0.0336361
+    },
+    {
+      "started": "2026-12-23T16:53:26+05:30",
+      "name": "judge, final",
+      "calls": 97,
+      "failed_calls": 0,
+      "cost_usd": 0.038837
+    },
+    {
+      "started": "2026-12-23T16:54:16+05:30",
+      "name": "judge, final",
+      "calls": 97,
+      "failed_calls": 0,
+      "cost_usd": 0.037668
     }
   ]
 }

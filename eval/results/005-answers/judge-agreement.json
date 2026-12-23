@@ -1,0 +1,89 @@
+{
+  "answers_file": "2026-12-23-163820-0a9e3c7-answers-final.json",
+  "judged_file": "2026-12-23-163820-0a9e3c7-answers-final-judged.json",
+  "needed_percent_of_claims": 90,
+  "claims": {
+    "same": 37,
+    "of": 39,
+    "percent": 94.8
+  },
+  "answers": {
+    "same": 26,
+    "of": 36
+  },
+  "judge_usable": true,
+  "differences": [
+    {
+      "id": "S1-005",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S1-012",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S1-022",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S1-031",
+      "claim": 1,
+      "user": false,
+      "judge": true
+    },
+    {
+      "id": "S1-079",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S1-080",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S1-094",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S1-116",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S2-005",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S2-011",
+      "claim": null,
+      "user": "correct",
+      "judge": "wrong"
+    },
+    {
+      "id": "S2-016",
+      "claim": null,
+      "user": "correct",
+      "judge": "incomplete"
+    },
+    {
+      "id": "S2-024",
+      "claim": 1,
+      "user": false,
+      "judge": true
+    }
+  ]
+}
