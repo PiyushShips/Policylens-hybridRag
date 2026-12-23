@@ -1,6 +1,6 @@
 # 004-hybrid: vector and keyword search in Qdrant
 
-**Status:** Draft, awaiting approval
+**Status:** Approved 2026-12-23 (Change 1 approved 2026-12-23)
 **Depends on:** 001-ingestion (complete 2026-12-21), 002-test-set (complete 2026-12-22), 003-baseline (complete 2026-12-23)
 **Used by:** 005-answers, 006-api, 008-reranker
 
@@ -14,14 +14,13 @@ Build the search the live app will use: Qdrant, combining vector search with BM2
 
 - The chunk files, `eval/questions.jsonl` version 1.0, and the saved vectors in `data/embeddings/`, all unchanged since 003
 - The "before" result, `eval/results/003-baseline/2026-12-23-142442-72085e8.json`
-- A Qdrant database (open question 1), with its address and key in `.env`
 
 **Outputs**
 
 | Output | Contents |
 |---|---|
-| Qdrant index | Set 1 and Set 2, kept separate, with vector and keyword search |
-| A command that rebuilds the index | Needed because a free Qdrant database is deleted after about 4 weeks without use (plan section 1.3) |
+| Qdrant Edge index | Set 1 and Set 2, kept separate, with vector and keyword search. A folder on the laptop, not in git |
+| A command that rebuilds the index | Needed because the index isn't in git |
 | Result files in `eval/results/004-hybrid/` | One for each run, in the same format as 003 |
 | Comparison file in the same folder | Before and after side by side, with every question that moved |
 | Decision record in `docs/decisions/` | Which search goes forward, with the evidence |
@@ -47,8 +46,10 @@ Build the search the live app will use: Qdrant, combining vector search with BM2
 
 **About Qdrant,** checked on 2026-12-23:
 
-- Qdrant can combine vector and BM25 results inside the database, and can turn text into BM25 form on its server. We haven't confirmed that the free cloud plan includes the BM25 part.
-- The current LangChain library for Qdrant (`langchain-qdrant` 1.2.0) requires an older Qdrant client (below 1.16) than the latest one (1.21.0). The plan must check that the versions we use work together.
+- Creating a free Qdrant Cloud database now requires a credit card, although Qdrant says it isn't charged. The user chose not to use it (Change 1).
+- Qdrant Edge runs the search inside the app, with no server, account or key. It supports vector search, BM25 and English word handling. It is in beta.
+- In a trial with 766 made-up chunks, its vector search matched the exact calculation for all 150 questions. A small program that only opened the index and searched peaked at 214 MB of memory.
+- Edge can merge the two rankings itself, but 2 of 150 questions came back in a different order after a rebuild. Merging them in our own code with a fixed tie rule gave the same order for all 150 across 4 builds.
 
 ## Requirements
 
@@ -96,13 +97,13 @@ Check: the settings in the result file match the approved plan. Every run is kep
 
 ### Running it
 
-**R13. The saved result comes from committed code and records how it was made,** as in 003 R12-R15. It also records the Qdrant version and where it ran.
+**R13. The saved result comes from committed code and records how it was made,** as in 003 R12-R15. It also records the Qdrant Edge version.
 Check: no field is missing, there are no uncommitted changes, and the file holds no chunk text.
 
-**R14. Keys are never exposed, and tests don't need them.**
-Check: all tests pass with no keys and no network. A missing address or key gives a message that names it. No saved file or error message contains a key.
+**R14. Building, searching and testing need no key, no network and no paid call.**
+Check: all tests pass with no keys and the network blocked, and so does a full build and search of made-up data. If a chunk or question has no saved vector, the run stops with a message instead of calling OpenAI.
 
-**R15. A database problem stops the run with a clear message.** This covers one that is unreachable, suspended, or missing chunks.
+**R15. An index problem stops the run with a clear message.** This covers an index that is missing, can't be read, or doesn't match the chunk files.
 Check: a test for each case stops, names the problem and saves no result.
 
 **R16. The choice of search for 005 is recorded, with its evidence.**
@@ -127,21 +128,24 @@ Set 1 final, Set 1 tuning and Set 2 are reported separately.
 - Making the app prefer the current policy over an old one, for example with a status filter (005-answers)
 - Generating answers (005-answers)
 - Rerankers and search delay (008-reranker)
-- Connecting the live backend to Qdrant, and its memory use (006-api)
-- The weekly test that keeps the free database active (plan section 1.3). The plan doesn't assign this to a spec yet
+- Using the index in the live backend, how it gets there, and whether it fits in 512 MB (006-api)
 - README results table (`/update-results`, after this feature)
 - Changing chunks, vectors, questions or scoring
 
-## Open questions
+## Decisions
 
-1. **Where should Qdrant run?** Recommendation: the free Qdrant Cloud plan for the real index and scored runs, because the live app will use it, and a small local version for tests. You would need to create a free account. This stores the policy text in your private Qdrant database. For Set 2, that includes 2 GSA PDFs that aren't cleared for publishing. The database isn't public, but if you'd rather not, Set 2 can store everything except the text.
-2. **Should we tune the hybrid settings on the Set 1 tuning part?** Recommendation: no. Only 5 of its 30 questions have room to improve, so tuning would mostly fit noise. We use Qdrant's documented default settings, written into the plan first.
-3. **What if hybrid isn't clearly better?** Your constitution says a new component stays only if a measured result shows that it helps, but the locked plan names hybrid search as the final version. Recommendation: use hybrid if Set 1 final is clearly better and nothing is clearly worse. Otherwise, use vector search alone in Qdrant, and update the plan to say so. You make the final decision when you see the numbers.
-4. **Is the rule in R10 acceptable?** Recommendation: yes. It stops us from calling a one or two question change an improvement. The cost is that a small but real gain will be reported as "no clear difference".
+Approved by the user on 2026-12-23, following the recommendations in the draft.
+
+1. **Where Qdrant runs:** inside the app, with Qdrant Edge *(Change 1; the first decision was the free Qdrant Cloud plan)*. Tests, scored runs and the live app use the same engine. The index stays on the laptop for now. The Set 2 index must never be published, because it holds text from 2 GSA PDFs that aren't cleared.
+2. **No tuning:** only 5 of the 30 Set 1 tuning questions have room to improve, so tuning would mostly fit noise. We use Qdrant's documented default settings, written into the plan first. For keyword search, that means the defaults of its BM25 model: English stemming, with English stopwords removed *(clarified in Change 1)*.
+3. **If hybrid isn't clearly better:** use hybrid if Set 1 final is clearly better and nothing is clearly worse. Otherwise, use vector search alone in Qdrant, and update the plan to say so, because a new component stays only if a measured result shows that it helps (constitution 5). The user makes the final decision after seeing the numbers.
+4. **The rule in R10 is accepted.** It stops us from calling a one or two question change an improvement. The cost is that a small but real gain will be reported as "no clear difference".
+
+**Change 1, 2026-12-23 (approved by the user 2026-12-23):** Qdrant Cloud now asks for a credit card, so the search moves to Qdrant Edge. This changed decision 1, R13-R15, the inputs and outputs, and what is out of scope. Decision 2 now says which word handling is meant, because Qdrant documents two defaults. This was chosen from word counts, before any hybrid score: "I" is in 64 of the 120 Set 1 questions but only 6 of the 406 chunks, so BM25 would treat it as a strong clue. The scoring, the comparison rule and the targets are unchanged.
 
 ## Done when
 
-- [ ] Both sets are indexed in Qdrant, and every check in R1-R16 passes
+- [ ] Both sets are indexed in Qdrant Edge, and every check in R1-R16 passes
 - [ ] The vector-only control and the hybrid result are saved from committed code
 - [ ] The before and after comparison is saved, better or not
 - [ ] The user has chosen the search for 005, and the decision is recorded

@@ -20,7 +20,7 @@ Final draft, locked 2026-12-19. This is the single source of truth and replaces 
 | PDF parsing | PyMuPDF, through `pymupdf4llm` |
 | Embeddings | OpenAI `text-embedding-3-small` |
 | Baseline database | Chroma (vector search only) |
-| Final database | Qdrant, hybrid search (vector + BM25) |
+| Final database | Qdrant, hybrid search (vector + BM25), run inside the backend with Qdrant Edge (changed from Qdrant Cloud on 2026-12-23) |
 | Reranker, live candidate | FlashRank, smallest model; goes live only if it passes the checks in 008 |
 | Reranker, test only | Cohere `rerank-v5.0-fast`, free trial key |
 | Answer model | OpenAI `gpt-6-luna` |
@@ -52,7 +52,7 @@ Limits checked 2026-12-19. Recheck before deploying.
 |---|---|---|
 | Frontend | Vercel Hobby | 100 GB a month, non-commercial use only |
 | Backend | Render Free | 512 MB RAM, 0.1 CPU; sleeps after 15 idle minutes, about 1 minute to wake; files not kept |
-| Final database | Qdrant Cloud Free | 1 GB RAM, 4 GB disk; suspended after 1 week without use, deleted after about 4 |
+| Final database | Qdrant Edge, inside the backend | No account, card or server. Shares the backend's 512 MB. In beta. Replaced Qdrant Cloud Free on 2026-12-23, which now requires a credit card |
 | Baseline database | Chroma on the laptop | Not deployed |
 | Tests | GitHub Actions, public repo | Free standard runners |
 | Test-only reranker | Cohere trial key | 1,000 calls a month, 10 rerank calls a minute; Cohere may use the inputs and outputs |
@@ -63,10 +63,10 @@ Limits checked 2026-12-19. Recheck before deploying.
 1. The live app uses hybrid search alone unless FlashRank passes the checks in 008. Cohere is never used live on a trial key: its terms don't permit production use.
 2. Slow first visit when the backend is asleep: show a "waking up" message and put a demo video in the README. Report wake-up time separately from p95 latency.
 3. Usage limits may reset when Render restarts, so use prepaid OpenAI credit with auto-recharge off.
-4. Run a small weekly search test against Qdrant, and keep a script that rebuilds the index.
+4. Keep a script that rebuilds the index. The weekly search test is no longer needed, because Qdrant Edge is never suspended (changed 2026-12-23).
 5. Parse PDFs and build the index on the laptop, never on Render.
 
-**Main risk:** the backend may not fit in 512 MB. Test this first in 006-api. Backup: AWS Lambda, which would add Docker and a small database for usage limits.
+**Main risk:** the backend may not fit in 512 MB. It now holds the search index too: a small test program peaked at 214 MB with 766 made-up chunks. Test this first in 006-api. Backup: AWS Lambda, which would add Docker and a small database for usage limits.
 
 ## 1.4 Documents
 

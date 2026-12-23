@@ -28,7 +28,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - **Frontend:** React, Vite, TypeScript, Tailwind
 - **Backend:** Python, FastAPI
 - **Pipeline:** LangChain (LCEL), `pymupdf4llm` for PDF parsing
-- **Databases:** Chroma (baseline), Qdrant hybrid search (final)
+- **Databases:** Chroma (baseline), Qdrant hybrid search, run inside the app with Qdrant Edge (final)
 - **Models:** OpenAI `text-embedding-3-small`, `gpt-6-luna` for answers, `gpt-6.1-terra` as judge
 - **Rerankers:** FlashRank (live only if it passes 008), Cohere `rerank-v5.0-fast` (test only, never live on a trial key)
 - **Tests:** pytest, GitHub Actions
