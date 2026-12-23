@@ -81,7 +81,15 @@ def made_up(change=lambda results, number, question: results, exact=True):
             ordered = (ids[start:] + ids[:start])[:10]
             return change([(chunk_id, 0.9 - n / 100) for n, chunk_id in enumerate(ordered)], number, question)
 
-        return Search("made-up", {"kind": "made up"}, search, search if exact else None, "abc", {"paid_in_this_run": 0})
+        return Search(
+            "made-up",
+            {"kind": "made up"},
+            search,
+            search if exact else None,
+            "abc",
+            {"paid_in_this_run": 0},
+            {"name": "made up", "version": "1"},
+        )
 
     return {"made-up": prepare}
 
@@ -104,7 +112,7 @@ def record_of(setup):
 def test_file_has_every_field_and_the_right_counts(setup):
     assert run(setup) == 0
     record = record_of(setup)
-    assert list(record) == ["run", "settings", "inputs", "tokens", "scores", "exact_check", "questions"]
+    assert list(record) == ["run", "settings", "database", "inputs", "tokens", "scores", "exact_check", "questions"]
     assert set(record["run"]) == {"date", "git_commit", "uncommitted_changes", "search", "reason"}
     assert record["run"]["uncommitted_changes"] is False
     assert len(record["run"]["git_commit"]) == 40
@@ -115,7 +123,7 @@ def test_file_has_every_field_and_the_right_counts(setup):
         "chunks_set2_sha256",
         "vectors_sha256",
     }
-    assert all(value not in (None, "") for part in ("run", "settings", "inputs", "tokens") for value in record[part].values())
+    assert all(value not in (None, "") for part in ("run", "settings", "database", "inputs", "tokens") for value in record[part].values())
     assert len(record["questions"]) == 150
     assert {name: group["questions"] for name, group in record["scores"].items()} == {
         "set1_final": 72,

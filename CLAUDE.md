@@ -47,6 +47,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run python -m scripts.testset.split`: fill in the tuning/final `part` of every question in `eval/questions.jsonl`. Run once; running it again changes nothing and reports "No change"
 - `uv run --env-file .env python -m policylens.search.build`: embed any new or changed chunks and questions with OpenAI (a paid call), rebuild the Chroma index in `data/chroma/`, and check it against an exact calculation. Text already saved in `data/embeddings/` costs nothing. Shows no scores
 - `uv run --env-file .env python -m scripts.eval.run baseline --reason "..."`: run and score all 150 questions with the baseline search, and save a new file in `eval/results/003-baseline/`. Refuses uncommitted code. Follow `/run-eval`
+- `uv run python -m policylens.search.build_hybrid`: rebuild the Qdrant Edge index in `data/qdrant/` from the saved vectors, and check that it is complete, exact and repeatable. Free, with no key or network. Run it after any change to the chunks, once `policylens.search.build` has embedded them. Shows no scores
 
 Add each new command here once it exists and has been run successfully.
 

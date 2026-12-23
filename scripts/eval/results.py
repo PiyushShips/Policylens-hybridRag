@@ -56,6 +56,7 @@ def build_record(
     reason: str,
     git: dict,
     settings: dict,
+    database: dict | None,
     inputs: Inputs,
     vectors_sha256: str | None,
     tokens: dict | None,
@@ -66,6 +67,7 @@ def build_record(
     return {
         "run": {"date": now.isoformat(timespec="seconds"), **git, "search": name, "reason": reason},
         "settings": settings,
+        "database": database,
         "inputs": {"test_set_version": inputs.version, **inputs.checksums, "vectors_sha256": vectors_sha256},
         "tokens": tokens,
         "scores": score(inputs.questions, lines, inputs.chunks_by_id),
@@ -89,7 +91,7 @@ def check_record(record: dict, questions: list[dict]) -> None:
 def save(record: dict, folder: Path, now: datetime) -> Path:
     """Write a new file. An earlier one is never overwritten."""
     folder.mkdir(parents=True, exist_ok=True)
-    name = f"{now:%Y-%m-%d-%H%M%S}-{record['run']['git_commit'][:7]}"
+    name = f"{now:%Y-%m-%d-%H%M%S}-{record['run']['git_commit'][:7]}-{record['run']['search']}"
     content = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
     number = 1
     while True:

@@ -31,6 +31,7 @@ These can't change after the first scored run, except to fix a bug with the reas
 ```text
 policylens/search/
   hybrid.py           # build the index, check it, make both lists, merge them
+  ranking.py          # sorting and tie rules shared with the baseline (added 2026-12-23, during T1)
   build_hybrid.py     # rebuild and check the index  (python -m policylens.search.build_hybrid)
 scripts/eval/
   run.py              # adds two searches: qdrant-vector and hybrid

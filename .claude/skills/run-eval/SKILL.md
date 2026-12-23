@@ -39,7 +39,14 @@ If it stops with a message, report the message and fix the cause. Don't work aro
 2. Show Recall@5 and MRR for Set 1 final, Set 1 tuning and Set 2 separately, with the number of questions in each, next to the project targets. Label targets as targets. Never combine the two sets.
 3. Show all sections found, older version above, and the question types that did worst.
 4. Compare it with earlier runs. Two runs can be compared only if their test set version and their question and chunk checksums are the same. Say so if they aren't. If this is the first run, say there is nothing to compare it with.
-5. Say how many questions changed between hit and miss, in each direction. One question is about 1.4 points in Set 1 final and 4 points in Set 2, so don't call a difference of one or two questions an improvement.
+5. If they can be compared, run the comparison. It saves a file next to the after file:
+
+   ```
+   uv run python -m scripts.eval.compare <before file> <after file>
+   ```
+
+   Report the verdict for each set and part exactly as given: "clearly better", "clearly worse" or "no clear difference". List the questions that got worse as well as those that got better. Never call "no clear difference" an improvement, even if a score went up. If it refuses to compare, report why, and don't compare by hand.
+6. One question is about 1.4 points in Set 1 final and 4 points in Set 2. Mention this whenever a score changes by one or two questions.
 
 ## Finish
 

@@ -15,28 +15,13 @@ from chromadb.errors import NotFoundError
 from langchain_chroma import Chroma
 
 from policylens.search.embeddings import ROOT, text_to_embed
+from policylens.search.ranking import RESULTS_PER_QUESTION, SCORE_DECIMALS, Result, ranked, unit
 
 INDEX = ROOT / "data/chroma"
-RESULTS_PER_QUESTION = 10
 # How many chunks Chroma keeps in view while it searches. Its defaults are lower
 # and can miss close chunks. Above the number of chunks, nothing is skipped.
 SEARCH_WIDTH = 1_000
 SPARE_RESULTS = 10  # fetched so that ties at the cut-off are settled by the same rule
-SCORE_DECIMALS = 5  # Chroma's scores are off by about 0.000002, so more digits would be noise
-
-Result = tuple[str, float]  # chunk ID and score. A higher score is closer
-
-
-def ranked(results: list[Result], k: int) -> list[Result]:
-    """Best first. Equal scores go in chunk ID order, so every run gives the same list."""
-    rounded = [(chunk_id, round(float(score), SCORE_DECIMALS)) for chunk_id, score in results]
-    return sorted(rounded, key=lambda result: (-result[1], result[0]))[:k]
-
-
-def unit(vectors: np.ndarray) -> np.ndarray:
-    """Scaled to length 1, so that multiplying two of them gives cosine similarity."""
-    vectors = np.asarray(vectors, dtype=np.float64)
-    return vectors / np.linalg.norm(vectors, axis=-1, keepdims=True)
 
 
 class BaselineSearch:

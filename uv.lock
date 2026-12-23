@@ -1068,6 +1068,7 @@ dependencies = [
     { name = "langchain-openai" },
     { name = "numpy" },
     { name = "pymupdf" },
+    { name = "qdrant-edge-py" },
 ]
 
 [package.dev-dependencies]
@@ -1083,6 +1084,7 @@ requires-dist = [
     { name = "langchain-openai", specifier = "==1.8.11" },
     { name = "numpy", specifier = "==2.5.5" },
     { name = "pymupdf", specifier = "==2.3" },
+    { name = "qdrant-edge-py", specifier = "==0.10.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1375,6 +1377,21 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/9b/aa/b65c3e70b820d27af50b289b2967caba80dc78e08ab5f465efa1b5315a3c/pyyaml-6.0.5-cp313-cp313-win32.whl", hash = "sha256:8f1588aac963d527bc5bf95a48066abf2271b256c13a2e11305f32baf13dfb5f", size = 141061, upload-time = "2026-12-15T00:31:58.563Z" },
     { url = "https://files.pythonhosted.org/packages/03/5e/5d53fea63184b75c8feac06df4c6ac13b63df5210fbcd1dbc73a99e4e726/pyyaml-6.0.5-cp313-cp313-win_amd64.whl", hash = "sha256:3070a496f8da53a60a49c809704bb9114f12ddada9eac7c5adabf7b41dd62230", size = 154876, upload-time = "2026-12-15T00:31:59.669Z" },
     { url = "https://files.pythonhosted.org/packages/6c/54/0b5ff5c74dba3d79a93d78d941282008c6a0ace650e6fc3ebb6d91df349f/pyyaml-6.0.5-cp313-cp313-win_arm64.whl", hash = "sha256:c9fdb09796dcf62f6f23a501abdb1a2b97d8ae5a4896b08b08b14a0452c900a0", size = 147522, upload-time = "2026-12-15T00:32:00.702Z" },
+]
+
+[[package]]
+name = "qdrant-edge-py"
+version = "0.10.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b1/b5/28033c45dcc0d6aecc661c99f750157523ce1531f3eacbde356094c13b1c/qdrant_edge_py-0.10.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:139bc3cb5287259c98d90ecba492c9b005a9c5b9a227d1205de5df7a7090a818", size = 13883048, upload-time = "2026-12-21T19:05:30.464Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/3d/bd843d34bd1ddcee31fa4d46632b1ac7b05933cb54f1228f8908afd5684f/qdrant_edge_py-0.10.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:1b38d7e44b20d1de20f800d75b26673e8edd9b8e8fa9f61c5a811f8e17329948", size = 12549508, upload-time = "2026-12-21T19:05:32.579Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/eb/bf65702975bc168fe26bf7b686228364da2191393b328a7018ee3cd79a1a/qdrant_edge_py-0.10.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:cff030dbf5c5e7de52612b0988d32c8645683df0c814ee15e0beb3328ea44fb6", size = 15259524, upload-time = "2026-12-21T19:05:34.664Z" },
+    { url = "https://files.pythonhosted.org/packages/28/a4/979cf38ed6a89bbde467b2b3545a6304346ea3b924d0846a8956436c1748/qdrant_edge_py-0.10.0-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:16952da3f79a67ab033cccd0052dc11847b008a1f52e99f4106af83b92020d1f", size = 13701388, upload-time = "2026-12-21T19:05:36.564Z" },
+    { url = "https://files.pythonhosted.org/packages/98/77/a0ed59ab42924d649a8c6675de7f58d459e044b2c1ca7c9e4c8d07e53e5c/qdrant_edge_py-0.10.0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:4a43498da3820b0a4ec80e06a86e6d45d211dc947fd8210c4921f961442f7e45", size = 15257972, upload-time = "2026-12-21T19:05:38.795Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/6f/2a623e65b791d74dc221057f9488991f684cd23f608a5bb7d32c1fe39740/qdrant_edge_py-0.10.0-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:9a794c1ff858d531d25956a164245faf9b035420334dd4b97c8c27b7ac02d42c", size = 13893226, upload-time = "2026-12-21T19:05:40.706Z" },
+    { url = "https://files.pythonhosted.org/packages/37/3b/0ac8f5aebf723cb911cc53f3aab83d8d9a5958326a982236557919183e54/qdrant_edge_py-0.10.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:c8fef9504db7555d788555aca8287268821fb4a608cfd320122600d9925dfc36", size = 15493936, upload-time = "2026-12-21T19:05:42.665Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/a1/576b26141ce8fc00b838f8eb404493375f8740dd1e468e70a88353107349/qdrant_edge_py-0.10.0-cp310-abi3-win_amd64.whl", hash = "sha256:40e358325c91af2a901a1aaacef64bb100b51d0eee5e49e35ebfefca63ccb894", size = 13814887, upload-time = "2026-12-21T19:05:44.565Z" },
 ]
 
 [[package]]

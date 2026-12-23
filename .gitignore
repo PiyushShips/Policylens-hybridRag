@@ -39,6 +39,8 @@ data/chunks/
 # Built by policylens.search from the chunks: saved vectors and the Chroma index
 data/embeddings/
 data/chroma/
+# The Qdrant Edge index. Set 2 holds text from GSA PDFs we don't publish.
+data/qdrant/
 
 # OS and editor
 .DS_Store
