@@ -1,6 +1,6 @@
 # 003-baseline: simple vector search and the eval script
 
-**Status:** Approved 2026-12-23
+**Status:** Approved 2026-12-23. Complete 2026-12-23
 **Depends on:** 001-ingestion (complete 2026-12-21), 002-test-set (complete 2026-12-22)
 **Used by:** 004-hybrid, 005-answers, 008-reranker
 
@@ -149,8 +149,8 @@ Approved by the user on 2026-12-23, following the recommendations in the draft.
 
 ## Done when
 
-- [ ] Both sets are indexed in Chroma, and every check in R1-R21 passes
-- [ ] Recall@5 and MRR are saved as "before" for Set 1 final, Set 1 tuning and Set 2, from committed code
-- [ ] The scores are shown next to the project targets, better or not
-- [ ] The `/run-eval` skill is created and has been used for the saved run
-- [ ] The user has reviewed the results
+- [x] Both sets are indexed in Chroma, and every check in R1-R21 passes
+- [x] Recall@5 and MRR are saved as "before" for Set 1 final, Set 1 tuning and Set 2, from committed code
+- [x] The scores are shown next to the project targets, better or not
+- [x] The `/run-eval` skill is created and has been used for the saved run
+- [x] The user has reviewed the results (accepted 2026-12-23)

@@ -10,7 +10,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 
 ## Status
 
-`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is next.
+`000-corpus` is complete (2026-12-20). `001-ingestion` is complete (2026-12-21), with results in `eval/results/001-ingestion/`. `002-test-set` is complete (2026-12-22): 150 questions frozen as version 1.0, with results in `eval/results/002-test-set/`. `003-baseline` is complete (2026-12-23), with the "before" run in `eval/results/003-baseline/`. `004-hybrid` is next.
 
 ## Working rules
 
@@ -46,6 +46,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run python -m scripts.testset.check`: check `eval/questions.jsonl` against the chunks and save `eval/results/002-test-set/report.json`. Rerun it after every ingestion run, since it compares the questions with the chunk files. The test set is frozen: to change `eval/questions.jsonl`, raise `version` on every question and add an entry to `eval/questions-changelog.md`, or the check fails
 - `uv run python -m scripts.testset.split`: fill in the tuning/final `part` of every question in `eval/questions.jsonl`. Run once; running it again changes nothing and reports "No change"
 - `uv run --env-file .env python -m policylens.search.build`: embed any new or changed chunks and questions with OpenAI (a paid call), rebuild the Chroma index in `data/chroma/`, and check it against an exact calculation. Text already saved in `data/embeddings/` costs nothing. Shows no scores
+- `uv run --env-file .env python -m scripts.eval.run baseline --reason "..."`: run and score all 150 questions with the baseline search, and save a new file in `eval/results/003-baseline/`. Refuses uncommitted code. Follow `/run-eval`
 
 Add each new command here once it exists and has been run successfully.
 

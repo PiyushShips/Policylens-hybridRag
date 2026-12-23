@@ -35,7 +35,7 @@ Build in order, and stop after each task for the user. Tests are in `tests/searc
   - **Covers:** R21
   - **Test:** the skill says to use the same questions every time, never edit questions to raise a score, save every run and compare it with earlier ones, never tune on Set 2 or Set 1 final, and stop for the user. Every command in it matches a real one. The decision record gives the options, evidence and reason for each choice.
 
-- [ ] **T7. The "before" run**
+- [x] **T7. The "before" run**
   - **Do:** the user commits T1-T6. Then follow `/run-eval` to run the baseline, and run it once more to check that it repeats. Show the scores next to the project targets, and check 5 hits and 5 misses by hand. Update `CLAUDE.md`.
   - **Covers:** R2, R5, R6, R10, R13, R15, R16, R21
-  - **Test:** the file records a commit and no uncommitted changes. Both runs give the same Recall@5 and MRR, and so does the exact calculation. No result comes from the other set. The scores match a recalculation from the question lines. The 10 hand-checked questions are scored correctly. The settings equal the plan's. The user has reviewed the results, whatever the scores are.
+  - **Test:** the file records a commit and no uncommitted changes. Both runs give the same Recall@5 and MRR, and so does the exact calculation. No result comes from the other set. The scores match a recalculation from the question lines. The 10 hand-checked questions are scored correctly. The settings equal the plan's. The user has reviewed the results, whatever the scores are. *Result, 2026-12-23:* only one question missed, so the hand check covers that miss and 9 hits. The user accepted this and the results.
