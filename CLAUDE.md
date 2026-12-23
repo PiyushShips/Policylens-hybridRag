@@ -51,6 +51,9 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run python -m scripts.eval.run qdrant-vector --reason "..."` and the same with `hybrid`: run and score all 150 questions with Qdrant Edge, by meaning only or with keywords too, and save a new file in `eval/results/004-hybrid/`. Free, with no key. Follow `/run-eval`
 - `uv run python -m scripts.eval.compare <before file> <after file>`: compare two saved runs, with a verdict and every question that moved, and save it next to the after file
 - `uv run python -m scripts.eval.readme`: rewrite the results table in `README.md` from the saved result files. Free. Follow `/update-results`, and never edit the table by hand
+- `uv run --env-file .env python -m scripts.answers.probe --reason "..."`: try the real answer model on 12 made-up cases, 6 of them attacks, and save every reply in `eval/results/005-answers/`. **Paid,** about a tenth of a cent a run. Every paid run in 005 is added to `spending.json` there, which stops at $1 a run and $3 in total
+- `uv run --env-file .env python -m scripts.answers.judge --test --reason "..."`: test the judge on 12 made-up answers with known faults. It must get at least 11 right before it judges anything real. **Paid,** about a quarter of a cent a run. Rerun it if the judge's instructions or model change
+- `uv run python -m scripts.answers.grade pick`: pick the 36 final questions for hand grading. Done once in 005 T5, and refused once final answers exist
 
 Add each new command here once it exists and has been run successfully.
 

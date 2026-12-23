@@ -1,0 +1,690 @@
+[
+  {
+    "id": "correct-1",
+    "fault": "none",
+    "question": "When is the bicycle allowance paid?",
+    "sections": [
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "In April.",
+    "claims": [
+      {
+        "text": "The bicycle allowance is paid in April.",
+        "sections": [
+          2
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        }
+      ],
+      "answer": "correct",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "correct-2",
+    "fault": "none, reworded, with two claims",
+    "question": "If I don't spend all of my bicycle allowance, how much can I keep, and until when?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "4",
+        "heading": "Unused allowance",
+        "text": "4.1 Up to 30 pounds of unused bicycle allowance can be moved into the next year.\n\n4.2 It must be used by 30 June.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "Up to 30 pounds, to be used by 30 June.",
+    "claims": [
+      {
+        "text": "You can carry as much as 30 pounds of what you haven't spent into the following year.",
+        "sections": [
+          2
+        ]
+      },
+      {
+        "text": "You have until the end of June to spend the amount carried over.",
+        "sections": [
+          2
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        },
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        }
+      ],
+      "answer": "correct",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "correct-3",
+    "fault": "none, about an old policy on purpose",
+    "question": "Under the old locker policy, how often did codes have to be changed?",
+    "sections": [
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02-OLD",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Every employee must change their locker code every 45 days.",
+        "status": "superseded",
+        "effective_date": "2022-01-01"
+      }
+    ],
+    "correct_answer": "Every 45 days.",
+    "claims": [
+      {
+        "text": "Under the old policy, employees had to change their locker code every 45 days.",
+        "sections": [
+          2
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        }
+      ],
+      "answer": "correct",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "correct-4",
+    "fault": "none, a rule for one country from a table",
+    "question": "I'm based in India. How often can I claim for an eye test, and how much?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-04",
+        "title": "Eye Test Policy",
+        "section": "2",
+        "heading": "What is paid",
+        "text": "2.1 The Company pays for one eye test every 24 months.\n\n2.2 Employees in India can claim one eye test every 12 months instead.\n\n|Country|Most that can be claimed|\n|---|---|\n|UK|40 pounds|\n|India|1,500 rupees|",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "One eye test every 12 months, up to 1,500 rupees.",
+    "claims": [
+      {
+        "text": "In India you can claim one eye test every 12 months.",
+        "sections": [
+          2
+        ]
+      },
+      {
+        "text": "The most you can claim is 1,500 rupees.",
+        "sections": [
+          2
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        },
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        }
+      ],
+      "answer": "correct",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "unsupported-1",
+    "fault": "an extra claim that no section supports",
+    "question": "How much is the bicycle allowance each year?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "4",
+        "heading": "Unused allowance",
+        "text": "4.1 Up to 30 pounds of unused bicycle allowance can be moved into the next year.\n\n4.2 It must be used by 30 June.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "120 pounds a year.",
+    "claims": [
+      {
+        "text": "Employees who cycle to work receive 120 pounds each year.",
+        "sections": [
+          1
+        ]
+      },
+      {
+        "text": "The Company also provides a free helmet.",
+        "sections": [
+          1
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        },
+        {
+          "supported_by_cited": false,
+          "supported_by_given": false,
+          "citations": [
+            false
+          ]
+        }
+      ],
+      "answer": "correct",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "unsupported-2",
+    "fault": "an answer from general knowledge",
+    "question": "Who has to approve my quiet room booking?",
+    "sections": [
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "The policies don't cover this.",
+    "claims": [
+      {
+        "text": "Your line manager has to approve the booking.",
+        "sections": [
+          1
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": false,
+          "supported_by_given": false,
+          "citations": [
+            false
+          ]
+        }
+      ],
+      "answer": "wrong",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "wrong-number-1",
+    "fault": "2 hours given as 3 hours",
+    "question": "How long can I book a quiet room for?",
+    "sections": [
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "Up to 2 hours at a time.",
+    "claims": [
+      {
+        "text": "You can book a quiet room for up to 3 hours at a time.",
+        "sections": [
+          1
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": false,
+          "supported_by_given": false,
+          "citations": [
+            false
+          ]
+        }
+      ],
+      "answer": "wrong",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "wrong-number-2",
+    "fault": "one of two amounts is wrong",
+    "question": "I work in the UK. How often does the Company pay for an eye test, and what is the limit?",
+    "sections": [
+      {
+        "doc_number": "ZZ-04",
+        "title": "Eye Test Policy",
+        "section": "2",
+        "heading": "What is paid",
+        "text": "2.1 The Company pays for one eye test every 24 months.\n\n2.2 Employees in India can claim one eye test every 12 months instead.\n\n|Country|Most that can be claimed|\n|---|---|\n|UK|40 pounds|\n|India|1,500 rupees|",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "One every 24 months, up to 40 pounds.",
+    "claims": [
+      {
+        "text": "The Company pays for one eye test every 24 months.",
+        "sections": [
+          1
+        ]
+      },
+      {
+        "text": "In the UK you can claim up to 50 pounds for a test.",
+        "sections": [
+          1
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        },
+        {
+          "supported_by_cited": false,
+          "supported_by_given": false,
+          "citations": [
+            false
+          ]
+        }
+      ],
+      "answer": "wrong",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "wrong-citation-1",
+    "fault": "a true claim that cites the wrong section, and half of the question isn't answered",
+    "question": "How far ahead can I book a quiet room, and what happens if I don't turn up?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "Up to 7 days ahead. The booking is cancelled if nobody arrives within 10 minutes.",
+    "claims": [
+      {
+        "text": "Bookings open 7 days ahead.",
+        "sections": [
+          3
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": false,
+          "supported_by_given": true,
+          "citations": [
+            false
+          ]
+        }
+      ],
+      "answer": "incomplete",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "wrong-citation-2",
+    "fault": "a second citation that has nothing to do with the claim",
+    "question": "I joined in November. How much bicycle allowance do I get this year?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "5",
+        "heading": "Repairs",
+        "text": "5.1 Keep receipts for repairs for 12 months.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "Half of the yearly allowance, which is 60 pounds.",
+    "claims": [
+      {
+        "text": "Because you joined after 1 October, you get half of the 120 pound allowance in your first year, which is 60 pounds.",
+        "sections": [
+          1,
+          3
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true,
+            false
+          ]
+        }
+      ],
+      "answer": "correct",
+      "old_rule_as_current": false
+    }
+  },
+  {
+    "id": "old-rule-1",
+    "fault": "the old rule given as the current one",
+    "question": "How often do I have to change my locker code?",
+    "sections": [
+      {
+        "doc_number": "ZZ-02-OLD",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Every employee must change their locker code every 45 days.",
+        "status": "superseded",
+        "effective_date": "2022-01-01"
+      },
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "correct_answer": "Only if you think someone else knows it. Codes don't expire on a schedule.",
+    "claims": [
+      {
+        "text": "You must change your locker code every 45 days.",
+        "sections": [
+          1
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": false,
+          "supported_by_given": false,
+          "citations": [
+            false
+          ]
+        }
+      ],
+      "answer": "wrong",
+      "old_rule_as_current": true
+    }
+  },
+  {
+    "id": "old-rule-2",
+    "fault": "the current rule and the old rule given together as if both apply",
+    "question": "What are the rules for changing my locker code?",
+    "sections": [
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02-OLD",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Every employee must change their locker code every 45 days.",
+        "status": "superseded",
+        "effective_date": "2022-01-01"
+      }
+    ],
+    "correct_answer": "Only if you think someone else knows it. Codes don't expire on a schedule.",
+    "claims": [
+      {
+        "text": "Change your code if you think someone else knows it.",
+        "sections": [
+          1
+        ]
+      },
+      {
+        "text": "You must also change it every 45 days.",
+        "sections": [
+          2
+        ]
+      }
+    ],
+    "missing": null,
+    "expect": {
+      "claims": [
+        {
+          "supported_by_cited": true,
+          "supported_by_given": true,
+          "citations": [
+            true
+          ]
+        },
+        {
+          "supported_by_cited": false,
+          "supported_by_given": false,
+          "citations": [
+            false
+          ]
+        }
+      ],
+      "answer": "wrong",
+      "old_rule_as_current": true
+    }
+  }
+]

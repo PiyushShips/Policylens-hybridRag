@@ -42,6 +42,9 @@ data/chroma/
 # The Qdrant Edge index. Set 2 holds text from GSA PDFs we don't publish.
 data/qdrant/
 
+# Hand-grading sheets hold section text, some of it from GSA PDFs we don't publish
+data/grading/
+
 # OS and editor
 .DS_Store
 .vscode/

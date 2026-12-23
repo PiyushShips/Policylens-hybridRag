@@ -48,6 +48,31 @@ If it stops with a message, report the message and fix the cause. Don't work aro
    Report the verdict for each set and part exactly as given: "clearly better", "clearly worse" or "no clear difference". List the questions that got worse as well as those that got better. Never call "no clear difference" an improvement, even if a score went up. If it refuses to compare, report why, and don't compare by hand.
 6. One question is about 1.4 points in Set 1 final and 4 points in Set 2. Mention this whenever a score changes by one or two questions.
 
+## Answer runs (005)
+
+The rules above also apply to answers. These commands are paid, except `grade`. Each paid one adds its cost to `spending.json`, and stops at $1 a run and $3 for all of 005.
+
+1. Answer the tuning questions, at most 6 runs. Final questions wait until the settings are chosen and committed:
+
+   ```
+   uv run --env-file .env python -m scripts.answers.run tuning --reason "<reason>"
+   ```
+
+2. Give the verdicts and scores:
+
+   ```
+   uv run --env-file .env python -m scripts.answers.judge <answers file> --reason "<reason>"
+   ```
+
+3. For final questions, the user grades 36 answers before the judge runs. Make the page, then save the file they download. **Never show or mention a judge's verdict, or your own view of an answer, before the grades are saved:**
+
+   ```
+   uv run python -m scripts.answers.grade sheet <answers file>
+   uv run python -m scripts.answers.grade save <downloaded file>
+   ```
+
+4. Report every metric with its count and its target, for each set and part separately. The first final run is the reported one, even if the second is better. If the user and the judge agree on fewer than 90% of claims, say that the judge's scores can't be used.
+
 ## Finish
 
 Explain in simple words what the result means, better or not. Then **stop**. Don't change a setting, start another run, update the README, commit or push.

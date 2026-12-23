@@ -61,7 +61,7 @@ The full wording is written in T1 and saved in every result file.
 1. Fewest answers that give an old rule as current
 2. Then most questions handled correctly: answerable ones answered correctly, plus unanswerable ones refused
 3. Then highest faithfulness, then highest citation accuracy
-4. A setting that costs more must win step 1, or win step 2 by at least 2 questions. Otherwise the cheaper one is kept, because one question is likely to be noise
+4. A setting that costs more must win step 1, or win step 2 by at least 2 questions. Otherwise the cheaper one is kept, because one question is likely to be noise. "Costs more" means over 10% more per answer, since reply lengths vary a little between runs (made exact in T5, before any score)
 
 ## Components and files
 
@@ -76,6 +76,7 @@ scripts/answers/
   run.py              # answer the tuning or final questions, and save them
   score.py            # work out the metrics
   grade.py            # make the hand-grading sheet, and read the user's verdicts
+  files.py            # save and read the files, and withhold text that can't be published (added in T5)
 eval/answers/
   probes.json         # made-up attacks and simple cases
   judge-cases.json    # 12 made-up answers with known faults
@@ -84,7 +85,7 @@ tests/answers/
 docs/decisions/005-answers.md
 eval/results/005-answers/
   spending.json       # the cost of every paid run, and the total
-data/grading/         # the grading sheet with section text, not in git
+data/grading/         # the grading sheet with section text, and any withheld text, not in git
 ```
 
 Also changed: `.gitignore` (`data/grading/`), `pyproject.toml` (test folder), `/run-eval` and its test (answer runs), and `CLAUDE.md` (new commands, once run). Search, scoring of search, chunks and questions don't change.
@@ -107,7 +108,7 @@ Also changed: `.gitignore` (`data/grading/`), `pyproject.toml` (test folder), `/
   ],
   "missing": "Whether carried-over days can be paid out.",
   "sections_used": ["HR-01:5:1", "HR-01:4:1"],
-  "usage": {"input_tokens": 1400, "output_tokens": 300, "cost_usd": 0.00029, "seconds": 2.1, "attempts": 1}
+  "usage": {"input_tokens": 1400, "output_tokens": 300, "cost_usd": 0.00029, "seconds": 2.1, "attempts": 1, "model": "gpt-6-luna"}
 }
 ```
 
@@ -135,6 +136,7 @@ Also changed: `.gitignore` (`data/grading/`), `pyproject.toml` (test folder), `/
 - Before a run, its cost is estimated from tokens counted on the laptop. Above $1, or above what is left of the $3, it doesn't start.
 - Before each call, its highest possible cost is set aside. If that would pass a limit, the run stops. Limits therefore hold even with several calls at once.
 - A call that fails without reporting its tokens counts at its highest possible cost.
+- Prompt caching is turned off. OpenAI charges 25% more to save a prompt for reuse, and each of our prompts is different (added in T2).
 - LangChain's own retries are turned off, so every paid attempt is counted by our code.
 - `spending.json` is updated after every call, so a crash can't lose the record.
 

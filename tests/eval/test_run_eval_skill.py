@@ -23,6 +23,8 @@ DECISION = (ROOT / "docs/decisions/002-baseline-search.md").read_text(encoding="
         "Never tune on Set 2 or Set 1 final",
         "Never call \"no clear difference\" an improvement",
         "List the questions that got worse as well as those that got better",
+        "The first final run is the reported one",
+        "before the grades are saved",
         "Then **stop**",
     ],
 )
@@ -32,7 +34,14 @@ def test_skill_states_the_rule(rule):
 
 def test_modules_and_files_in_the_skill_exist():
     modules = re.findall(r"python -m ([\w.]+)", SKILL)
-    assert modules == ["scripts.eval.run", "scripts.eval.compare"]
+    assert modules == [
+        "scripts.eval.run",
+        "scripts.eval.compare",
+        "scripts.answers.run",
+        "scripts.answers.judge",
+        "scripts.answers.grade",
+        "scripts.answers.grade",
+    ]
     assert all(importlib.util.find_spec(module) for module in modules)
     assert (ROOT / "eval/results").is_dir()
 
