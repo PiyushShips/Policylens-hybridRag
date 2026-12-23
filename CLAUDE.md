@@ -45,6 +45,7 @@ A portfolio RAG app that answers questions about HR and IT security policies, ci
 - `uv run python -m scripts.ingestion.check_rules`: check the 323 fact sheet rules against the chunks and add the result to the Set 1 report. Run it after every ingestion run, which rewrites that report
 - `uv run python -m scripts.testset.check`: check `eval/questions.jsonl` against the chunks and save `eval/results/002-test-set/report.json`. Rerun it after every ingestion run, since it compares the questions with the chunk files. The test set is frozen: to change `eval/questions.jsonl`, raise `version` on every question and add an entry to `eval/questions-changelog.md`, or the check fails
 - `uv run python -m scripts.testset.split`: fill in the tuning/final `part` of every question in `eval/questions.jsonl`. Run once; running it again changes nothing and reports "No change"
+- `uv run --env-file .env python -m policylens.search.build`: embed any new or changed chunks and questions with OpenAI (a paid call), rebuild the Chroma index in `data/chroma/`, and check it against an exact calculation. Text already saved in `data/embeddings/` costs nothing. Shows no scores
 
 Add each new command here once it exists and has been run successfully.
 
@@ -52,5 +53,7 @@ Add each new command here once it exists and has been run successfully.
 
 - `/write-spec <feature>`: draft a spec, then stop for approval
 - `/plan-feature <feature>`: turn an approved spec into a plan and tasks, then stop for approval
+- `/build-task <feature> <task>`: build one approved task, run its tests, then stop
+- `/run-eval <search and reason>`: run one search on the frozen test set, save the result, compare it with earlier runs, then stop
 
-`/build-task`, `/run-eval` and `/update-results` come later, as listed in the plan.
+`/update-results` comes after 004, as listed in the plan.

@@ -64,13 +64,15 @@ def share(part: int, whole: int) -> float:
     return math.floor(10_000 * part / whole) / 10_000
 
 
-def git_state(root: Path = ROOT) -> dict:
+def git_state(root: Path = ROOT, paths: tuple[str, ...] = ("policylens", "data")) -> dict:
+    """The commit, and whether anything under `paths` has changed since."""
+
     def git(*args):
         command = ["git", "-C", str(root), *args]
         return subprocess.run(command, capture_output=True, text=True, check=True).stdout.strip()
 
     try:
-        changes = git("status", "--porcelain", "--", "policylens", "data")
+        changes = git("status", "--porcelain", "--", *paths)
         return {"git_commit": git("rev-parse", "HEAD"), "uncommitted_changes": bool(changes)}
     except (OSError, subprocess.CalledProcessError):
         return {"git_commit": UNKNOWN, "uncommitted_changes": UNKNOWN}

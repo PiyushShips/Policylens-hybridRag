@@ -1,0 +1,46 @@
+---
+name: run-eval
+description: Run one PolicyLens search on the frozen test set, save the result, compare it with earlier runs, then stop for the user.
+argument-hint: <search and reason, for example baseline "before result">
+disable-model-invocation: true
+---
+
+# Run an eval
+
+Run the search named in `$ARGUMENTS` on all 150 questions. If no search or reason was given, ask for it.
+
+## Rules
+
+- **Use the same questions every time.** Never edit, drop or reword a question to raise a score. If one is wrong, stop and tell the user. A correction needs a new test set version, a changelog entry, and a rerun of every search being compared.
+- **Never tune on Set 2 or Set 1 final.** Only Set 1 tuning may be used to choose settings, and only when the feature's spec allows tuning.
+- **Save every run and keep it,** including bad ones. Never delete, edit or overwrite a result file.
+- **Rerun only for a reason you can write down,** such as a bug that was fixed. A low score is not a bug.
+- **Report only numbers from saved files.** Never estimate one.
+
+## Before the run
+
+1. Read the feature's `spec.md`, `plan.md` and `tasks.md`. If any isn't Approved, stop.
+2. Check that the settings in the code match the plan.
+3. Run `uv run pytest`. If a test fails, stop.
+4. Run `git status --short`. If the code has uncommitted changes, ask the user to commit them, and wait. Use `--allow-uncommitted` only for an experiment the user asked for. Its result is never a headline number.
+5. If the chunks or questions changed since the last run, tell the user first: new text is a paid OpenAI call, and every search being compared must be rerun.
+
+## Run
+
+```
+uv run --env-file .env python -m scripts.eval.run <search> --reason "<reason>"
+```
+
+If it stops with a message, report the message and fix the cause. Don't work around a check.
+
+## After the run
+
+1. Read the new file in `eval/results/`. Confirm that `uncommitted_changes` is false, and that `exact_check.scores_match` is true if the search has an exact check.
+2. Show Recall@5 and MRR for Set 1 final, Set 1 tuning and Set 2 separately, with the number of questions in each, next to the project targets. Label targets as targets. Never combine the two sets.
+3. Show all sections found, older version above, and the question types that did worst.
+4. Compare it with earlier runs. Two runs can be compared only if their test set version and their question and chunk checksums are the same. Say so if they aren't. If this is the first run, say there is nothing to compare it with.
+5. Say how many questions changed between hit and miss, in each direction. One question is about 1.4 points in Set 1 final and 4 points in Set 2, so don't call a difference of one or two questions an improvement.
+
+## Finish
+
+Explain in simple words what the result means, better or not. Then **stop**. Don't change a setting, start another run, update the README, commit or push.

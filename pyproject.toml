@@ -4,11 +4,16 @@ version = "0.1.0"
 description = "Answers questions about HR and IT security policies, citing the exact section"
 requires-python = ">=3.13,<3.14"
 # pymupdf 2.x includes the pymupdf4llm module; the separate package is now empty.
-dependencies = ["pymupdf==2.3"]
+dependencies = ["langchain-openai==1.8.11", "numpy==2.5.5", "pymupdf==2.3"]
 
 [dependency-groups]
 dev = ["pytest>=9,<10"]
+# Chroma is only for the baseline on the laptop. Leave it out on Render with `--no-group baseline`.
+baseline = ["langchain-chroma==1.2.0"]
+
+[tool.uv]
+default-groups = ["dev", "baseline"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = [".", "scripts/corpus", "scripts/ingestion", "tests/corpus", "tests/testset"]
+pythonpath = [".", "scripts/corpus", "scripts/ingestion", "tests/corpus", "tests/testset", "tests/search", "tests/eval"]
