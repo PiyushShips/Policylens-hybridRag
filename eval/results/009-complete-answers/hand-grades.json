@@ -1,0 +1,436 @@
+{
+  "graded_by": "user",
+  "saved": "2026-12-24T15:37:23+05:30",
+  "answers_file": "2026-12-24-151949-166cdf3-answers-final-009.json",
+  "answers_sha256": "ef7616d0a4657a32c72346cb48b66353049bb6341499608d070b4d7c5a2d91b2",
+  "grades": [
+    {
+      "id": "C1-021",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-023",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-024",
+      "claims": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-026",
+      "claims": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-028",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-030",
+      "claims": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-031",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-032",
+      "claims": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-033",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-036",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-037",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-039",
+      "claims": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-040",
+      "claims": [
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-041",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-043",
+      "claims": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-045",
+      "claims": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-046",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-049",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-050",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C1-052",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-001",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-002",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-003",
+      "claims": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-004",
+      "claims": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-006",
+      "claims": [
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-008",
+      "claims": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-009",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-011",
+      "claims": [
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C2-015",
+      "claims": [],
+      "needed": [],
+      "note": ""
+    },
+    {
+      "id": "C2-016",
+      "claims": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "needed": [
+        "stated",
+        "stated",
+        "stated"
+      ],
+      "note": ""
+    }
+  ]
+}

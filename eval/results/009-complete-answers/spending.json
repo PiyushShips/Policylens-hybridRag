@@ -1,5 +1,5 @@
 {
-  "total_usd": 0.41569544,
+  "total_usd": 0.73307434,
   "runs": [
     {
       "started": "2026-12-24T14:23:33+05:30",
@@ -175,6 +175,62 @@
       "calls": 100,
       "failed_calls": 0,
       "cost_usd": 0.0162355
+    },
+    {
+      "started": "2026-12-24T15:19:49+05:30",
+      "name": "answers, final-009",
+      "calls": 61,
+      "failed_calls": 0,
+      "cost_usd": 0.0509104
+    },
+    {
+      "started": "2026-12-24T15:21:12+05:30",
+      "name": "answers, final-005",
+      "calls": 60,
+      "failed_calls": 0,
+      "cost_usd": 0.0238523
+    },
+    {
+      "started": "2026-12-24T15:21:52+05:30",
+      "name": "answers, final-009",
+      "calls": 60,
+      "failed_calls": 0,
+      "cost_usd": 0.0470205
+    },
+    {
+      "started": "2026-12-24T15:23:05+05:30",
+      "name": "answers, final-005",
+      "calls": 60,
+      "failed_calls": 0,
+      "cost_usd": 0.0234793
+    },
+    {
+      "started": "2026-12-24T15:39:41+05:30",
+      "name": "judge, final-009",
+      "calls": 50,
+      "failed_calls": 0,
+      "cost_usd": 0.0493967
+    },
+    {
+      "started": "2026-12-24T15:40:56+05:30",
+      "name": "judge, final-005",
+      "calls": 47,
+      "failed_calls": 0,
+      "cost_usd": 0.0370326
+    },
+    {
+      "started": "2026-12-24T15:41:57+05:30",
+      "name": "judge, final-009",
+      "calls": 49,
+      "failed_calls": 0,
+      "cost_usd": 0.0480018
+    },
+    {
+      "started": "2026-12-24T15:43:04+05:30",
+      "name": "judge, final-005",
+      "calls": 48,
+      "failed_calls": 0,
+      "cost_usd": 0.0376853
     }
   ]
 }

@@ -140,8 +140,8 @@ Approved by the user on 2026-12-23, following every recommendation below. The nu
 
 ## Done when
 
-- [ ] Every check in R1-R15 passes
-- [ ] The new questions are reviewed by the user and frozen
-- [ ] Before and after results are saved from committed code and compared with the targets
-- [ ] The user has graded the sample, and the agreement with the judge is saved
-- [ ] The decision on which version to use is recorded, and the user has reviewed the results
+- [x] Every check in R1-R15 passes
+- [x] The new questions are reviewed by the user and frozen
+- [x] Before and after results are saved from committed code and compared with the targets
+- [x] The user has graded the sample, and the agreement with the judge is saved
+- [x] The decision on which version to use is recorded, and the user has reviewed the results

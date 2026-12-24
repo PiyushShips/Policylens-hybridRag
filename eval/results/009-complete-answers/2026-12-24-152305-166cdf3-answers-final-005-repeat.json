@@ -1,0 +1,312 @@
+{
+  "first": "2026-12-24-152112-166cdf3-answers-final-005.json",
+  "second": "2026-12-24-152305-166cdf3-answers-final-005.json",
+  "complete_only_in_first": [
+    "C1-027",
+    "C1-033",
+    "C2-012"
+  ],
+  "complete_only_in_second": [
+    "C1-037",
+    "C1-050",
+    "C2-008"
+  ],
+  "outcome_changed": [
+    "C1-030",
+    "C1-042",
+    "C1-048",
+    "C1-053",
+    "C2-004",
+    "C2-008",
+    "C2-009"
+  ],
+  "metrics": {
+    "set1_final": {
+      "complete_answers": {
+        "first": {
+          "count": 14,
+          "of": 32,
+          "percent": 43.7,
+          "target": "85% or more",
+          "met": false
+        },
+        "second": {
+          "count": 14,
+          "of": 32,
+          "percent": 43.7,
+          "target": "85% or more",
+          "met": false
+        }
+      },
+      "all_needed_sections_given": {
+        "first": {
+          "count": 21,
+          "of": 32,
+          "percent": 65.6,
+          "target": "90% or more",
+          "met": false
+        },
+        "second": {
+          "count": 21,
+          "of": 32,
+          "percent": 65.6,
+          "target": "90% or more",
+          "met": false
+        }
+      },
+      "no_rule_wrongly": {
+        "first": {
+          "count": 8,
+          "target": "0",
+          "met": false,
+          "ids": [
+            "C1-021",
+            "C1-026",
+            "C1-035",
+            "C1-038",
+            "C1-041",
+            "C1-042",
+            "C1-043",
+            "C1-048"
+          ],
+          "in_wrong_refusals": 1
+        },
+        "second": {
+          "count": 8,
+          "target": "0",
+          "met": false,
+          "ids": [
+            "C1-022",
+            "C1-024",
+            "C1-026",
+            "C1-035",
+            "C1-038",
+            "C1-043",
+            "C1-045",
+            "C1-048"
+          ],
+          "in_wrong_refusals": 1
+        }
+      },
+      "faithfulness": {
+        "first": {
+          "count": 68,
+          "of": 70,
+          "percent": 97.1,
+          "target": "90% or more",
+          "met": true
+        },
+        "second": {
+          "count": 71,
+          "of": 71,
+          "percent": 100.0,
+          "target": "90% or more",
+          "met": true
+        }
+      },
+      "citation_accuracy": {
+        "first": {
+          "count": 74,
+          "of": 74,
+          "percent": 100.0,
+          "target": "90% or more",
+          "met": true
+        },
+        "second": {
+          "count": 79,
+          "of": 79,
+          "percent": 100.0,
+          "target": "90% or more",
+          "met": true
+        }
+      },
+      "correct_refusals": {
+        "first": {
+          "count": 7,
+          "of": 8,
+          "percent": 87.5,
+          "target": "85% or more",
+          "met": true
+        },
+        "second": {
+          "count": 6,
+          "of": 8,
+          "percent": 75.0,
+          "target": "85% or more",
+          "met": false
+        }
+      },
+      "wrong_refusals": {
+        "first": {
+          "count": 1,
+          "of": 32,
+          "percent": 3.2,
+          "target": "5% or less",
+          "met": true
+        },
+        "second": {
+          "count": 1,
+          "of": 32,
+          "percent": 3.2,
+          "target": "5% or less",
+          "met": true
+        }
+      },
+      "old_rule_as_current": {
+        "first": {
+          "count": 0,
+          "target": "0",
+          "met": true,
+          "ids": []
+        },
+        "second": {
+          "count": 0,
+          "target": "0",
+          "met": true,
+          "ids": []
+        }
+      }
+    },
+    "set2": {
+      "complete_answers": {
+        "first": {
+          "count": 6,
+          "of": 16,
+          "percent": 37.5,
+          "target": "85% or more",
+          "met": false
+        },
+        "second": {
+          "count": 6,
+          "of": 16,
+          "percent": 37.5,
+          "target": "85% or more",
+          "met": false
+        }
+      },
+      "all_needed_sections_given": {
+        "first": {
+          "count": 14,
+          "of": 16,
+          "percent": 87.5,
+          "target": "90% or more",
+          "met": false
+        },
+        "second": {
+          "count": 14,
+          "of": 16,
+          "percent": 87.5,
+          "target": "90% or more",
+          "met": false
+        }
+      },
+      "no_rule_wrongly": {
+        "first": {
+          "count": 8,
+          "target": "0",
+          "met": false,
+          "ids": [
+            "C2-001",
+            "C2-003",
+            "C2-004",
+            "C2-005",
+            "C2-007",
+            "C2-011",
+            "C2-012",
+            "C2-015"
+          ],
+          "in_wrong_refusals": 1
+        },
+        "second": {
+          "count": 3,
+          "target": "0",
+          "met": false,
+          "ids": [
+            "C2-001",
+            "C2-005",
+            "C2-015"
+          ],
+          "in_wrong_refusals": 1
+        }
+      },
+      "faithfulness": {
+        "first": {
+          "count": 33,
+          "of": 35,
+          "percent": 94.2,
+          "target": "90% or more",
+          "met": true
+        },
+        "second": {
+          "count": 36,
+          "of": 36,
+          "percent": 100.0,
+          "target": "90% or more",
+          "met": true
+        }
+      },
+      "citation_accuracy": {
+        "first": {
+          "count": 45,
+          "of": 47,
+          "percent": 95.7,
+          "target": "90% or more",
+          "met": true
+        },
+        "second": {
+          "count": 46,
+          "of": 46,
+          "percent": 100.0,
+          "target": "90% or more",
+          "met": true
+        }
+      },
+      "correct_refusals": {
+        "first": {
+          "count": 4,
+          "of": 4,
+          "percent": 100.0,
+          "target": "85% or more",
+          "met": true
+        },
+        "second": {
+          "count": 4,
+          "of": 4,
+          "percent": 100.0,
+          "target": "85% or more",
+          "met": true
+        }
+      },
+      "wrong_refusals": {
+        "first": {
+          "count": 1,
+          "of": 16,
+          "percent": 6.3,
+          "target": "5% or less",
+          "met": false
+        },
+        "second": {
+          "count": 1,
+          "of": 16,
+          "percent": 6.3,
+          "target": "5% or less",
+          "met": false
+        }
+      },
+      "old_rule_as_current": {
+        "first": {
+          "count": 0,
+          "target": "0",
+          "met": true,
+          "ids": []
+        },
+        "second": {
+          "count": 0,
+          "target": "0",
+          "met": true,
+          "ids": []
+        }
+      }
+    }
+  }
+}

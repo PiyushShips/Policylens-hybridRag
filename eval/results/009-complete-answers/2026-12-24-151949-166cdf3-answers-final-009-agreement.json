@@ -1,0 +1,124 @@
+{
+  "claims": {
+    "same": 104,
+    "of": 108,
+    "percent": 96.2,
+    "usable": true,
+    "covers": "faithfulness and citation accuracy"
+  },
+  "needed_points": {
+    "same": 71,
+    "of": 82,
+    "percent": 86.5,
+    "usable": false,
+    "covers": "complete answers"
+  },
+  "needed_percent": 90,
+  "differences": [
+    {
+      "id": "C1-021",
+      "kind": "needed",
+      "number": 2,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C1-024",
+      "kind": "needed",
+      "number": 4,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C1-026",
+      "kind": "needed",
+      "number": 1,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C1-041",
+      "kind": "needed",
+      "number": 3,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C1-043",
+      "kind": "claims",
+      "number": 4,
+      "user": true,
+      "judge": false
+    },
+    {
+      "id": "C1-043",
+      "kind": "needed",
+      "number": 4,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C1-043",
+      "kind": "needed",
+      "number": 5,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C1-045",
+      "kind": "needed",
+      "number": 1,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C1-049",
+      "kind": "needed",
+      "number": 2,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C2-003",
+      "kind": "needed",
+      "number": 1,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C2-003",
+      "kind": "needed",
+      "number": 3,
+      "user": "stated",
+      "judge": "left out"
+    },
+    {
+      "id": "C2-004",
+      "kind": "claims",
+      "number": 2,
+      "user": true,
+      "judge": false
+    },
+    {
+      "id": "C2-008",
+      "kind": "needed",
+      "number": 4,
+      "user": "stated",
+      "judge": "contradicted"
+    },
+    {
+      "id": "C2-016",
+      "kind": "claims",
+      "number": 9,
+      "user": true,
+      "judge": false
+    },
+    {
+      "id": "C2-016",
+      "kind": "claims",
+      "number": 11,
+      "user": true,
+      "judge": false
+    }
+  ]
+}

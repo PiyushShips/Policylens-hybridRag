@@ -41,17 +41,17 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI. **Y
   - **Covers:** R5, R9, R10, R12, R13, R14, R15
   - **Test:** scores match an example worked out by hand. A tuning run never reads a final question. A final run is refused if the code is uncommitted, if the settings weren't tuned, or after 2 runs of that version. Before and after with different inputs can't be compared. A 7th round is refused. The grading page asks about each claim and each needed point, and shows no judge verdict. The picks are the same each time.
 
-- [ ] **T8. Choose the settings (paid)**
+- [x] **T8. Choose the settings (paid)**
   - **Do:** the user commits T1-T7 first. Run the tuning rounds in the plan's order, judge each, and choose by the plan's rule. Run all made-up cases with the winner.
   - **Covers:** R5, R6, R7, R8, R10
   - **Test:** every round is saved with its reason. The winner follows the rule when worked out separately. All made-up cases pass. No final question has been answered. The user agrees to the settings.
 
-- [ ] **T9. Answer the final questions, then the user grades 30 (paid, You)**
+- [x] **T9. Answer the final questions, then the user grades 30 (paid, You)**
   - **Do:** the user commits T8 first. Answer the final questions twice with each version, and make the grading page from the first improved run.
   - **Covers:** R9, R12, R13, R15
   - **Test:** all 4 files have the same inputs and commit. Every citation matches a given chunk. No file holds the key or section text. All 30 answers are graded, and no judge file for final questions exists yet.
 
-- [ ] **T10. Judge, compare and decide (paid)**
+- [x] **T10. Judge, compare and decide (paid)**
   - **Do:** judge all 4 runs, compare before with after, compare the judge with the user, and write the report and the decision record. Update `CLAUDE.md`.
   - **Covers:** R5, R6, R7, R9, R12, R13
   - **Test:** the scores match a separate recount. The report shows every metric before and after, next to its target, every incomplete answer with the point it left out, and the difference between runs. The version used follows the spec's rule. The user reviews the results.
