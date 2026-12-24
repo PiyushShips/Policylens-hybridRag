@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-24T15:13:25+05:30",
+  "rule": "see plan.md of 009, 'How the winner is picked'",
+  "winner": "2026-12-24-151155-c9d017a-answers-tuning-009.json",
+  "winner_settings": {
+    "sections": 16,
+    "split": false,
+    "instructions_sha256": "b9ebdad5551c0636dde589b1b13ea157fa799b466115a87df4716d194edb83be"
+  },
+  "rounds": [
+    {
+      "file": "2026-12-24-150256-a6903d9-answers-tuning-005.json",
+      "version": "005",
+      "sections": 8,
+      "split": false,
+      "out_because": [],
+      "no_rule_wrongly": 7,
+      "handled": 36,
+      "complete_answers": "28 of 46",
+      "correct_refusals": "8 of 9",
+      "faithfulness": "66 of 67",
+      "citation_accuracy": "82 of 83",
+      "all_needed_sections_given": "38 of 46",
+      "old_rule_as_current": 0,
+      "cost_per_1000_usd": 0.2762,
+      "seconds": {
+        "median": 1.18,
+        "p95": 4.89,
+        "longest": 5.73
+      }
+    },
+    {
+      "file": "2026-12-24-150356-a6903d9-answers-tuning-009.json",
+      "version": "009",
+      "sections": 8,
+      "split": false,
+      "out_because": [],
+      "no_rule_wrongly": 0,
+      "handled": 39,
+      "complete_answers": "31 of 46",
+      "correct_refusals": "8 of 9",
+      "faithfulness": "87 of 88",
+      "citation_accuracy": "104 of 106",
+      "all_needed_sections_given": "38 of 46",
+      "old_rule_as_current": 0,
+      "cost_per_1000_usd": 0.3613,
+      "seconds": {
+        "median": 1.63,
+        "p95": 4.61,
+        "longest": 6.68
+      }
+    },
+    {
+      "file": "2026-12-24-150503-a6903d9-answers-tuning-009.json",
+      "version": "009",
+      "sections": 16,
+      "split": false,
+      "out_because": [],
+      "no_rule_wrongly": 0,
+      "handled": 44,
+      "complete_answers": "36 of 46",
+      "correct_refusals": "8 of 9",
+      "faithfulness": "92 of 94",
+      "citation_accuracy": "120 of 122",
+      "all_needed_sections_given": "44 of 46",
+      "old_rule_as_current": 0,
+      "cost_per_1000_usd": 0.536,
+      "seconds": {
+        "median": 1.68,
+        "p95": 6.96,
+        "longest": 10.12
+      }
+    },
+    {
+      "file": "2026-12-24-150627-a6903d9-answers-tuning-009.json",
+      "version": "009",
+      "sections": 16,
+      "split": true,
+      "out_because": [],
+      "no_rule_wrongly": 0,
+      "handled": 43,
+      "complete_answers": "36 of 46",
+      "correct_refusals": "7 of 9",
+      "faithfulness": "94 of 95",
+      "citation_accuracy": "120 of 121",
+      "all_needed_sections_given": "43 of 46",
+      "old_rule_as_current": 0,
+      "cost_per_1000_usd": 0.5743,
+      "seconds": {
+        "median": 2.64,
+        "p95": 7.96,
+        "longest": 10.0
+      }
+    },
+    {
+      "file": "2026-12-24-151155-c9d017a-answers-tuning-009.json",
+      "version": "009",
+      "sections": 16,
+      "split": false,
+      "out_because": [],
+      "no_rule_wrongly": 0,
+      "handled": 46,
+      "complete_answers": "39 of 46",
+      "correct_refusals": "7 of 9",
+      "faithfulness": "109 of 109",
+      "citation_accuracy": "140 of 141",
+      "all_needed_sections_given": "44 of 46",
+      "old_rule_as_current": 0,
+      "cost_per_1000_usd": 0.5923,
+      "seconds": {
+        "median": 2.16,
+        "p95": 11.57,
+        "longest": 12.67
+      }
+    }
+  ]
+}

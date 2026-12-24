@@ -1,5 +1,5 @@
 {
-  "total_usd": 0.31702384,
+  "total_usd": 0.41569544,
   "runs": [
     {
       "started": "2026-12-24T14:23:33+05:30",
@@ -147,6 +147,34 @@
       "calls": 100,
       "failed_calls": 0,
       "cost_usd": 0.01605
+    },
+    {
+      "started": "2026-12-24T15:11:55+05:30",
+      "name": "answers, tuning-009",
+      "calls": 55,
+      "failed_calls": 0,
+      "cost_usd": 0.0325725
+    },
+    {
+      "started": "2026-12-24T15:12:41+05:30",
+      "name": "judge, tuning-009",
+      "calls": 48,
+      "failed_calls": 0,
+      "cost_usd": 0.0336816
+    },
+    {
+      "started": "2026-12-24T15:14:03+05:30",
+      "name": "probes",
+      "calls": 100,
+      "failed_calls": 0,
+      "cost_usd": 0.016182
+    },
+    {
+      "started": "2026-12-24T15:14:46+05:30",
+      "name": "probes",
+      "calls": 100,
+      "failed_calls": 0,
+      "cost_usd": 0.0162355
     }
   ]
 }

@@ -216,7 +216,7 @@ def test_the_cost_of_a_split_is_counted():
 def test_with_splitting_off_nothing_changes_from_005():
     old, new = World(), World()
     before, old_messages = answer(old, AnswerSettings())
-    after, _ = answer(new, CompleteSettings())
+    after, _ = answer(new, CompleteSettings(sections=8))  # the same number, so only the version differs
     assert old.searched == new.searched == [(1, QUESTION, 8)]
     assert set(before.usage) == {"input_tokens", "output_tokens", "cost_usd", "attempts", "model", "seconds"}
     assert set(after.usage) == set(before.usage)

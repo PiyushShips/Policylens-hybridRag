@@ -75,8 +75,9 @@ COMPLETE_WORDING = Wording(
 
 @dataclass(frozen=True)
 class CompleteSettings(AnswerSettings):
-    """The 009 version. The number of sections and splitting may change in its tuning (T8)."""
+    """The 009 version, as chosen in tuning round 5 (T8). Splitting was tried there, and didn't help."""
 
+    sections: int = 16
     instructions: str = COMPLETE_INSTRUCTIONS
     wording: Wording = COMPLETE_WORDING
     split: bool = False  # search for each part of the question as well (split.py)

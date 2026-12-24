@@ -279,7 +279,7 @@ def test_a_final_run_needs_the_picks_and_settings_that_were_tuned(world, capsys)
     refused(world, capsys, "haven't been picked", "final", "009")
     world.grade("pick")
     refused(world, capsys, "don't match any saved tuning run", "final", "009")
-    world.run("tuning", "009", "--sections", "16")
+    world.run("tuning", "009", "--sections", "8")
     refused(world, capsys, "don't match any saved tuning run", "final", "009")
     world.run("tuning", "009")
     refused(world, capsys, "don't match any saved tuning run", "final", "005")
@@ -293,11 +293,11 @@ def test_a_third_final_run_of_a_version_is_refused(answered, capsys):
 
 
 def test_a_seventh_round_is_refused(world, capsys):
-    options = [("005",), ("009",), *(("009", "--sections", n) for n in ("12", "16"))]
+    options = [("005",), ("009",), *(("009", "--sections", n) for n in ("8", "12"))]
     options += [("009", "--split"), ("009", "--sections", "12", "--split")]
     for version, *rest in options:
         assert world.run("tuning", version, *rest) == 0
-    refused(world, capsys, "6 is the limit", "tuning", "009", "--sections", "16", "--split")
+    refused(world, capsys, "6 is the limit", "tuning", "009", "--sections", "8", "--split")
     assert world.run("tuning", "009", "--bug-rerun", "a named bug") == 0
 
 
@@ -554,7 +554,23 @@ def test_no_key_is_needed_until_the_real_model_is_asked(world, capsys):
     assert world.saved("tuning-009") == []
 
 
-@pytest.mark.skipif(not REAL.sample.exists(), reason="the 30 questions are picked in T7")
 def test_the_saved_picks_follow_the_rule():
     questions = [q for q in NEW.values() if q["part"] == "final"]
     assert read(REAL.sample)["questions"] == grade.pick(questions)
+
+
+# The settings chosen in T8
+
+
+def test_the_settings_in_the_code_are_the_ones_that_won():
+    """The saved choice, worked out again from the saved verdicts, and what a final run would use."""
+    saved = read(sorted(REAL.results.glob("*-tuning-choice.json"))[-1])
+    again = score.tuning_choice(REAL) if all(path.exists() for path in REAL.chunks.values()) else saved
+    assert again["winner"] == saved["winner"] and again["rounds"] == saved["rounds"]
+    assert read(REAL.results / saved["winner"])["settings"] == run.full_settings(CompleteSettings())
+
+
+def test_every_made_up_case_passed_with_the_chosen_settings():
+    runs = [read(path) for path in REAL.results.glob("*-probes.json")]
+    chosen = [r for r in runs if r["settings"]["instructions"] == CompleteSettings().instructions]
+    assert any(r["passed"] == r["cases"] == 20 and r["tries_for_each_case"] >= 5 for r in chosen)

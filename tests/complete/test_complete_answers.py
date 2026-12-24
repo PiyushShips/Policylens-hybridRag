@@ -107,9 +107,10 @@ def test_our_own_wording_never_suggests_there_is_no_rule():
 # The settings and instructions
 
 
-def test_009_starts_from_the_005_settings_apart_from_the_instructions_and_wording():
+def test_009_differs_from_005_only_in_what_tuning_could_change():
     old, new = AnswerSettings(), CompleteSettings()
-    assert (new.sections, new.reasoning) == (old.sections, old.reasoning) == (8, "medium")
+    assert (old.sections, new.sections) == (8, 16)  # 16 was chosen in T8
+    assert new.reasoning == old.reasoning == "medium" and new.split is False
     assert new.instructions == COMPLETE_INSTRUCTIONS != INSTRUCTIONS
     assert new.wording == COMPLETE_WORDING != WORDING
 
