@@ -6,10 +6,12 @@ from pathlib import Path
 
 import pytest
 
+from scripts.complete.run import main as complete_main
 from scripts.eval.run import SEARCHES, main
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = (ROOT / ".claude/skills/run-eval/SKILL.md").read_text(encoding="utf-8")
+COMPLETE = SKILL.split("## Complete answer runs (009)")[1].split("## Finish")[0]
 DECISION = (ROOT / "docs/decisions/002-baseline-search.md").read_text(encoding="utf-8")
 
 
@@ -25,6 +27,8 @@ DECISION = (ROOT / "docs/decisions/002-baseline-search.md").read_text(encoding="
         "List the questions that got worse as well as those that got better",
         "The first final run is the reported one",
         "before the grades are saved",
+        "before any final answer is judged",
+        "Say which version the spec's rule picks, even if it is 005",
         "Then **stop**",
     ],
 )
@@ -41,6 +45,15 @@ def test_modules_and_files_in_the_skill_exist():
         "scripts.answers.judge",
         "scripts.answers.grade",
         "scripts.answers.grade",
+        "scripts.complete.run",
+        "scripts.complete.judge",
+        "scripts.complete.score",
+        "scripts.complete.run",
+        "scripts.complete.grade",
+        "scripts.complete.grade",
+        "scripts.complete.grade",
+        "scripts.complete.score",
+        "scripts.complete.score",
     ]
     assert all(importlib.util.find_spec(module) for module in modules)
     assert (ROOT / "eval/results").is_dir()
@@ -51,8 +64,18 @@ def test_options_in_the_skill_are_accepted_by_the_command(capsys):
         main(["--help"])
     assert stopped.value.code == 0
     shown = capsys.readouterr().out
-    options = set(re.findall(r"(?<![\w-])--[a-z][a-z-]+", SKILL)) - {"--env-file", "--short"}  # uv's and git's
+    options = set(re.findall(r"(?<![\w-])--[a-z][a-z-]+", SKILL.replace(COMPLETE, ""))) - {"--env-file", "--short"}  # uv's and git's
     assert options == {"--reason", "--allow-uncommitted"}
+    assert all(option in shown for option in options)
+
+
+def test_options_for_009_are_accepted_by_its_command(capsys):
+    with pytest.raises(SystemExit) as stopped:
+        complete_main(["--help"])
+    assert stopped.value.code == 0
+    shown = capsys.readouterr().out
+    options = set(re.findall(r"(?<![\w-])--[a-z][a-z-]+", COMPLETE)) - {"--env-file"}
+    assert options == {"--version", "--sections", "--split", "--reason"}
     assert all(option in shown for option in options)
 
 

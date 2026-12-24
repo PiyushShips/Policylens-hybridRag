@@ -29,6 +29,7 @@ from policylens.search.embeddings import (
 
 CHUNK_FILES = {1: ROOT / "data/chunks/set1.jsonl", 2: ROOT / "data/chunks/set2.jsonl"}
 QUESTIONS = ROOT / "eval/questions.jsonl"
+COMPLETE_QUESTIONS = ROOT / "eval/complete/questions.jsonl"  # 009
 TOP = 5
 
 
@@ -56,13 +57,14 @@ def main(
     index: Path = INDEX,
     make_call: Callable[[], EmbedCall] = openai_call,
     count: Callable[[list[str]], list[int]] = count_tokens,
+    more_questions: Path | None = None,
 ) -> int:
     missing = [path for path in chunk_files.values() if not path.exists()]
     if missing:
         print("Stopped: run `uv run python -m policylens.ingestion` first", file=sys.stderr)
         return 1
     chunks = {number: read_lines(path) for number, path in chunk_files.items()}
-    questions = read_lines(questions_file)
+    questions = read_lines(questions_file) + (read_lines(more_questions) if more_questions else [])
     texts = [text_to_embed(chunk) for number in chunks for chunk in chunks[number]]
     texts += [question["question"] for question in questions]
 
@@ -92,4 +94,4 @@ def main(
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(more_questions=COMPLETE_QUESTIONS))

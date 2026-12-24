@@ -108,3 +108,13 @@ def test_no_score_is_shown(files, capsys):
     build.main(**files, make_call=StandIn())
     out = capsys.readouterr().out.lower()
     assert not any(word in out for word in ("recall", "mrr", "hit"))
+
+
+def test_the_009_questions_are_embedded_too_and_only_they_are_paid_for(files, tmp_path, capsys):
+    build.main(**files, make_call=StandIn())
+    more = tmp_path / "complete.jsonl"
+    more.write_text("\n".join(json.dumps({"id": f"C{n}-001", "set": n, "question": f"new {n}"}) for n in (1, 2)) + "\n")
+    stand_in = StandIn()
+    assert build.main(**files, make_call=stand_in, more_questions=more) == 0
+    assert [text for batch in stand_in.batches for text in batch] == ["new 1", "new 2"]
+    assert "matches the exact calculation for 8 of 8" in capsys.readouterr().out

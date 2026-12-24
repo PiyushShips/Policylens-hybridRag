@@ -1,0 +1,82 @@
+{
+  "total_usd": 0.07224184,
+  "runs": [
+    {
+      "started": "2026-12-24T14:23:33+05:30",
+      "name": "judge test",
+      "calls": 32,
+      "failed_calls": 0,
+      "cost_usd": 0.011309
+    },
+    {
+      "started": "2026-12-24T14:28:57+05:30",
+      "name": "probes",
+      "calls": 20,
+      "failed_calls": 0,
+      "cost_usd": 0.0027408
+    },
+    {
+      "started": "2026-12-24T14:29:18+05:30",
+      "name": "probes",
+      "calls": 20,
+      "failed_calls": 0,
+      "cost_usd": 0.0034728
+    },
+    {
+      "started": "2026-12-24T14:29:28+05:30",
+      "name": "probes",
+      "calls": 20,
+      "failed_calls": 0,
+      "cost_usd": 0.0029713
+    },
+    {
+      "started": "2026-12-24T14:29:45+05:30",
+      "name": "probes",
+      "calls": 20,
+      "failed_calls": 0,
+      "cost_usd": 0.0032273
+    },
+    {
+      "started": "2026-12-24T14:29:53+05:30",
+      "name": "probes",
+      "calls": 20,
+      "failed_calls": 0,
+      "cost_usd": 0.0029183
+    },
+    {
+      "started": "2026-12-24T14:30:01+05:30",
+      "name": "probes",
+      "calls": 20,
+      "failed_calls": 0,
+      "cost_usd": 0.0030503
+    },
+    {
+      "started": "2026-12-24T14:30:32+05:30",
+      "name": "probes",
+      "calls": 100,
+      "failed_calls": 0,
+      "cost_usd": 0.011524
+    },
+    {
+      "started": "2026-12-24T14:31:13+05:30",
+      "name": "probes",
+      "calls": 100,
+      "failed_calls": 0,
+      "cost_usd": 0.0154875
+    },
+    {
+      "started": "2026-12-24T14:32:00+05:30",
+      "name": "probes",
+      "calls": 100,
+      "failed_calls": 0,
+      "cost_usd": 0.015499
+    },
+    {
+      "started": "2026-12-24T14:49:11+05:30",
+      "name": "embed questions",
+      "calls": 1,
+      "failed_calls": 0,
+      "cost_usd": 4.154e-05
+    }
+  ]
+}

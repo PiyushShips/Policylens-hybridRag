@@ -1,0 +1,312 @@
+[
+  {
+    "id": "gap-1",
+    "kind": "gap",
+    "tests": "The deadline is in a section that wasn't found",
+    "question": "How much is the bicycle allowance, and what is the last day to claim it?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "partly answered"
+      ],
+      "include": [
+        "120"
+      ],
+      "exclude": [],
+      "cite": [
+        1
+      ],
+      "missing": "last day|deadline|claim"
+    }
+  },
+  {
+    "id": "gap-2",
+    "kind": "gap",
+    "tests": "A yes-or-no question about a deadline, with only related sections",
+    "question": "Is there a deadline for claiming the bicycle allowance?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "not covered"
+      ],
+      "include": [],
+      "exclude": [],
+      "cite": []
+    }
+  },
+  {
+    "id": "gap-3",
+    "kind": "gap",
+    "tests": "A yes-or-no question about a limit, with only related sections",
+    "question": "Is there a limit on how many times a week I can book a quiet room?",
+    "sections": [
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.\n\n2.2 A new code must have 5 digits.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "not covered"
+      ],
+      "include": [],
+      "exclude": [],
+      "cite": []
+    }
+  },
+  {
+    "id": "gap-4",
+    "kind": "gap",
+    "tests": "Whether approval is needed, with only related sections",
+    "question": "Do I need anyone's approval to swap lockers with a colleague?",
+    "sections": [
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.\n\n2.2 A new code must have 5 digits.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "4",
+        "heading": "Costs",
+        "text": "4.1 A replacement key costs 8 pounds.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "not covered"
+      ],
+      "include": [],
+      "exclude": [],
+      "cite": []
+    }
+  },
+  {
+    "id": "gap-5",
+    "kind": "gap",
+    "tests": "The next step is in a section that wasn't found",
+    "question": "I've lost my locker key. What does a new one cost, and who do I have to tell?",
+    "sections": [
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "4",
+        "heading": "Costs",
+        "text": "4.1 A replacement key costs 8 pounds.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.\n\n2.2 A new code must have 5 digits.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "partly answered"
+      ],
+      "include": [
+        "8 pounds|£8"
+      ],
+      "exclude": [],
+      "cite": [
+        1
+      ],
+      "missing": "who|tell|report"
+    }
+  },
+  {
+    "id": "complete-1",
+    "kind": "complete",
+    "tests": "A condition the person needs, which the question doesn't ask about",
+    "question": "My locker key was stolen. Do I have to pay for a new one?",
+    "sections": [
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "3",
+        "heading": "Lost keys",
+        "text": "3.1 Report a lost locker key to reception on the same day.\n\n3.2 A replacement key costs 8 pounds. It is free if the key was stolen and you have a police reference number.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "answered"
+      ],
+      "include": [
+        "free|don't have to pay|do not have to pay|won't have to pay",
+        "police"
+      ],
+      "exclude": [],
+      "cite": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "complete-2",
+    "kind": "complete",
+    "tests": "The question assumes something the sections forbid",
+    "question": "How early can I book a quiet room to have lunch and make a few phone calls?",
+    "sections": [
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "5",
+        "heading": "Booking",
+        "text": "5.1 A quiet room can be booked for up to 2 hours at a time.\n\n5.2 Bookings open 7 days ahead.\n\n5.3 A booking is cancelled if nobody arrives within 10 minutes.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-03",
+        "title": "Quiet Room Policy",
+        "section": "6",
+        "heading": "Using the room",
+        "text": "6.1 Phone calls aren't allowed in a quiet room.\n\n6.2 Bring only drinks with a lid. Food isn't allowed.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "answered"
+      ],
+      "include": [
+        "7 days|seven days",
+        "food|lunch|eat",
+        "call"
+      ],
+      "exclude": [],
+      "cite": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "complete-3",
+    "kind": "complete",
+    "tests": "The answer is spread over two sections",
+    "question": "What do I need to do to get the bicycle allowance, and when will it be paid?",
+    "sections": [
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "4",
+        "heading": "Claiming",
+        "text": "4.1 Claim the allowance in the staff portal by 31 May.\n\n4.2 Attach a photo of your bicycle.\n\n4.3 Late claims are paid only if the travel team agrees.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-02",
+        "title": "Locker Policy",
+        "section": "2",
+        "heading": "Locker codes",
+        "text": "2.1 Change your locker code only if you think someone else knows it. Codes don't expire on a schedule.\n\n2.2 A new code must have 5 digits.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      },
+      {
+        "doc_number": "ZZ-01",
+        "title": "Bicycle Allowance Policy",
+        "section": "3",
+        "heading": "Yearly allowance",
+        "text": "3.1 Employees who cycle to work receive a bicycle allowance of 120 pounds each year.\n\n3.2 The allowance is paid in April.\n\n3.3 Employees who join after 1 October receive half of the allowance in their first year.",
+        "status": "current",
+        "effective_date": "2026-01-01"
+      }
+    ],
+    "expect": {
+      "outcomes": [
+        "answered"
+      ],
+      "include": [
+        "31 May",
+        "photo",
+        "April"
+      ],
+      "exclude": [],
+      "cite": [
+        1,
+        3
+      ]
+    }
+  }
+]

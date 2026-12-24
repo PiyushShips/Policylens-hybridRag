@@ -1,0 +1,585 @@
+{
+  "run_date": "2026-12-24",
+  "git_commit": "b58083cc5526ac66c2291e344efbfebe6ac4a433",
+  "uncommitted_changes": true,
+  "part": "all",
+  "passed": true,
+  "checks": {
+    "format": {
+      "passed": true,
+      "failures": []
+    },
+    "R1_R2_counts": {
+      "passed": true,
+      "columns": {
+        "Set 1 tuning": {
+          "answerable": 16,
+          "unanswerable": 4,
+          "two_or_more_sections": 10
+        },
+        "Set 1 final": {
+          "answerable": 32,
+          "unanswerable": 8,
+          "two_or_more_sections": 21
+        },
+        "Set 2 final": {
+          "answerable": 16,
+          "unanswerable": 4,
+          "two_or_more_sections": 9
+        }
+      },
+      "failures": []
+    },
+    "R1_repeats": {
+      "passed": true,
+      "failures": [],
+      "flagged": [
+        {
+          "ids": [
+            "C1-003",
+            "S1-002"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-003",
+            "S1-063"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-005",
+            "S1-009"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-009",
+            "S1-102"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-025",
+            "S1-109"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-028",
+            "S1-095"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-028",
+            "S1-098"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-033",
+            "S1-064"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-036",
+            "S1-042"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-037",
+            "S1-073"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-038",
+            "S1-009"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-038",
+            "C1-005"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-039",
+            "C1-010"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-045",
+            "S1-111"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C1-045",
+            "C1-003"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        },
+        {
+          "ids": [
+            "C2-010",
+            "S2-011"
+          ],
+          "reason": "shares a rule; keep or rewrite in review"
+        }
+      ]
+    },
+    "R3_paragraphs": {
+      "passed": true,
+      "failures": []
+    },
+    "copied_wording": {
+      "passed": true,
+      "run_length": 6,
+      "failures": []
+    },
+    "R4_evidence": {
+      "passed": true,
+      "failures": []
+    },
+    "R4_not_covered": {
+      "passed": true,
+      "searches": [
+        {
+          "id": "C1-017",
+          "terms": [
+            "salary advance*",
+            "pay advance*",
+            "advance on",
+            "advance of salary",
+            "loan*",
+            "paid early",
+            "early payment",
+            "hardship"
+          ],
+          "matches": {
+            "IT-07:3:1": [
+              "loan*"
+            ]
+          },
+          "cleared": [
+            "IT-07:3:1"
+          ]
+        },
+        {
+          "id": "C1-018",
+          "terms": [
+            "eye*",
+            "glasses",
+            "optician*",
+            "vision",
+            "sight test*",
+            "spectacles"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "C1-019",
+          "terms": [
+            "fixed monthly payment",
+            "monthly payment",
+            "intern pay",
+            "intern salary",
+            "stipend*",
+            "paid internship*"
+          ],
+          "matches": {
+            "HR-12:2:1": [
+              "fixed monthly payment",
+              "monthly payment"
+            ]
+          },
+          "cleared": [
+            "HR-12:2:1"
+          ]
+        },
+        {
+          "id": "C1-020",
+          "terms": [
+            "redundan*",
+            "severance",
+            "no longer needed",
+            "compensation"
+          ],
+          "matches": {
+            "HR-09:4:1": [
+              "no longer needed"
+            ],
+            "HR-14:6:1": [
+              "redundan*"
+            ],
+            "HR-18:9:1": [
+              "no longer needed"
+            ],
+            "IT-01:3:1": [
+              "no longer needed"
+            ],
+            "IT-09:10:1": [
+              "no longer needed"
+            ]
+          },
+          "cleared": [
+            "HR-09:4:1",
+            "HR-14:6:1",
+            "HR-18:9:1",
+            "IT-01:3:1",
+            "IT-09:10:1"
+          ]
+        },
+        {
+          "id": "C1-053",
+          "terms": [
+            "holiday list",
+            "Diwali",
+            "Holi",
+            "Republic Day",
+            "Independence Day",
+            "Eid",
+            "public holidays"
+          ],
+          "matches": {
+            "HR-01:3:1": [
+              "holiday list",
+              "public holidays"
+            ],
+            "HR-01-OLD:3:1": [
+              "public holidays"
+            ],
+            "HR-05:6:1": [
+              "public holidays"
+            ]
+          },
+          "cleared": [
+            "HR-01-OLD:3:1",
+            "HR-01:3:1",
+            "HR-05:6:1"
+          ]
+        },
+        {
+          "id": "C1-054",
+          "terms": [
+            "commission",
+            "per deal",
+            "sales target"
+          ],
+          "matches": {
+            "HR-12:5:1": [
+              "commission"
+            ],
+            "HR-12:9:1": [
+              "commission"
+            ]
+          },
+          "cleared": [
+            "HR-12:5:1",
+            "HR-12:9:1"
+          ]
+        },
+        {
+          "id": "C1-055",
+          "terms": [
+            "long service",
+            "award",
+            "anniversary",
+            "ten years",
+            "10 years"
+          ],
+          "matches": {
+            "HR-01:appendix-a:1": [
+              "long service"
+            ],
+            "IT-09:6:1": [
+              "10 years"
+            ]
+          },
+          "cleared": [
+            "HR-01:appendix-a:1",
+            "IT-09:6:1"
+          ]
+        },
+        {
+          "id": "C1-056",
+          "terms": [
+            "bicycle",
+            "bike",
+            "cycling",
+            "cycle to work",
+            "salary sacrifice"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "C1-057",
+          "terms": [
+            "fire",
+            "evacuate",
+            "evacuation",
+            "alarm",
+            "assembly point"
+          ],
+          "matches": {},
+          "cleared": []
+        },
+        {
+          "id": "C1-058",
+          "terms": [
+            "life insurance",
+            "life cover",
+            "death in service",
+            "died",
+            "dies",
+            "death",
+            "next of kin"
+          ],
+          "matches": {
+            "HR-03:10:1": [
+              "dies"
+            ]
+          },
+          "cleared": [
+            "HR-03:10:1"
+          ]
+        },
+        {
+          "id": "C1-059",
+          "terms": [
+            "trade union",
+            "union",
+            "collective bargaining",
+            "negotiate"
+          ],
+          "matches": {
+            "HR-09:3:1": [
+              "trade union",
+              "union"
+            ],
+            "HR-10:4:1": [
+              "trade union",
+              "union"
+            ]
+          },
+          "cleared": [
+            "HR-09:3:1",
+            "HR-10:4:1"
+          ]
+        },
+        {
+          "id": "C1-060",
+          "terms": [
+            "party",
+            "Christmas",
+            "per person",
+            "for each person",
+            "social event",
+            "team meal",
+            "meal for the team"
+          ],
+          "matches": {
+            "HR-07:4:1": [
+              "for each person"
+            ],
+            "HR-07:appendix-a:1": [
+              "for each person"
+            ],
+            "HR-13:7:1": [
+              "meal for the team"
+            ]
+          },
+          "cleared": [
+            "HR-07:4:1",
+            "HR-07:appendix-a:1",
+            "HR-13:7:1"
+          ]
+        },
+        {
+          "id": "C2-017",
+          "terms": [
+            "transit subsidy",
+            "subway",
+            "train fare",
+            "commuting costs",
+            "parking"
+          ],
+          "matches": {
+            "gsa-telework:4.5:1": [
+              "transit subsidy"
+            ],
+            "gsa-telework:4.6:1": [
+              "transit subsidy"
+            ],
+            "gsa-telework:7.1:1": [
+              "transit subsidy"
+            ]
+          },
+          "cleared": [
+            "gsa-telework:4.5:1",
+            "gsa-telework:4.6:1",
+            "gsa-telework:7.1:1"
+          ]
+        },
+        {
+          "id": "C2-018",
+          "terms": [
+            "TSP",
+            "Thrift Savings",
+            "matching",
+            "retirement savings",
+            "401(k)",
+            "retirement contributions"
+          ],
+          "matches": {
+            "gsa-it-security-policy:cio-2100.1r-gsa-cybersecurity-handbook-for-gsa:6.1:3": [
+              "matching"
+            ],
+            "gsa-access-control:appendix-b:5": [
+              "matching"
+            ]
+          },
+          "cleared": [
+            "gsa-access-control:appendix-b:5",
+            "gsa-it-security-policy:cio-2100.1r-gsa-cybersecurity-handbook-for-gsa:6.1:3"
+          ]
+        },
+        {
+          "id": "C2-019",
+          "terms": [
+            "tuition",
+            "degree",
+            "master's",
+            "college",
+            "university"
+          ],
+          "matches": {
+            "gsa-telework:15:1": [
+              "degree"
+            ],
+            "gsa-time-and-leave:chapter-2:11:1": [
+              "college",
+              "university"
+            ],
+            "gsa-time-and-leave:chapter-9:1.2:1": [
+              "degree"
+            ],
+            "gsa-time-and-leave:chapter-12:2.3.3:1": [
+              "degree"
+            ],
+            "gsa-time-and-leave:chapter-17:3:1": [
+              "degree"
+            ],
+            "gsa-maintaining-discipline:1:1": [
+              "degree"
+            ],
+            "gsa-maintaining-discipline:6:1": [
+              "degree"
+            ],
+            "gsa-maintaining-discipline:14:1": [
+              "degree"
+            ],
+            "gsa-performance-appraisal:4.3:1": [
+              "degree"
+            ],
+            "gsa-performance-appraisal:5.1:1": [
+              "degree"
+            ]
+          },
+          "cleared": [
+            "gsa-maintaining-discipline:14:1",
+            "gsa-maintaining-discipline:1:1",
+            "gsa-maintaining-discipline:6:1",
+            "gsa-performance-appraisal:4.3:1",
+            "gsa-performance-appraisal:5.1:1",
+            "gsa-telework:15:1",
+            "gsa-time-and-leave:chapter-12:2.3.3:1",
+            "gsa-time-and-leave:chapter-17:3:1",
+            "gsa-time-and-leave:chapter-2:11:1",
+            "gsa-time-and-leave:chapter-9:1.2:1"
+          ]
+        },
+        {
+          "id": "C2-020",
+          "terms": [
+            "gym",
+            "fitness",
+            "exercise room",
+            "locker room"
+          ],
+          "matches": {
+            "gsa-time-and-leave:chapter-12:4.2.2:1": [
+              "fitness"
+            ],
+            "gsa-time-and-leave:chapter-12:10:1": [
+              "fitness"
+            ],
+            "gsa-performance-appraisal:6:1": [
+              "fitness"
+            ],
+            "gsa-performance-appraisal:appendix-d:4": [
+              "fitness"
+            ],
+            "gsa-it-security-policy:cio-2100.1r-gsa-cybersecurity-handbook-for-gsa:6.1:1": [
+              "fitness"
+            ]
+          },
+          "cleared": [
+            "gsa-it-security-policy:cio-2100.1r-gsa-cybersecurity-handbook-for-gsa:6.1:1",
+            "gsa-performance-appraisal:6:1",
+            "gsa-performance-appraisal:appendix-d:4",
+            "gsa-time-and-leave:chapter-12:10:1",
+            "gsa-time-and-leave:chapter-12:4.2.2:1"
+          ]
+        }
+      ],
+      "failures": []
+    },
+    "R4_reviewed": {
+      "passed": true,
+      "reviewed": 458,
+      "items": 458,
+      "failures": []
+    },
+    "R4_frozen": {
+      "passed": true,
+      "version": "2.0",
+      "frozen": true,
+      "changelog_versions": [
+        "2.0"
+      ],
+      "failures": []
+    }
+  },
+  "frozen": {
+    "version": "2.0",
+    "questions_sha256": "2d693414bf3e2b3710d9553c68e77783924189df558229d0be2b902d20386d3e"
+  },
+  "files": {
+    "questions_and_points_sha256": "2d693414bf3e2b3710d9553c68e77783924189df558229d0be2b902d20386d3e",
+    "chunks_set1_sha256": "8313e85958587c528e99498796974d431409802987d14ff262d4a5508b22f67c",
+    "chunks_set2_sha256": "008e49742b22c929f4cec7adfecdbc37f5c3a491025e19cde43158d56a8f2013"
+  }
+}

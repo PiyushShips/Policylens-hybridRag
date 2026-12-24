@@ -1,6 +1,6 @@
 # 009-complete-answers: plan
 
-**Status:** Draft, awaiting approval
+**Status:** Approved 2026-12-24
 **Spec:** `spec.md`, approved 2026-12-23
 
 ## Approach
@@ -76,6 +76,7 @@ policylens/answers/
 scripts/complete/
   questions.py            # load and check the new questions
   judge.py                # verdicts on claims and needed points, and the judge's own test
+  inputs.py               # the frozen questions and saved runs, shared by the steps below
   run.py                  # answer the tuning or final questions with either version
   score.py                # the metrics, the winner rule, and before against after
   grade.py                # the grading page, and saving the user's grades

@@ -73,6 +73,46 @@ The rules above also apply to answers. These commands are paid, except `grade`. 
 
 4. Report every metric with its count and its target, for each set and part separately. The first final run is the reported one, even if the second is better. If the user and the judge agree on fewer than 90% of claims, say that the judge's scores can't be used.
 
+## Complete answer runs (009)
+
+The rules above also apply here, with the 60 final and 55 tuning questions of 009. `005` is the version before, and `009` the version after. Commands that answer or judge are paid, and stop at $1 a run and $3 for all of 009. The rest are free.
+
+1. Answer the tuning questions, in the order in the 009 plan. At most 6 rounds. `--sections` and `--split` change the settings of a 009 round:
+
+   ```
+   uv run --env-file .env python -m scripts.complete.run tuning --version 009 --sections 16 --split --reason "<reason>"
+   ```
+
+2. Judge every round, then pick the winner by the plan's rule. The 005 round is shown for comparison only:
+
+   ```
+   uv run --env-file .env python -m scripts.complete.judge <answers file> --reason "<reason>"
+   uv run python -m scripts.complete.score winner
+   ```
+
+3. Put the winner's settings in `settings.py`, and wait for the user to agree and commit. Then answer the final questions twice with each version, all from the same commit:
+
+   ```
+   uv run --env-file .env python -m scripts.complete.run final --version 005 --reason "<reason>"
+   ```
+
+4. The user grades 30 answers from the first 009 run before any final answer is judged. **Never show or mention a verdict, or your own view of an answer, before these grades are saved:**
+
+   ```
+   uv run python -m scripts.complete.grade sheet
+   uv run python -m scripts.complete.grade save <downloaded file>
+   ```
+
+5. Judge all 4 final runs. Then work out the agreement with the user, compare the first run of each version, and compare the two runs of each version:
+
+   ```
+   uv run python -m scripts.complete.grade agreement
+   uv run python -m scripts.complete.score compare <first 005 answers file> <first 009 answers file>
+   uv run python -m scripts.complete.score repeat <first answers file> <second answers file>
+   ```
+
+6. Report every metric with its count and target, before and after, for each set separately. Say which version the spec's rule picks, even if it is 005. If the agreement on claims or on needed points is below 90%, say that the scores it covers can't be used.
+
 ## Finish
 
 Explain in simple words what the result means, better or not. Then **stop**. Don't change a setting, start another run, update the README, commit or push.

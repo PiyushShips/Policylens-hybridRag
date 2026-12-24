@@ -16,4 +16,4 @@ default-groups = ["dev", "baseline"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = [".", "scripts/corpus", "scripts/ingestion", "tests/corpus", "tests/testset", "tests/search", "tests/eval", "tests/answers"]
+pythonpath = [".", "scripts/corpus", "scripts/ingestion", "tests/corpus", "tests/testset", "tests/search", "tests/eval", "tests/answers", "tests/complete"]

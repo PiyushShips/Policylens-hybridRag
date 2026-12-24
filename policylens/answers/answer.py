@@ -17,11 +17,11 @@ from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langchain_core.runnables import Runnable, RunnableLambda
 from pydantic import BaseModel, Field
 
-from policylens.answers.settings import AnswerSettings
+from policylens.answers.settings import WORDING, AnswerSettings, Wording
 
 ANSWERED, PARTLY_ANSWERED, NOT_COVERED = "answered", "partly answered", "not covered"
 UNKNOWN = "unknown"
-I_DONT_KNOW = "I don't know. The policy documents I have don't cover this."
+I_DONT_KNOW = WORDING.not_covered
 CITATION_FIELDS = ("chunk_id", "doc_id", "title", "chapter", "section", "heading", "first_page", "last_page", "status")
 
 
@@ -71,6 +71,17 @@ Search = Callable[[int, str, int], list[tuple[str, float]]]
 Check = Callable[[ModelReply], None]  # raises UnreadableReply
 # Sends the messages, runs the check on the reply, and may try again if it fails (model.py).
 Ask = Callable[[list[BaseMessage], Check], tuple[ModelReply, Usage]]
+
+
+@dataclass(frozen=True)
+class Found:
+    """Sections found by splitting the question, and what that cost (split.py)."""
+
+    results: list[tuple[str, float]]
+    details: dict  # the searches, any problem, and the tokens and cost
+
+
+FindBySplitting = Callable[[Search, int, str, int], Found]
 
 
 def plain(text: str) -> str:
@@ -141,10 +152,19 @@ def build_answer(reply: ModelReply, chunks: list[dict], usage: dict) -> Answer:
     )
 
 
-def as_text(answer: Answer) -> str:
+def missing_note(missing: str | None, wording: Wording) -> str | None:
+    """The line under a partial answer. Code writes it, so it says the same thing every time."""
+    if not missing:
+        return None
+    # The 009 wording goes on after the missing part, so a full stop there would be doubled.
+    ends_there = wording.missing.endswith("{missing}")
+    return wording.missing.format(missing=missing if ends_there else missing.rstrip(" ."))
+
+
+def as_text(answer: Answer, wording: Wording = WORDING) -> str:
     """The answer as a person would read it. Old policies are always labeled (R5)."""
     if answer.outcome == NOT_COVERED:
-        return I_DONT_KNOW
+        return wording.not_covered
     citations = {citation["chunk_id"]: citation for citation in answer.citations}
 
     def source(chunk_id: str) -> str:
@@ -157,23 +177,35 @@ def as_text(answer: Answer) -> str:
 
     lines = [f"{claim['text']} [{'; '.join(map(source, claim['chunk_ids']))}]" for claim in answer.claims]
     if answer.missing:
-        lines.append(f"Not covered by the policy documents: {answer.missing}")
+        lines.append(missing_note(answer.missing, wording))
     return "\n".join(lines)
 
 
 def answer_chain(
-    search: Search, chunks_by_id: dict[str, dict], ask: Ask, settings: AnswerSettings = AnswerSettings()
+    search: Search,
+    chunks_by_id: dict[str, dict],
+    ask: Ask,
+    settings: AnswerSettings = AnswerSettings(),
+    find_by_splitting: FindBySplitting | None = None,
 ) -> Runnable[dict, Answer]:
     """The LangChain chain. Its input is `{"set": 1, "question": "..."}`."""
+    if getattr(settings, "split", False) != (find_by_splitting is not None):
+        raise ValueError("the split setting and what the chain was given don't match")
 
     def find_sections(request: dict) -> dict[str, Any]:
         started = time.perf_counter()
         if not request["question"].strip():
             raise AnswerError("the question is empty")
-        found = search(request["set"], request["question"], settings.sections)
+        split = None
+        if find_by_splitting:
+            split = find_by_splitting(search, request["set"], request["question"], settings.sections)
+            found = split.results
+        else:
+            found = search(request["set"], request["question"], settings.sections)
         if not found:
             raise AnswerError("the search returned no sections")
-        return {**request, "started": started, "chunks": [chunks_by_id[chunk_id] for chunk_id, _ in found]}
+        chunks = [chunks_by_id[chunk_id] for chunk_id, _ in found]
+        return {**request, "started": started, "chunks": chunks, "split": split}
 
     def ask_model(state: dict) -> dict:
         messages = write_messages(state["question"], state["chunks"], settings.instructions)
@@ -182,6 +214,13 @@ def answer_chain(
 
     def finish(state: dict) -> Answer:
         seconds = round(time.perf_counter() - state["started"], 2)
-        return build_answer(state["reply"], state["chunks"], {**asdict(state["usage"]), "seconds": seconds})
+        usage = {**asdict(state["usage"]), "seconds": seconds}
+        if state["split"]:
+            details = state["split"].details
+            for key in ("input_tokens", "output_tokens"):
+                usage[key] += details[key]
+            usage["cost_usd"] = round(usage["cost_usd"] + details["cost_usd"], 8)
+            usage["split"] = details
+        return build_answer(state["reply"], state["chunks"], usage)
 
     return RunnableLambda(find_sections) | RunnableLambda(ask_model) | RunnableLambda(finish)
