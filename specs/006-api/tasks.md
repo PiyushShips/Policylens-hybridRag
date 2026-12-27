@@ -35,7 +35,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R8, R9, R10, R16
   - **Test:** all 406 chunks equal the chunk file. An unknown ID and a Set 2 ID give 404. Health is "ready" with a good index, and "not ready" with a missing, damaged or mismatched one, without stopping the app. Neither address calls OpenAI or counts towards a limit. In the real app, started with one command, health is ready and a source opens.
 
-- [ ] **T7. GitHub Actions**
+- [x] **T7. GitHub Actions**
   - **Do:** write `tests.yml`, which installs from the lock file and runs all tests on every push, with no key, and lists skipped tests with their reasons. The user pushes.
   - **Covers:** R17
   - **Test:** the run on GitHub passes and lists every skipped test. A test broken on purpose, on a separate branch that the user pushes, makes the run fail. The branch isn't merged.
