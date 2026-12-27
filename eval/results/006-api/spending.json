@@ -1,5 +1,5 @@
 {
-  "total_usd": 0.00123816,
+  "total_usd": 0.0324558,
   "runs": [
     {
       "started": "2026-12-27T13:42:28+05:30",
@@ -7,6 +7,13 @@
       "calls": 45,
       "failed_calls": 0,
       "cost_usd": 0.00123816
+    },
+    {
+      "started": "2026-12-27T14:42:46+05:30",
+      "name": "006 measure",
+      "calls": 120,
+      "failed_calls": 0,
+      "cost_usd": 0.03121764
     }
   ]
 }

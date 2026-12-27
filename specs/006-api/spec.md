@@ -1,6 +1,6 @@
 # 006-api: the backend that answers questions
 
-**Status:** Approved 2026-12-27 (Change 1 approved 2026-12-27)
+**Status:** Approved 2026-12-27 (Change 1 approved 2026-12-27). Complete 2026-12-27
 **Depends on:** 001-ingestion, 004-hybrid, 005-answers and 009-complete-answers (all complete)
 **Used by:** 007-react-ui, 008-reranker, 010-deployment
 
@@ -154,7 +154,7 @@ Approved by the user on 2026-12-27, following the recommendations in the draft.
 
 ## Done when
 
-- [ ] Every check in R1-R17 passes
-- [ ] On the laptop, a question can be asked and its source opened through the API
-- [ ] Speed, cost and memory results are saved from committed code and compared with the targets
-- [ ] The user has reviewed the results
+- [x] Every check in R1-R17 passes
+- [x] On the laptop, a question can be asked and its source opened through the API
+- [x] Speed, cost and memory results are saved from committed code and compared with the targets
+- [x] The user has reviewed the results

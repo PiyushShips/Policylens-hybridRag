@@ -40,7 +40,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R17
   - **Test:** the run on GitHub passes and lists every skipped test. A test broken on purpose, on a separate branch that the user pushes, makes the run fail. The branch isn't merged.
 
-- [ ] **T8. Measure and report (paid)**
+- [x] **T8. Measure and report (paid)**
   - **Do:** write `measure.py`. It starts the real backend with raised visitor limits, sends all 120 Set 1 questions one at a time, and records the backend's peak memory. Test it with a fake OpenAI first. The user commits before the run. Then write `report.md` and update `CLAUDE.md`.
   - **Covers:** R1, R14, R15, R16
   - **Test:** the file has 120 entries with no missing field, is labeled as a laptop result, and holds no answer scores. p95, median, cost and failures match a separate recalculation. Peak memory is 450 MB or less. The report shows each metric next to its target and explains any miss. All tests pass with the network blocked. The user reviews the results.
