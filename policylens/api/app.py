@@ -46,6 +46,10 @@ def problem(status: int, code: str, message: str, retry_after: int | None = None
     return JSONResponse({"code": code, "message": message, "retry_after": retry_after}, status, headers)
 
 
+def not_ready() -> JSONResponse:
+    return problem(503, "not_ready", "PolicyLens isn't ready. Please try again in a few minutes.")
+
+
 def visitor_of(request: Request, trusted_proxies: int) -> str:
     """The visitor's network address.
 
@@ -117,6 +121,21 @@ def create_app(
     )
     app.add_middleware(ApprovedOnly, allowed=settings.allowed_origins)
 
+    @app.get("/api/health")
+    async def health() -> Response:
+        """Free, and never counted. The data was checked when the app started; the log says what was wrong."""
+        ready = app.state.service is not None
+        return JSONResponse({"status": "ready" if ready else "not ready"}, 200 if ready else 503, {"Cache-Control": "no-store"})
+
+    @app.get("/api/sources/{chunk_id}")
+    async def source(chunk_id: str) -> Response:
+        """The section behind a citation, exactly as it is in the chunk file."""
+        service: Service | None = app.state.service
+        if service is None:
+            return not_ready()
+        chunk = service.source(chunk_id)
+        return JSONResponse(chunk) if chunk else problem(404, "not_found", "That section isn't in these policies.")
+
     @app.post("/api/ask")
     async def ask(request: Request) -> Response:
         question = await read_question(request)
@@ -125,7 +144,7 @@ def create_app(
             return problem(422, "bad_request", f"Please send one question of up to {most} characters.")
         service: Service | None = app.state.service
         if service is None:
-            return problem(503, "not_ready", "PolicyLens isn't ready. Please try again in a few minutes.")
+            return not_ready()
         try:
             events = service.ask(visitor_of(request, settings.trusted_proxies), question)
         except Refused as refusal:

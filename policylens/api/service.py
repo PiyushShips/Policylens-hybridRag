@@ -63,6 +63,9 @@ class Service:
         self._searching = threading.Lock()  # the index isn't known to be safe with several searches at once
         self._call = None
 
+    def source(self, chunk_id: str) -> dict | None:
+        return self._chunks.get(chunk_id)
+
     def ask(self, visitor: str, question: str) -> AsyncIterator[Event]:
         """Raises Refused before anything is paid for. Must be called from the server's event loop."""
         ticket = self._usage.accept(visitor, question)

@@ -114,7 +114,7 @@ def load(folder: Path) -> AppData:
     chunks = read_chunks(folder / CHUNKS)
     try:
         search = open_index(chunks, folder)
-    except IndexProblem as error:
+    except Exception as error:  # a damaged index can fail in ways Qdrant Edge has no name for (006 T6)
         raise PackageProblem(f"the app folder's index can't be used. {AGAIN} ({error})") from error
     return AppData(chunks, search, manifest)
 

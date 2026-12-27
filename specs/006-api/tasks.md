@@ -30,7 +30,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R2, R4, R5, R6, R7, R11, R12, R13, R16
   - **Test:** answered, partly answered and not covered each end with one `answer` event that has every field, the 8 sections with scores, the label and the warning. A timeout, an OpenAI error, an unreadable reply and a failed search each end with one `error` event within the limit, tested with a short limit. No error shows a key, path or code. Each refusal in the plan happens with no OpenAI call. A visitor can't get past the limit with a made-up address header. A visitor who leaves early still has their cost counted and their place freed. A made-up question and address appear in no log or file.
 
-- [ ] **T6. Sources and health**
+- [x] **T6. Sources and health**
   - **Do:** add `GET /api/sources/{chunk_id}` and `GET /api/health`.
   - **Covers:** R8, R9, R10, R16
   - **Test:** all 406 chunks equal the chunk file. An unknown ID and a Set 2 ID give 404. Health is "ready" with a good index, and "not ready" with a missing, damaged or mismatched one, without stopping the app. Neither address calls OpenAI or counts towards a limit. In the real app, started with one command, health is ready and a source opens.
