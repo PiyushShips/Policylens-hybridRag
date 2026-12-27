@@ -15,7 +15,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R3, R4, R5, R7, R16
   - **Test:** with a slow made-up reply, the first claim arrives before the reply ends. A claim with a made-up section is never sent. A section number cut in half, such as 1 of 12, is never used. A reply that breaks off, is cut short or is declined gives "discard" if claims were shown, then a retry, then an error. The claims left equal the finished answer's. The request equals 005's except for `stream`. Both new lines appear exactly, and the old ones never do. All 005 and 009 tests still pass.
 
-- [ ] **T3. First real check (paid)**
+- [x] **T3. First real check (paid)**
   - **Do:** write `trial.py`. Get live vectors for the 35 Set 1 tuning questions and compare the sections found. Then stream answers to 5 of them. The user commits before the run.
   - **Covers:** R3, R4, R15, R16
   - **Test:** all 35 questions find the same 8 sections in the same order as with saved vectors. If not, stop and show the user the differences. All 5 answers finish, their streamed claims equal the finished answer's, and the time to the first claim is saved. The spending stop works in a test with a fake OpenAI. The cost is in `spending.json`, and no file holds the key.

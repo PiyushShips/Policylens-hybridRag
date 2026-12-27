@@ -1,0 +1,12 @@
+{
+  "total_usd": 0.00123816,
+  "runs": [
+    {
+      "started": "2026-12-27T13:42:28+05:30",
+      "name": "006 trial",
+      "calls": 45,
+      "failed_calls": 0,
+      "cost_usd": 0.00123816
+    }
+  ]
+}
