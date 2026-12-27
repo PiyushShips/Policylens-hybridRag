@@ -37,6 +37,7 @@ policylens/api/
   settings.py     # settings read from the environment
   package.py      # makes data/app/ from the Set 1 chunks, vectors and index
   stream.py       # the streamed OpenAI call, and claims checked one by one
+  vectors.py      # a live vector for each question, with its cost and retries (added in T3)
   usage.py        # usage limits, and the replaceable store for the counts
   service.py      # question in, events out: vector, search, answer, time limit
   app.py          # the web addresses, and who may call them
