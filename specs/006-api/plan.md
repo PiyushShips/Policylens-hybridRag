@@ -129,7 +129,8 @@ data: {"outcome": "partly answered", "claims": [...], "citations": [...],
 - **A day** runs from midnight to midnight UTC. "A minute" is the last 60 seconds.
 - **Cost** works as in 005: the highest possible cost is set aside before each call and corrected afterwards. A call that doesn't report its tokens counts at its highest cost.
 - **Every accepted question counts,** also when it ends in an error. A refused one doesn't.
-- **The store** has a few actions: accept a question, set cost aside, correct it, and free a place. The first version keeps counts in memory. 010 can add a database version without changing the rest.
+- **The first try is paid for in advance:** when a question is accepted, the most its first try can cost is set aside in the same step, about $0.004. So a question is refused before any paid call, never halfway through its first try (added in T4).
+- **The store** has a few actions: accept a question, set more cost aside, give back what wasn't spent, and free a place. The first version keeps counts in memory. 010 can add a database version without changing the rest.
 
 ## Choices and tradeoffs
 

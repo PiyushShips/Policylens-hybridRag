@@ -20,7 +20,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R3, R4, R15, R16
   - **Test:** all 35 questions find the same 8 sections in the same order as with saved vectors. If not, stop and show the user the differences. All 5 answers finish, their streamed claims equal the finished answer's, and the time to the first claim is saved. The spending stop works in a test with a fake OpenAI. The cost is in `spending.json`, and no file holds the key.
 
-- [ ] **T4. Usage limits**
+- [x] **T4. Usage limits**
   - **Do:** write `usage.py`: the five limits in R12, and the store that keeps the counts.
   - **Covers:** R2, R12, R16
   - **Test:** with a made-up clock, each limit accepts the last allowed request and refuses the next, naming the limit and when to try again. Counts start again at the right time. Failed and repeated calls count towards the cost. The limits hold with many requests at once. A place is freed after an error. Every test also passes with a second, different store.
