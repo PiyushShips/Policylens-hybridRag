@@ -186,23 +186,16 @@ def highest_cost(messages: list[BaseMessage], form: type[BaseModel], price: Pric
     return price.cost(tokens, max_reply_tokens, written=tokens)
 
 
-def openai_call(
-    form: type[BaseModel],
-    reasoning: str,
-    model: str = MODEL,
-    max_reply_tokens: int = MAX_REPLY_TOKENS,
-    http_client=None,
-) -> Call:
-    """The real, paid call. `http_client` is only for tests, which pass a fake OpenAI."""
+def chat_model(reasoning: str, model: str = MODEL, max_reply_tokens: int = MAX_REPLY_TOKENS, http_client=None):
+    """How OpenAI is called. The scored runs and the live app share this, so they can't drift apart."""
     key = os.environ.get(KEY_NAME, "").strip()
     if not key:
         raise CallFailed(
             f"{KEY_NAME} isn't set. Add it to .env, and start the command with `uv run --env-file .env`", retry=False
         )
-    import openai
     from langchain_openai import ChatOpenAI
 
-    chat = ChatOpenAI(
+    return ChatOpenAI(
         model=model,
         api_key=key,
         use_responses_api=True,
@@ -213,20 +206,42 @@ def openai_call(
         store=False,
         extra_body={"prompt_cache_options": {"mode": "explicit"}},  # no paid cache writes
         http_client=http_client,
-    ).with_structured_output(form.model_json_schema(), method="json_schema", strict=True, include_raw=True)
+    )
+
+
+def call_failure(error: Exception) -> CallFailed:
+    """What went wrong with a call, in words that are safe to show, and whether trying again could help."""
+    import httpx
+    import openai
+
+    # While a reply is streaming, a timeout comes from httpx itself.
+    if isinstance(error, (openai.APITimeoutError, httpx.TimeoutException)):
+        return CallFailed(f"OpenAI didn't reply within {TIME_LIMIT_SECONDS} seconds")
+    if isinstance(error, openai.APIStatusError):
+        # A wrong key, no credit or a bad request will fail the same way again.
+        no_credit = getattr(error, "code", None) == "insufficient_quota"
+        passing = error.status_code >= 500 or error.status_code in (408, 409, 429)
+        return CallFailed(safe_message(error), retry=passing and not no_credit)
+    return CallFailed(safe_message(error))  # LangChain raises a plain ValueError when OpenAI reports a failed reply
+
+
+def openai_call(
+    form: type[BaseModel],
+    reasoning: str,
+    model: str = MODEL,
+    max_reply_tokens: int = MAX_REPLY_TOKENS,
+    http_client=None,
+) -> Call:
+    """The real, paid call. `http_client` is only for tests, which pass a fake OpenAI."""
+    chat = chat_model(reasoning, model, max_reply_tokens, http_client).with_structured_output(
+        form.model_json_schema(), method="json_schema", strict=True, include_raw=True
+    )
 
     def call(messages: list[BaseMessage]) -> RawReply:
         try:
             result = chat.invoke(messages)
-        except openai.APITimeoutError:
-            failure = CallFailed(f"OpenAI didn't reply within {TIME_LIMIT_SECONDS} seconds")
-        except openai.APIStatusError as error:
-            # A wrong key, no credit or a bad request will fail the same way again.
-            no_credit = getattr(error, "code", None) == "insufficient_quota"
-            passing = error.status_code >= 500 or error.status_code in (408, 409, 429)
-            failure = CallFailed(safe_message(error), retry=passing and not no_credit)
-        except Exception as error:  # LangChain raises a plain ValueError when OpenAI reports a failed reply
-            failure = CallFailed(safe_message(error))
+        except Exception as error:
+            failure = call_failure(error)
         else:
             return read(result)
         # Raised outside `except`, so the original error isn't attached and can't be printed.

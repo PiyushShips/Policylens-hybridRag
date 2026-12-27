@@ -72,6 +72,13 @@ COMPLETE_WORDING = Wording(
     "so please check with the team responsible.",
 )
 
+# 006, Change 1: the live app gives the 005 answers with these lines, because the 005 ones
+# can sound as if no rule exists. The model never sees them.
+API_WORDING = Wording(
+    not_covered="I don't know. I didn't find an answer in the policy documents.",
+    missing="I didn't find this part: {missing}. The policies may still have a rule about it.",
+)
+
 
 @dataclass(frozen=True)
 class CompleteSettings(AnswerSettings):

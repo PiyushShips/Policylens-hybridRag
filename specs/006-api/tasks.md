@@ -5,12 +5,12 @@
 
 Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
 
-- [ ] **T1. The app folder and the first memory test**
+- [x] **T1. The app folder and the first memory test**
   - **Do:** add `fastapi` and `uvicorn`. Write `settings.py`, `package.py`, and `memory.py`, which starts a bare web server with the pipeline and the Set 1 index and answers 20 questions with made-up replies. The user commits before the saved run.
   - **Covers:** R1, R2, R9, R15, R16
   - **Test:** `data/app/` holds 406 chunks, all from Set 1, and no Set 2 chunk, vector or index. Its files match the checksums. The app loads it with every other data folder out of reach. Settings change with no code change. The memory file is saved from committed code with no missing field, and the peak is 450 MB or less. If it's higher, stop and ask the user.
 
-- [ ] **T2. Answers one claim at a time, with a fake OpenAI (riskiest)**
+- [x] **T2. Answers one claim at a time, with a fake OpenAI (riskiest)**
   - **Do:** write `stream.py`, move the OpenAI call's settings into one shared function in `model.py`, and add `API_WORDING`.
   - **Covers:** R3, R4, R5, R7, R16
   - **Test:** with a slow made-up reply, the first claim arrives before the reply ends. A claim with a made-up section is never sent. A section number cut in half, such as 1 of 12, is never used. A reply that breaks off, is cut short or is declined gives "discard" if claims were shown, then a retry, then an error. The claims left equal the finished answer's. The request equals 005's except for `stream`. Both new lines appear exactly, and the old ones never do. All 005 and 009 tests still pass.
