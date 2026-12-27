@@ -40,7 +40,14 @@ from policylens.answers.model import (
     highest_cost,
     read,
 )
-from policylens.answers.settings import API_WORDING, MAX_REPLY_TOKENS, MODEL, RETRIES, AnswerSettings
+from policylens.answers.settings import (
+    API_WORDING,
+    MAX_REPLY_TOKENS,
+    MODEL,
+    RETRIES,
+    TIME_LIMIT_SECONDS,
+    AnswerSettings,
+)
 
 LEAST_SECONDS_TO_RETRY = 5
 
@@ -90,9 +97,11 @@ def reply_format() -> dict:
     }
 
 
-def openai_stream(reasoning: str, http_client=None) -> StreamCall:
+def openai_stream(
+    reasoning: str, http_client=None, key: str | None = None, seconds: float = TIME_LIMIT_SECONDS
+) -> StreamCall:
     """The real, paid call. `http_client` is only for tests, which pass a fake OpenAI."""
-    chat = chat_model(reasoning, http_client=http_client).bind(text=reply_format())
+    chat = chat_model(reasoning, http_client=http_client, key=key, seconds=seconds).bind(text=reply_format())
 
     def call(messages: list[BaseMessage]) -> Iterator[str | RawReply]:
         whole, failure = None, None

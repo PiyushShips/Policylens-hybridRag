@@ -186,9 +186,19 @@ def highest_cost(messages: list[BaseMessage], form: type[BaseModel], price: Pric
     return price.cost(tokens, max_reply_tokens, written=tokens)
 
 
-def chat_model(reasoning: str, model: str = MODEL, max_reply_tokens: int = MAX_REPLY_TOKENS, http_client=None):
-    """How OpenAI is called. The scored runs and the live app share this, so they can't drift apart."""
-    key = os.environ.get(KEY_NAME, "").strip()
+def chat_model(
+    reasoning: str,
+    model: str = MODEL,
+    max_reply_tokens: int = MAX_REPLY_TOKENS,
+    http_client=None,
+    key: str | None = None,
+    seconds: float = TIME_LIMIT_SECONDS,
+):
+    """How OpenAI is called. The scored runs and the live app share this, so they can't drift apart.
+
+    The key comes from the environment unless it is given. The live app also waits less long.
+    """
+    key = os.environ.get(KEY_NAME, "").strip() if key is None else key
     if not key:
         raise CallFailed(
             f"{KEY_NAME} isn't set. Add it to .env, and start the command with `uv run --env-file .env`", retry=False
@@ -201,7 +211,7 @@ def chat_model(reasoning: str, model: str = MODEL, max_reply_tokens: int = MAX_R
         use_responses_api=True,
         reasoning={"effort": reasoning},
         max_tokens=max_reply_tokens,
-        timeout=TIME_LIMIT_SECONDS,
+        timeout=seconds,
         max_retries=0,  # ours are counted, LangChain's wouldn't be
         store=False,
         extra_body={"prompt_cache_options": {"mode": "explicit"}},  # no paid cache writes

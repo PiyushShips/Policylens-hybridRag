@@ -25,7 +25,7 @@ Build in order. Stop after each task. **Paid** marks tasks that call OpenAI.
   - **Covers:** R2, R12, R16
   - **Test:** with a made-up clock, each limit accepts the last allowed request and refuses the next, naming the limit and when to try again. Counts start again at the right time. Failed and repeated calls count towards the cost. The limits hold with many requests at once. A place is freed after an error. Every test also passes with a second, different store.
 
-- [ ] **T5. Ask a question through the API**
+- [x] **T5. Ask a question through the API**
   - **Do:** write `service.py`, `app.py` and `__main__.py` with `POST /api/ask`, using a fake OpenAI in the tests.
   - **Covers:** R2, R4, R5, R6, R7, R11, R12, R13, R16
   - **Test:** answered, partly answered and not covered each end with one `answer` event that has every field, the 8 sections with scores, the label and the warning. A timeout, an OpenAI error, an unreadable reply and a failed search each end with one `error` event within the limit, tested with a short limit. No error shows a key, path or code. Each refusal in the plan happens with no OpenAI call. A visitor can't get past the limit with a made-up address header. A visitor who leaves early still has their cost counted and their place freed. A made-up question and address appear in no log or file.

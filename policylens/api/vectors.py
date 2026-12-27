@@ -25,6 +25,7 @@ def question_vectors(
     http_client=None,
     time_left: Callable[[], float] = lambda: float("inf"),
     wait: Callable[[float], None] = time.sleep,
+    seconds: float = TIME_LIMIT_SECONDS,
 ) -> VectorOf:
     """The real, paid call. `http_client` is only for tests, which pass a fake OpenAI."""
     if not key:
@@ -32,7 +33,7 @@ def question_vectors(
     import openai
 
     # Our own retries are counted and paid for. OpenAI's wouldn't be.
-    client = openai.OpenAI(api_key=key, timeout=TIME_LIMIT_SECONDS, max_retries=0, http_client=http_client)
+    client = openai.OpenAI(api_key=key, timeout=seconds, max_retries=0, http_client=http_client)
 
     def once(text: str) -> tuple[np.ndarray, float]:
         try:
