@@ -30,7 +30,7 @@ Final draft, locked 2026-12-19. This is the single source of truth and replaces 
 
 **Deferred to their own specs:** tracing (Langfuse Hobby).
 
-**Docker:** not needed unless we move to the AWS Lambda backup.
+**Docker:** not needed for now. Decided with the host in 010-deployment.
 
 **Not using:** Docling, Streamlit, Pinecone, LangGraph, Next.js.
 
@@ -46,19 +46,21 @@ Measure:  test questions -> eval runner -> same LangChain pipeline -> saved resu
 
 ## 1.3 Free hosting setup
 
+**The backend host is undecided** (changed 2026-12-27: the user chose to build first and pick the host in 010-deployment). Render Free, AWS (the user already has an account) and any other option are compared there. The Render details below are kept for that comparison.
+
 Limits checked 2026-12-19. Recheck before deploying.
 
 | Part | Service | Main limit |
 |---|---|---|
 | Frontend | Vercel Hobby | 100 GB a month, non-commercial use only |
-| Backend | Render Free | 512 MB RAM, 0.1 CPU; sleeps after 15 idle minutes, about 1 minute to wake; files not kept |
+| Backend | Undecided; first candidate Render Free | 512 MB RAM, 0.1 CPU; sleeps after 15 idle minutes, about 1 minute to wake; files not kept |
 | Final database | Qdrant Edge, inside the backend | No account, card or server. Shares the backend's 512 MB. In beta. Replaced Qdrant Cloud Free on 2026-12-23, which now requires a credit card |
 | Baseline database | Chroma on the laptop | Not deployed |
 | Tests | GitHub Actions, public repo | Free standard runners |
 | Test-only reranker | Cohere trial key | 1,000 calls a month, 10 rerank calls a minute; Cohere may use the inputs and outputs |
 | Models | OpenAI, paid | Estimated $10-20 for the whole project |
 
-**Accepted tradeoffs**
+**Accepted tradeoffs** (2, 3 and 5 are written for Render; review them once the host is chosen)
 
 1. The live app uses vector search alone unless FlashRank passes the checks in 008. Cohere is never used live on a trial key: its terms don't permit production use.
 2. Slow first visit when the backend is asleep: show a "waking up" message and put a demo video in the README. Report wake-up time separately from p95 latency.
@@ -66,7 +68,7 @@ Limits checked 2026-12-19. Recheck before deploying.
 4. Keep a script that rebuilds the index. The weekly search test is no longer needed, because Qdrant Edge is never suspended (changed 2026-12-23).
 5. Parse PDFs and build the index on the laptop, never on Render.
 
-**Main risk:** the backend may not fit in 512 MB. It now holds the search index too: a small test program peaked at 214 MB with 766 made-up chunks. Test this first in 006-api. Backup: AWS Lambda, which would add Docker and a small database for usage limits.
+**Main risk:** the backend may not fit in 512 MB. It now holds the search index too: a small test program peaked at 214 MB with 766 made-up chunks. 006-api checks memory early on the laptop, with a limit of 450 MB, and 010-deployment checks it on the server (changed 2026-12-27). A Mac and a Linux server can differ, so the laptop result is only an early warning. AWS Lambda would add Docker and a small database for usage limits.
 
 ## 1.4 Documents
 
@@ -131,7 +133,7 @@ docs/
 specs/
   000-corpus/  001-ingestion/  002-test-set/  003-baseline/
   004-hybrid/  005-answers/    006-api/       007-react-ui/
-  008-reranker/  009-complete-answers/
+  008-reranker/  009-complete-answers/          010-deployment/
 .claude/skills/            # the five skills in 2.4
 data/
   synthetic/               # Set 1
@@ -143,7 +145,7 @@ eval/
 
 ## 2.3 Specs
 
-Built in number order, except 008 and 009. The quality comparison in 008 runs after 004, and its Render checks run during 006. 009 is built before 006 (added 2026-12-23, because 005 missed its target for correct answers).
+Built in number order, except 008 and 009. The quality comparison in 008 runs after 004, and its server checks run during 010 (changed 2026-12-27, from 006). 009 is built before 006 (added 2026-12-23, because 005 missed its target for correct answers). 010 is built after 007 (added 2026-12-27).
 
 | Spec | What it must do | Done when |
 |---|---|---|
@@ -153,15 +155,16 @@ Built in number order, except 008 and 009. The quality comparison in 008 runs af
 | 003-baseline | Chroma vector search, plus the eval script | Recall@5 and MRR saved as "before" for both sets |
 | 004-hybrid | Qdrant vector + BM25, same chunks, embeddings and questions | "After" results saved and compared, better or not |
 | 005-answers | Cited answers, and "I don't know" when not covered | Faithfulness, citation, refusal and cost results saved and compared with the targets |
-| 006-api | Streaming chat, source lookup, health check, usage limits | Memory use fits Render Free (checked first); API tests pass; p95 latency and cost logged over 100+ requests |
+| 006-api | Streaming chat, source lookup, health check, usage limits | Memory on the laptop is 450 MB or less (checked early); API tests pass; latency and cost on the laptop logged over 100+ requests |
 | 007-react-ui | Chat, clickable citations, "How it was retrieved" view | A visitor can ask a question and open its source |
 | 008-reranker | Compare vector search alone, with FlashRank and with Cohere on the same questions | Quality and added delay saved for all three; go-live decision recorded with evidence |
 | 009-complete-answers | Answers that include everything the person needs, and never suggest there is no rule when one wasn't found | Before and after saved on the same new questions and compared with the targets; which version the app uses is recorded with evidence |
+| 010-deployment | Choose the host, put the app online | Host choice recorded with evidence; memory fits the host; no Set 2 files online; p95 latency and cost logged over 100+ requests to the deployed app; wake-up time reported separately, if the host sleeps |
 
 **FlashRank goes live only if all three are true:**
 
 1. It clearly improves Recall@5 or MRR over vector search alone. Set the exact margin in the 008 spec before running the comparison.
-2. The app stays within 512 MB on Render Free.
+2. The app stays within the chosen host's memory limit (512 MB on Render Free).
 3. p95 latency stays under 4 seconds.
 
 If it goes live, rerun the 005 answer tests with it on. Otherwise vector search alone stays live. If FlashRank is live and fails or times out, the app falls back to the vector search results.

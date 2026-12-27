@@ -42,6 +42,10 @@ data/chroma/
 # The Qdrant Edge index. Set 2 holds text from GSA PDFs we don't publish.
 data/qdrant/
 
+# The folder the live app reads, made by policylens.api.package. Set 1 only
+data/app/
+data/app.unfinished/
+
 # Hand-grading sheets hold section text, some of it from GSA PDFs we don't publish
 data/grading/
 
