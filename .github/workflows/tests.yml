@@ -1,0 +1,26 @@
+# Runs every free test on every push (006 R17). There is no key here, so nothing can be paid for.
+# Files we don't publish aren't in the repository, so the tests that need them are skipped.
+# Each skipped test is listed at the end with its reason.
+name: Tests
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # one test compares the questions with an earlier commit
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.17"
+      - name: Install exactly what the lock file says
+        run: uv sync --locked
+      - name: Run all tests
+        run: uv run --locked pytest -rfEs --no-fold-skipped
