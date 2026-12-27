@@ -81,3 +81,4 @@ Each batch has the same steps and test.
   - **Do:** write `data/synthetic/README.md`, render all 40 PDFs again, run all checks and search for real company names.
   - **Covers:** R3, R4, R6, R8, R16, both metrics
   - **Test:** all checks pass on exactly 40 PDFs totaling 100-150 pages. At least 3 layouts are used, 10 policies have a table, 8 have an appendix and 20 name another policy. Fact match is 100% and unlisted conflicts are 0. The readme has the synthetic label. The user confirms R8 and accepts the finished set.
+  - **Changed 2026-12-27 (approved by the user, during 006 T7):** the test that each saved PDF is up to date no longer needs every byte to match. Positions may differ by up to 0.001 points, because GitHub's processor rounded four table boxes in HR-09 by 0.00006. Everything else must still match exactly.

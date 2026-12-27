@@ -5,6 +5,7 @@ import re
 import pymupdf
 import pytest
 
+from pdf_compare import pdf_difference
 from policy_check import contains, document_problems, fact_problems, flat, page_text, sections
 from records import CASES, FACTS, POLICIES
 from render import LABEL, SYNTHETIC, render_policy
@@ -35,7 +36,8 @@ def test_policy(policy_id):
 def test_pdf_is_up_to_date(policy_id, tmp_path):
     body = (SYNTHETIC / "source" / f"{policy_id}.html").read_text(encoding="utf-8")
     render_policy(POLICIES[policy_id], body, POLICIES, tmp_path / "new.pdf")
-    assert (tmp_path / "new.pdf").read_bytes() == (PDF_DIR / f"{policy_id}.pdf").read_bytes()
+    difference = pdf_difference((PDF_DIR / f"{policy_id}.pdf").read_bytes(), (tmp_path / "new.pdf").read_bytes())
+    assert difference is None, difference
 
 
 def mentions(text, term):
