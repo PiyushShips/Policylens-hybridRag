@@ -87,7 +87,8 @@ for (const [name, seconds] of [["visitor_per_minute", 42], ["at_once", 5]] as co
     await plan({ steps: [{ wait: true }] }, question)
     await retry(page).click()
     await isWorking(page)
-    expect(await timesAsked(question)).toBe(2)
+    // The page shows that it is working just before the request arrives, so this waits for it.
+    await expect.poll(() => timesAsked(question)).toBe(2)
   })
 }
 

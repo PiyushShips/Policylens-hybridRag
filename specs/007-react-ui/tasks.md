@@ -42,7 +42,7 @@ From T3 on, every task also runs these **page checks** on each view it adds, in 
   - **Covers:** R6, R11, R13, R14, R15, R16
   - **Test:** every row in R11 shows the right message and choices, keeps the question, and never says "I don't know". The countdown ends at the right time, and daily limits have none. Nothing is sent again without a click. HTML and script in the question, claims, missing part and source appear as plain text. A whole visit contacts only the page's own address and the backend, and leaves the question in no storage or address. A whole visit works with the keyboard only. Animation stops when the device asks for that. The page checks pass.
 
-- [ ] **T8. GitHub Actions**
+- [x] **T8. GitHub Actions**
   - **Do:** add a second job to `tests.yml` that installs from the lock file, checks types, builds the page and runs its tests in both browsers. The user pushes.
   - **Covers:** R19
   - **Test:** both jobs pass on GitHub, with skipped tests listed by name. A page test broken on purpose, on a separate branch that the user pushes, makes the run fail. The branch isn't merged.
