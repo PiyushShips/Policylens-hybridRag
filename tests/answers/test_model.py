@@ -3,6 +3,7 @@
 import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from itertools import count
 
 import httpx
 import pytest
@@ -220,9 +221,10 @@ def test_the_limit_holds_with_four_calls_at_once(tmp_path):
     highest = highest_cost(MESSAGES, ModelReply, PRICE, 4000)
     limit = 10.5 * highest
     seen, together, lock = [], threading.Barrier(4, timeout=5), threading.Lock()
+    started = count()
 
     def call(messages):
-        if len(seen) < 4:
+        if next(started) < 4:  # counted at the start: a finished call may begin its next one before the others end
             together.wait()  # proves that four calls really are open at once
         with lock:
             seen.append(json.loads((tmp_path / "spending.json").read_text())["total_usd"])
