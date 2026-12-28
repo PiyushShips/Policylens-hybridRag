@@ -17,7 +17,7 @@ From T3 on, every task also runs these **page checks** on each view it adds, in 
   - **Covers:** R8, R15
   - **Test:** for all 406 sections, the words and numbers shown equal the API's text in the same order, apart from a heading already shown above. All 54 with tables give a table, with no table symbols left. HTML in the text stays plain text. An unknown pattern is shown, not dropped. Where `data/app/` is missing, the 406-section test is skipped by name, and a few made-up sections of every kind are still tested.
 
-- [ ] **T3. Home view, asking and ready status**
+- [x] **T3. Home view, asking and ready status**
   - **Do:** write the home view, question box, examples, label and status, with the mockups' look (01, 07).
   - **Covers:** R1, R2, R3, R6, R12, R13, R14
   - **Test:** typing with Enter, the button and an example each send exactly one request, and repeated presses during an answer send none. Lengths of 0, 500 and 501, with spaces and emoji, agree with the API's rule in a shared list that Python also checks. Typing works while the health check has no reply. "Ready" appears within 2.5 seconds of the backend being ready and never without its reply. "Waking up" doesn't appear if the reply comes within half a second, and the page gives up after the limit. The label equals the API's. The page checks pass.

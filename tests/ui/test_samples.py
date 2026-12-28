@@ -141,3 +141,16 @@ def test_health_and_sources_are_the_real_ones(start, tmp_path):  # noqa: F811
         real, sample = client.get("/api/health"), SAMPLES["health"][name]
         assert (real.status_code, real.json()) == (sample["status"], sample["body"])
     assert shape(good.get("/api/sources/HR-90:1:1").json()) == shape(SAMPLES["source"])
+
+
+LENGTHS = json.loads((ROOT / "frontend/tests/lengths.json").read_text(encoding="utf-8"))
+
+
+def test_question_lengths_are_counted_as_the_api_does(start):  # noqa: F811
+    client = start(limits=Limits(per_minute=1000))
+    for one in LENGTHS:
+        response = client.post("/api/ask", json={"question": one["text"] * one["times"]})
+        count = one["characters"]
+        assert response.status_code == (200 if 1 <= count <= 500 else 422), one["about"]
+        if count > 500:
+            assert f"is {count} characters" in response.json()["message"], one["about"]

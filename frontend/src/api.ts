@@ -6,6 +6,9 @@ const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replac
 /** The backend gives an answer or an error within 30 seconds. After this, none is coming. */
 const MOST_SECONDS = 35
 
+/** One health check. Shorter than waking up takes, so that checks left hanging don't pile up. */
+const HEALTH_SECONDS = 10
+
 export type Status = "current" | "superseded"
 
 export interface Citation {
@@ -151,7 +154,7 @@ export async function ask(question: string, send: (event: VisitEvent) => void, s
 /** True only if the backend itself says "ready". */
 export async function isReady(): Promise<boolean> {
   try {
-    const response = await fetch(`${API_URL}/api/health`)
+    const response = await fetch(`${API_URL}/api/health`, { signal: AbortSignal.timeout(HEALTH_SECONDS * 1000) })
     return response.ok && (await response.json()).status === "ready"
   } catch {
     return false

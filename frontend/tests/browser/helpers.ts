@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test"
+import { expect, type Page } from "@playwright/test"
 import { BACKEND } from "../addresses.ts"
 import type { Plan } from "../fake-backend.ts"
 
@@ -19,6 +19,7 @@ export async function timesAsked(question: string): Promise<number> {
 }
 
 export async function ask(page: Page, question: string) {
+  await expect(page.getByRole("status")).toHaveText("Ready")
   await page.getByLabel("Your question").fill(question)
-  await page.getByRole("button", { name: "Ask" }).click()
+  await page.getByRole("button", { name: "Ask", exact: true }).click()
 }

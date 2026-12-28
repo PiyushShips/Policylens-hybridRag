@@ -1,0 +1,92 @@
+[
+  {
+    "about": "empty",
+    "text": "",
+    "times": 1,
+    "characters": 0
+  },
+  {
+    "about": "only spaces",
+    "text": "   \n\t ",
+    "times": 1,
+    "characters": 0
+  },
+  {
+    "about": "one letter",
+    "text": "a",
+    "times": 1,
+    "characters": 1
+  },
+  {
+    "about": "at the limit",
+    "text": "x",
+    "times": 500,
+    "characters": 500
+  },
+  {
+    "about": "over the limit",
+    "text": "x",
+    "times": 501,
+    "characters": 501
+  },
+  {
+    "about": "spaces at the ends aren't counted",
+    "text": "  yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy \n",
+    "times": 1,
+    "characters": 500
+  },
+  {
+    "about": "spaces inside are counted",
+    "text": "a b ",
+    "times": 125,
+    "characters": 499
+  },
+  {
+    "about": "emoji at the limit",
+    "text": "\ud83e\udd92",
+    "times": 500,
+    "characters": 500
+  },
+  {
+    "about": "emoji over the limit",
+    "text": "\ud83e\udd92",
+    "times": 501,
+    "characters": 501
+  },
+  {
+    "about": "joined emoji have several characters",
+    "text": "\ud83d\udc69\u200d\ud83d\udcbb",
+    "times": 100,
+    "characters": 300
+  },
+  {
+    "about": "accents",
+    "text": "\u00e9",
+    "times": 500,
+    "characters": 500
+  },
+  {
+    "about": "a hard space at the ends",
+    "text": "\u00a0a\u3000",
+    "times": 1,
+    "characters": 1
+  },
+  {
+    "about": "control characters that only Python trims",
+    "text": "\u001ca\u0085",
+    "times": 1,
+    "characters": 1
+  },
+  {
+    "about": "a mark that only JavaScript trims",
+    "text": "\ufeffa",
+    "times": 1,
+    "characters": 2
+  },
+  {
+    "about": "only that mark",
+    "text": "\ufeff",
+    "times": 1,
+    "characters": 1
+  }
+]
