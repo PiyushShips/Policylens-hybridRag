@@ -12,7 +12,7 @@ From T3 on, every task also runs these **page checks** on each view it adds, in 
   - **Covers:** R4, R11, R16, R17
   - **Test:** in both browsers, the first claim is visible while the stream is still open. Pieces cut at every possible place give the same events. After a discard, a lost connection, or no ending within the time limit (tested with a short one), no claim is left. The samples have the same fields, codes and texts as replies from the real API with a fake OpenAI. Builds with two backend addresses each call the right one, and no built file holds a key. The page also reads the health check and one section from the real backend, which is free.
 
-- [ ] **T2. Policy text**
+- [x] **T2. Policy text**
   - **Do:** write `policy.tsx`, which turns a section's text into paragraphs, lists and tables.
   - **Covers:** R8, R15
   - **Test:** for all 406 sections, the words and numbers shown equal the API's text in the same order, apart from a heading already shown above. All 54 with tables give a table, with no table symbols left. HTML in the text stays plain text. An unknown pattern is shown, not dropped. Where `data/app/` is missing, the 406-section test is skipped by name, and a few made-up sections of every kind are still tested.
