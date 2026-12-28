@@ -40,7 +40,7 @@ export function useHealth(): [Health, () => void] {
   return [
     health,
     () => {
-      setHealth("waking")
+      setHealth("checking")
       setRound((last) => last + 1)
     },
   ]

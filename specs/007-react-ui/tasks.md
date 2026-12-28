@@ -32,12 +32,12 @@ From T3 on, every task also runs these **page checks** on each view it adds, in 
   - **Covers:** R7, R8, R9, R11, R13, R14
   - **Test:** every citation opens with one click, and each field equals the API's reply. Closing returns to the citation that opened it, with the answer in place. A wide table scrolls inside the panel only. An old policy says "Superseded". If the section can't be fetched, the panel offers to try again and the answer stays. The page checks pass with the panel open.
 
-- [ ] **T6. "How it was retrieved" view**
+- [x] **T6. "How it was retrieved" view**
   - **Do:** write the separate view (04), a narrow layout for phones, and the links to it from all three outcomes.
   - **Covers:** R6, R9, R10, R13, R14
   - **Test:** every value equals the made-up answer's, for each outcome and with different numbers of sections. Each section opens. "Back to answer" and the browser's Back button both return to the same answer. The page checks pass.
 
-- [ ] **T7. When things go wrong, and the safety checks**
+- [x] **T7. When things go wrong, and the safety checks**
   - **Do:** write the messages for every row in R11 (06), and the checks that cover the whole page.
   - **Covers:** R6, R11, R13, R14, R15, R16
   - **Test:** every row in R11 shows the right message and choices, keeps the question, and never says "I don't know". The countdown ends at the right time, and daily limits have none. Nothing is sent again without a click. HTML and script in the question, claims, missing part and source appear as plain text. A whole visit contacts only the page's own address and the backend, and leaves the question in no storage or address. A whole visit works with the keyboard only. Animation stops when the device asks for that. The page checks pass.

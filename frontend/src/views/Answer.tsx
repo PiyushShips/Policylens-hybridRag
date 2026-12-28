@@ -72,10 +72,20 @@ function NotCovered({ message }: { message: string }) {
 interface Props {
   visit: Exclude<Visit, { step: "idle" }>
   box: ReactNode
+  /** What went wrong, if there is no answer. */
+  message: ReactNode
   sources: Sources
+  onRetrieval: () => void
+  /** True after "Back to answer", so that a keyboard continues from the link that was used. */
+  cameBack: boolean
 }
 
-export function Answer({ visit, box, sources }: Props) {
+export function Answer({ visit, box, message, sources, onRetrieval, cameBack }: Props) {
+  const link = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (cameBack) link.current?.focus()
+  }, [cameBack])
+
   const title = useRef<HTMLHeadingElement>(null)
   // The box that was used is gone, so keyboards and screen readers continue from the question.
   const working = visit.step === "working"
@@ -85,6 +95,7 @@ export function Answer({ visit, box, sources }: Props) {
 
   const answer = visit.step === "finished" ? visit.answer : null
   const claims = visit.step === "working" ? visit.claims : answer ? withCitations(answer.claims, answer.citations) : []
+  const count = answer?.sections.length ?? 0
   const notCovered = answer?.outcome === "not covered"
   const size = notCovered
     ? "text-[19px] leading-[1.4] text-quiet sm:text-[21px]"
@@ -104,7 +115,7 @@ export function Answer({ visit, box, sources }: Props) {
             <Working started={claims.length > 0} />
           </div>
         )}
-        {visit.step === "failed" && <p role="alert">{visit.problem.message}</p>}
+        {message}
         {answer && notCovered && <NotCovered message={answer.message ?? ""} />}
         {answer && !notCovered && answer.message && (
           <div className="mt-8 rounded-[28px] bg-panel p-6 wrap-anywhere">
@@ -112,7 +123,19 @@ export function Answer({ visit, box, sources }: Props) {
             <p className="mt-1.5 text-[17px] leading-[1.5] text-quiet">{answer.message}</p>
           </div>
         )}
-        {answer && <p className="mt-8 text-sm leading-[1.5] text-quiet sm:mt-10">{answer.warning}</p>}
+        {answer && (
+          <>
+            <p className="mt-8 text-sm leading-[1.5] text-quiet sm:mt-10">{answer.warning}</p>
+            <div className="mt-7 border-t border-line pt-4 sm:mt-9 sm:pt-5">
+              <button ref={link} type="button" onClick={onRetrieval} className="flex items-center gap-2 py-1 text-left text-[17px] text-link hover:underline">
+                {notCovered ? `See the ${count === 1 ? "section" : `${count} sections`} it checked` : "How it was retrieved"}
+                <svg aria-hidden viewBox="0 0 12 12" className="size-3 shrink-0 fill-none stroke-current stroke-2">
+                  <path d="M4 1.5L8.5 6 4 10.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </>
+        )}
       </div>
       {!working && <div className="mt-auto pt-10">{box}</div>}
     </div>

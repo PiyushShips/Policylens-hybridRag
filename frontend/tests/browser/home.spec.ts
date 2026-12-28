@@ -204,13 +204,15 @@ test.describe("page checks", () => {
     await checkPage(page, "home")
   })
 
-  test("home while waking up, with a question that is too long", async ({ page }) => {
+  test("home while waking up, with a question that is too long", async ({ page, browserName }) => {
     await health(page, () => "not ready")
     await page.goto("/")
     await expect(status(page)).toHaveText("Waking up")
     await expect(page.getByText(LABEL, { exact: true })).toBeVisible()
     await checkPage(page, "home-waking")
     await box(page).fill("How many giraffes can I bring? ".repeat(18))
+    // Playwright's WebKit can crash on this macOS if the page is resized with the cursor in a long text.
+    if (browserName === "webkit") await box(page).blur()
     await checkPage(page, "home-too-long")
   })
 

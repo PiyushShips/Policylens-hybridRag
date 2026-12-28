@@ -55,7 +55,7 @@ for (const name of ["one", "another"]) {
 }
 
 /** Free: with no key, the real backend is ready and has every section, but can't pay for an answer. */
-test("the page can use the real backend", async ({ page }) => {
+test("the page can use the real backend (needs data/app, which isn't in git)", async ({ page }) => {
   test.skip(!existsSync(join(ROOT, "data/app/manifest.json")), "data/app isn't in git")
   test.setTimeout(60_000)
   const [port, pagePort] = [await freePort(), await freePort()]

@@ -126,11 +126,20 @@ test("the panel is beside the answer on a computer, and over it on a phone", asy
     await expect.poll(covers).toBe(over)
     const [text, side] = [(await answer())!, (await panel(page).boundingBox())!]
     if (over) expect([Math.round(side.x), Math.round(side.width), Math.round(side.y + side.height)]).toEqual([0, 390, 844])
-    else {
-      expect(text.x + text.width).toBeLessThan(side.x)
-      await expect(page.getByText(LABEL, { exact: true })).toBeInViewport({ ratio: 1 })
-    }
+    else expect(text.x + text.width).toBeLessThan(side.x)
   }
+})
+
+test("the panel doesn't push the label off the screen, with a short answer as in mockup 03", async ({ page }) => {
+  await page.goto("/")
+  const short = { ...answered, claims: answered.claims.slice(0, 1), citations: answered.citations.slice(0, 2) }
+  await ask(page, await plan({ steps: [{ send: written("answer", short) }] }))
+  await isFinished(page)
+  const label = page.getByText(LABEL, { exact: true })
+  await expect(label).toBeInViewport({ ratio: 1 })
+  await citations(page).nth(0).click()
+  await expect(panel(page)).toContainText("Effective")
+  await expect(label).toBeInViewport({ ratio: 1 })
 })
 
 test("on a phone, a tap beside the panel closes it", async ({ page }) => {

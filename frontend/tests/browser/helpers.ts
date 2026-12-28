@@ -5,9 +5,8 @@ import type { Plan } from "../fake-backend.ts"
 
 const post = (path: string, body: unknown) => fetch(BACKEND + path, { method: "POST", body: JSON.stringify(body) })
 
-/** A question no other test asks, with the reply it will get. */
-export async function plan(reply: Plan): Promise<string> {
-  const question = `Made-up question ${crypto.randomUUID()}`
+/** A question no other test asks, with the reply it will get. Give `question` to change a reply. */
+export async function plan(reply: Plan, question = `Made-up question ${crypto.randomUUID()}`): Promise<string> {
   await post("/test/plan", { question, plan: reply })
   return question
 }
