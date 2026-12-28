@@ -6,7 +6,7 @@
  * React writes all of it as text, so HTML in a policy can't run.
  */
 
-import type { ReactNode } from "react"
+import type { KeyboardEvent, ReactNode } from "react"
 import type { Citation } from "./api.ts"
 
 export type Block =
@@ -55,6 +55,14 @@ export function readPolicy(text: string, shownHeading?: string): Block[] {
   return blocks
 }
 
+/** WebKit, the engine behind Safari, didn't do this by itself in our tests. */
+function scroll(event: KeyboardEvent<HTMLElement>) {
+  const step = { ArrowLeft: -40, ArrowRight: 40 }[event.key]
+  if (!step) return
+  event.preventDefault()
+  event.currentTarget.scrollBy({ left: step })
+}
+
 function show(block: Block): ReactNode {
   switch (block.kind) {
     case "heading":
@@ -65,13 +73,13 @@ function show(block: Block): ReactNode {
       return <p className="whitespace-pre-line">{block.text}</p>
     case "numbered":
       return (
-        <p className="flex gap-4">
-          <span className="min-w-8 shrink-0">{block.number}</span> <span>{block.text}</span>
+        <p className="flex">
+          <span className="min-w-10 shrink-0 pr-2 text-quiet">{block.number}</span> <span>{block.text}</span>
         </p>
       )
     case "bullets":
       return (
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-disc space-y-1 pl-10 marker:text-quiet">
           {block.items.map((item, index) => (
             <li key={index}>{item}</li>
           ))}
@@ -79,8 +87,9 @@ function show(block: Block): ReactNode {
       )
     case "table":
       return (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
+        // Named and in the Tab order, so that a wide table can be scrolled with a keyboard.
+        <div role="group" aria-label="Table" tabIndex={0} onKeyDown={scroll} className="overflow-x-auto">
+          <table className="w-full text-left text-[15px] wrap-normal [&_td]:border-t [&_td]:border-line [&_td]:py-2 [&_td]:pr-4 [&_td]:align-top [&_th]:py-2 [&_th]:pr-4 [&_th]:align-bottom [&_th]:font-semibold">
             {block.head && (
               <thead>
                 <tr>

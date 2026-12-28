@@ -22,12 +22,12 @@ From T3 on, every task also runs these **page checks** on each view it adds, in 
   - **Covers:** R1, R2, R3, R6, R12, R13, R14
   - **Test:** typing with Enter, the button and an example each send exactly one request, and repeated presses during an answer send none. Lengths of 0, 500 and 501, with spaces and emoji, agree with the API's rule in a shared list that Python also checks. Typing works while the health check has no reply. "Ready" appears within 2.5 seconds of the backend being ready and never without its reply. "Waking up" doesn't appear if the reply comes within half a second, and the page gives up after the limit. The label equals the API's. The page checks pass.
 
-- [ ] **T4. Answer view**
+- [x] **T4. Answer view**
   - **Do:** write the answer view: working state, claims with citations, the three outcomes and the warning (02, 03, 05, 08). Citations don't open yet.
   - **Covers:** R3, R4, R5, R6, R9, R13, R14
   - **Test:** each outcome shows the API's exact text, and "not covered" shows no citation. The claims at the end equal the finished answer's. A citation from an old policy says "Superseded". A second question sends only itself, and the first answer is gone. The start and end of an answer are announced to screen readers. The page checks pass.
 
-- [ ] **T5. Source panel**
+- [x] **T5. Source panel**
   - **Do:** write the panel: beside the answer on a computer, over it on a phone (03, 09).
   - **Covers:** R7, R8, R9, R11, R13, R14
   - **Test:** every citation opens with one click, and each field equals the API's reply. Closing returns to the citation that opened it, with the answer in place. A wide table scrolls inside the panel only. An old policy says "Superseded". If the section can't be fetched, the panel offers to try again and the answer stays. The page checks pass with the panel open.

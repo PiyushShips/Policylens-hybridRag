@@ -7,7 +7,7 @@ import { join, resolve } from "node:path"
 import { createServer as createVite, preview } from "vite"
 import samples from "../samples.json" with { type: "json" }
 import { start } from "../fake-backend.ts"
-import { ask } from "./helpers.ts"
+import { ask, isFinished } from "./helpers.ts"
 
 const ROOT = resolve(import.meta.dirname, "../../..")
 const KEY = "sk-made-up-1234567890"
@@ -45,7 +45,7 @@ for (const name of ["one", "another"]) {
       await page.goto(address)
       await expect(page.getByRole("status")).toHaveText("Ready")
       await ask(page, "Which backend is this?")
-      await expect(page.getByTestId("step")).toHaveText("finished")
+      await isFinished(page)
       expect([...called].sort()).toEqual([backend, address].sort())
     } finally {
       await site.close()

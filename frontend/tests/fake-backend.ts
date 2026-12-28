@@ -14,6 +14,20 @@ export type Plan = { status?: number; body?: unknown; steps?: Step[] }
 
 export const written = (name: string, details: unknown) => `event: ${name}\ndata: ${JSON.stringify(details)}\n\n`
 
+/** Every section in the made-up answers. Section 2 has a wide table, and section 3 is old and long. */
+const words = (count: number) => Array.from({ length: count }, (_, index) => `word${index}`).join(" ")
+export const sources = Object.fromEntries(
+  samples.answers.answered.sections.map(({ rank, score: _, ...citation }) => {
+    const text: Record<number, string> = {
+      1: samples.source.text,
+      2: `2. Rule 2\n\n2.1 See the table.\n\n|Type|Limit|Approval|Payment|\n|---|---|---|---|\n|Accommodation|GBP 140|International|Reimbursement|\n|Entertainment|||Documentation|`,
+      3: Array.from({ length: 30 }, (_, index) => `3.${index + 1} ${words(20)}`).join("\n\n"),
+    }
+    const dates = rank === 3 ? { version: "1.0", effective_date: "2023-11-30" } : { version: "2.1", effective_date: "2026-01-01" }
+    return [citation.chunk_id, { ...samples.source, ...citation, ...dates, text: text[rank] ?? `${rank}.1 This is made-up rule ${rank}.` }]
+  }),
+)
+
 export function start(port: number) {
   const plans = new Map<string, Plan>()
   const gates = new Map<string, { open: Promise<void>; go: () => void }>()
@@ -43,7 +57,8 @@ export function start(port: number) {
     const path = decodeURIComponent(new URL(request.url!, BACKEND).pathname)
 
     if (path === "/api/health") return json(200, samples.health.ready.body)
-    if (path === `/api/sources/${samples.source.chunk_id}`) return json(200, samples.source)
+    const source = sources[path.replace("/api/sources/", "")]
+    if (source) return json(200, source)
     if (path.startsWith("/api/sources/")) return json(404, samples.refusals.not_found.body)
     if (path === "/test/asked") return json(200, asked)
     if (path === "/test/plan") {

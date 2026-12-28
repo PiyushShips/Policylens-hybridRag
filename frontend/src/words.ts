@@ -18,3 +18,26 @@ const ENDS = new RegExp(`^${SPACE}|${SPACE}$`, "g")
 
 /** How long the backend finds a question. An emoji can be one character here and two in JavaScript. */
 export const lengthOf = (question: string) => [...question.replace(ENDS, "")].length
+
+/** A citation as a visitor reads it: "Expenses and Travel, section 6" or "Remote Work, Appendix A". */
+export function nameOf({ title, section }: { title: string; section: string }): string {
+  return `${title.replace(/ Policy$/, "")}, ${/^\d/.test(section) ? `section ${section}` : section}`
+}
+
+/** "Page 2", or "Pages 2 to 3". */
+export const pagesOf = ({ first_page, last_page }: { first_page: number; last_page: number }) =>
+  first_page === last_page ? `Page ${first_page}` : `Pages ${first_page} to ${last_page}`
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+/** "2026-01-01" as "1 Jan 2026". Anything else, such as "unknown", stays as it is. */
+export function dateOf(date: string): string {
+  const [, year, month, day] = /^(\d{4})-(\d\d)-(\d\d)$/.exec(date) ?? []
+  const name = MONTHS[Number(month) - 1]
+  return name ? `${Number(day)} ${name} ${year}` : date
+}
+
+/** What a screen reader says when an answer starts and ends. */
+export const STARTED = "Looking for an answer."
+export const finishedText = (points: number, message: string | null) =>
+  [points && `Answer ready, with ${points} ${points === 1 ? "point" : "points"}.`, message].filter(Boolean).join(" ")

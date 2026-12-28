@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { LOST, NO_ENDING, UNKNOWN, ask, getSource, isReady, readEvents, type VisitEvent } from "../../src/api.ts"
+import { LOST, NO_ENDING, NO_SOURCE, UNKNOWN, ask, getSource, isReady, readEvents, type VisitEvent } from "../../src/api.ts"
 import { IDLE, next, type Visit } from "../../src/visit.ts"
 import samples from "../samples.json"
 
@@ -161,6 +161,6 @@ describe("health and sources", () => {
     reply(() => Response.json(samples.refusals.not_found.body, { status: 404 }))
     await expect(getSource("no")).rejects.toEqual(samples.refusals.not_found.body)
     vi.stubGlobal("fetch", async () => Promise.reject(new TypeError("Failed to fetch")))
-    await expect(getSource("no")).rejects.toEqual(LOST)
+    await expect(getSource("no")).rejects.toEqual(NO_SOURCE)
   })
 })

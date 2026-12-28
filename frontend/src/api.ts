@@ -6,8 +6,8 @@ const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replac
 /** The backend gives an answer or an error within 30 seconds. After this, none is coming. */
 const MOST_SECONDS = 35
 
-/** One health check. Shorter than waking up takes, so that checks left hanging don't pile up. */
-const HEALTH_SECONDS = 10
+/** For a health check or a section. Shorter than waking up takes, so that checks left hanging don't pile up. */
+const SHORT_SECONDS = 10
 
 export type Status = "current" | "superseded"
 
@@ -86,6 +86,10 @@ export const NO_ENDING: Problem = {
   code: "no_ending",
   message: "PolicyLens didn't finish this answer in time. Please try again.",
 }
+export const NO_SOURCE: Problem = {
+  code: "no_source",
+  message: "This section couldn't be opened. Please try again.",
+}
 export const UNKNOWN: Problem = {
   code: "unknown",
   message: "Something went wrong. Please try again in a minute.",
@@ -154,7 +158,7 @@ export async function ask(question: string, send: (event: VisitEvent) => void, s
 /** True only if the backend itself says "ready". */
 export async function isReady(): Promise<boolean> {
   try {
-    const response = await fetch(`${API_URL}/api/health`, { signal: AbortSignal.timeout(HEALTH_SECONDS * 1000) })
+    const response = await fetch(`${API_URL}/api/health`, { signal: AbortSignal.timeout(SHORT_SECONDS * 1000) })
     return response.ok && (await response.json()).status === "ready"
   } catch {
     return false
@@ -163,12 +167,14 @@ export async function isReady(): Promise<boolean> {
 
 /** The section behind a citation. Throws a Problem if it can't be fetched. */
 export async function getSource(chunkId: string): Promise<Source> {
-  let response: Response
+  let problem = NO_SOURCE
   try {
-    response = await fetch(`${API_URL}/api/sources/${encodeURIComponent(chunkId)}`)
+    const signal = AbortSignal.timeout(SHORT_SECONDS * 1000)
+    const response = await fetch(`${API_URL}/api/sources/${encodeURIComponent(chunkId)}`, { signal })
+    if (response.ok) return await response.json()
+    problem = await readProblem(response)
   } catch {
-    throw LOST
+    // Not reached, too slow or unreadable: the same message for all of them.
   }
-  if (!response.ok) throw await readProblem(response)
-  return response.json()
+  throw problem
 }

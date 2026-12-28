@@ -13,6 +13,10 @@
   --color-good: #1f8a3b;
   --color-wait: #b25000;
   --color-bad: #b3261e;
+  --color-now: #e9f5ec;
+  --color-now-ink: #1a6b2e;
+  --color-old: #fdf0e6;
+  --color-old-ink: #a33d00;
 }
 
 @layer base {
@@ -21,6 +25,10 @@
   }
   button:not(:disabled) {
     @apply cursor-pointer;
+  }
+  /* The answer stays still behind a panel that covers it. */
+  html:has(dialog:modal) {
+    overflow: hidden;
   }
   :focus-visible {
     outline: 3px solid var(--color-link);

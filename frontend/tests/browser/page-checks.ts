@@ -30,11 +30,15 @@ function layoutProblems(): string[] {
     for (const box of range.getClientRects()) {
       if (box.width < 1) continue
       if (!scrolls && (box.left < -0.5 || box.right > innerWidth + 0.5)) problems.push(`outside the window: ${text}`)
+      // Lines of a long section that are scrolled out of sight inside the panel.
+      const panel = element.closest("dialog")?.getBoundingClientRect()
+      if (panel && (box.bottom > panel.bottom || box.top < panel.top)) continue
       if (!scrolls) texts.push({ text, box, element })
     }
     for (let parent: Element | null = element; parent && parent !== document.body; parent = parent.parentElement) {
       const style = getComputedStyle(parent)
-      const cut = parent.scrollWidth > parent.clientWidth + 1 && ["hidden", "clip"].includes(style.overflowX)
+      // Only a table may scroll sideways, inside its own area.
+      const cut = parent.scrollWidth > parent.clientWidth + 1 && style.overflowX !== "visible" && !parent.matches(".overflow-x-auto")
       if (cut) problems.push(`cut off: ${text}`)
     }
   }
@@ -58,6 +62,7 @@ export async function checkPage(page: Page, name: string) {
   const browser = page.context().browser()!.browserType().name()
   for (const size of SIZES) {
     await page.setViewportSize(size)
+    await page.waitForTimeout(100) // the panel moves beside or over the answer
     expect(await page.evaluate(layoutProblems), `${name} at ${size.width}`).toEqual([])
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

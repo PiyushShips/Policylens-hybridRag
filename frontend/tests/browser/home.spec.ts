@@ -3,7 +3,7 @@ import { gzipSync } from "node:zlib"
 import { EXAMPLES, LABEL } from "../../src/words.ts"
 import samples from "../samples.json" with { type: "json" }
 import { written } from "../fake-backend.ts"
-import { plan, timesAsked } from "./helpers.ts"
+import { claims, isFinished, isWorking, plan, timesAsked } from "./helpers.ts"
 import { checkPage, reaction } from "./page-checks.ts"
 
 const box = (page: Page) => page.getByLabel("Your question")
@@ -45,7 +45,7 @@ test.describe("asking", () => {
         element.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true, repeat }))
       press(), press(true), press(), press()
     })
-    await expect(page.getByTestId("step")).toHaveText("working")
+    await isWorking(page)
     await page.keyboard.press("Enter")
     await page.waitForTimeout(200)
     expect(sent).toEqual([question])
@@ -59,7 +59,7 @@ test.describe("asking", () => {
     const question = await plan(never)
     await box(page).fill(question)
     await button(page).evaluate((element: HTMLElement) => (element.click(), element.click(), element.click()))
-    await expect(page.getByTestId("step")).toHaveText("working")
+    await isWorking(page)
     await expect(button(page)).toHaveCount(0)
     await page.waitForTimeout(200)
     expect(sent).toEqual([question])
@@ -71,7 +71,7 @@ test.describe("asking", () => {
       await page.goto("/")
       await expect(status(page)).toHaveText("Ready")
       await example(page, one).evaluate((element: HTMLElement) => (element.click(), element.click()))
-      await expect(page.getByTestId("step")).toHaveText("finished")
+      await isFinished(page)
       expect(sent.splice(0)).toEqual([one])
     }
   })
@@ -83,12 +83,12 @@ test.describe("asking", () => {
     const [first, second] = [await plan({ steps: [{ send: written("answer", samples.answers.answered) }] }), await plan(never)]
     await box(page).fill(first)
     await page.keyboard.press("Enter")
-    await expect(page.getByTestId("step")).toHaveText("finished")
+    await isFinished(page)
     await expect(box(page)).toHaveValue("")
     await box(page).fill(second)
     await page.keyboard.press("Enter")
     await expect.poll(() => sent).toEqual([first, second])
-    await expect(page.getByRole("listitem")).toHaveCount(0)
+    await expect(claims(page)).toHaveCount(0)
   })
 
   test("Shift with Enter starts a new line, and Enter while picking a word sends nothing", async ({ page }) => {
@@ -181,6 +181,7 @@ test.describe("ready status", () => {
     let checks = 0
     await health(page, () => (checks++, ready ? "ready" : "refuse"))
     await page.goto("/")
+    await expect.poll(() => checks).toBe(1) // the page's own 2 minutes have started
     await page.clock.runFor(119_000)
     await expect(status(page)).toHaveText("Waking up")
     await page.clock.runFor(1_500)
@@ -215,8 +216,10 @@ test.describe("page checks", () => {
 
   test("home when the backend can't be reached", async ({ page }) => {
     await page.clock.install()
-    await health(page, () => "refuse")
+    let checks = 0
+    await health(page, () => (checks++, "refuse"))
     await page.goto("/")
+    await expect.poll(() => checks).toBe(1)
     await page.clock.runFor(121_000)
     await expect(status(page)).toHaveText("Can't be reached")
     await checkPage(page, "home-unreachable")
