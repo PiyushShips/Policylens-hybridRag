@@ -1,0 +1,661 @@
+{
+  "about": "Made-up replies for the page tests. tests/ui/test_samples.py checks that the real API has the same fields, codes and texts.",
+  "claims": [
+    {
+      "text": "You can claim up to £40 a day 🍽️ for meals.",
+      "chunk_ids": [
+        "HR-90:1:1",
+        "HR-90:2:1"
+      ],
+      "citations": [
+        {
+          "chunk_id": "HR-90:1:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "1",
+          "heading": "Rule 1",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "chunk_id": "HR-90:2:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "2",
+          "heading": "Rule 2",
+          "first_page": 2,
+          "last_page": 3,
+          "status": "current"
+        }
+      ]
+    },
+    {
+      "text": "The older version said £30.",
+      "chunk_ids": [
+        "HR-90-OLD:3:1"
+      ],
+      "citations": [
+        {
+          "chunk_id": "HR-90-OLD:3:1",
+          "doc_id": "HR-90-OLD",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "3",
+          "heading": "Rule 3",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "superseded"
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "answered": {
+      "outcome": "answered",
+      "claims": [
+        {
+          "text": "You can claim up to £40 a day 🍽️ for meals.",
+          "chunk_ids": [
+            "HR-90:1:1",
+            "HR-90:2:1"
+          ]
+        },
+        {
+          "text": "The older version said £30.",
+          "chunk_ids": [
+            "HR-90-OLD:3:1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "chunk_id": "HR-90:1:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "1",
+          "heading": "Rule 1",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "chunk_id": "HR-90:2:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "2",
+          "heading": "Rule 2",
+          "first_page": 2,
+          "last_page": 3,
+          "status": "current"
+        },
+        {
+          "chunk_id": "HR-90-OLD:3:1",
+          "doc_id": "HR-90-OLD",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "3",
+          "heading": "Rule 3",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "superseded"
+        }
+      ],
+      "missing": null,
+      "sections_used": [
+        "HR-90:1:1",
+        "HR-90:2:1",
+        "HR-90-OLD:3:1",
+        "HR-90:4:1",
+        "HR-90:5:1",
+        "HR-90:6:1",
+        "HR-90:7:1",
+        "HR-90:8:1"
+      ],
+      "usage": {
+        "input_tokens": 2100,
+        "output_tokens": 90,
+        "cost_usd": 0.00026,
+        "attempts": 1,
+        "model": "gpt-6-luna",
+        "seconds": 0.79
+      },
+      "message": null,
+      "sections": [
+        {
+          "rank": 1,
+          "score": 0.66783,
+          "chunk_id": "HR-90:1:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "1",
+          "heading": "Rule 1",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 2,
+          "score": 0.63566,
+          "chunk_id": "HR-90:2:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "2",
+          "heading": "Rule 2",
+          "first_page": 2,
+          "last_page": 3,
+          "status": "current"
+        },
+        {
+          "rank": 3,
+          "score": 0.60349,
+          "chunk_id": "HR-90-OLD:3:1",
+          "doc_id": "HR-90-OLD",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "3",
+          "heading": "Rule 3",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "superseded"
+        },
+        {
+          "rank": 4,
+          "score": 0.57132,
+          "chunk_id": "HR-90:4:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "4",
+          "heading": "Rule 4",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 5,
+          "score": 0.53915,
+          "chunk_id": "HR-90:5:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "5",
+          "heading": "Rule 5",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 6,
+          "score": 0.50698,
+          "chunk_id": "HR-90:6:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "6",
+          "heading": "Rule 6",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 7,
+          "score": 0.47481,
+          "chunk_id": "HR-90:7:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "7",
+          "heading": "Rule 7",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 8,
+          "score": 0.44264,
+          "chunk_id": "HR-90:8:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "8",
+          "heading": "Rule 8",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        }
+      ],
+      "label": "Synthetic policies for a fictional company. Not real HR, legal or security advice.",
+      "warning": "This answer may leave out a rule or exception. Check the policy before you act."
+    },
+    "partly answered": {
+      "outcome": "partly answered",
+      "claims": [
+        {
+          "text": "You can claim up to £40 a day 🍽️ for meals.",
+          "chunk_ids": [
+            "HR-90:1:1",
+            "HR-90:2:1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "chunk_id": "HR-90:1:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "1",
+          "heading": "Rule 1",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "chunk_id": "HR-90:2:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "2",
+          "heading": "Rule 2",
+          "first_page": 2,
+          "last_page": 3,
+          "status": "current"
+        }
+      ],
+      "missing": "Who approves it.",
+      "sections_used": [
+        "HR-90:1:1",
+        "HR-90:2:1",
+        "HR-90-OLD:3:1",
+        "HR-90:4:1",
+        "HR-90:5:1",
+        "HR-90:6:1",
+        "HR-90:7:1",
+        "HR-90:8:1"
+      ],
+      "usage": {
+        "input_tokens": 2100,
+        "output_tokens": 90,
+        "cost_usd": 0.00026,
+        "attempts": 1,
+        "model": "gpt-6-luna",
+        "seconds": 0.79
+      },
+      "message": "I didn't find this part: Who approves it. The policies may still have a rule about it.",
+      "sections": [
+        {
+          "rank": 1,
+          "score": 0.66783,
+          "chunk_id": "HR-90:1:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "1",
+          "heading": "Rule 1",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 2,
+          "score": 0.63566,
+          "chunk_id": "HR-90:2:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "2",
+          "heading": "Rule 2",
+          "first_page": 2,
+          "last_page": 3,
+          "status": "current"
+        },
+        {
+          "rank": 3,
+          "score": 0.60349,
+          "chunk_id": "HR-90-OLD:3:1",
+          "doc_id": "HR-90-OLD",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "3",
+          "heading": "Rule 3",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "superseded"
+        },
+        {
+          "rank": 4,
+          "score": 0.57132,
+          "chunk_id": "HR-90:4:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "4",
+          "heading": "Rule 4",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 5,
+          "score": 0.53915,
+          "chunk_id": "HR-90:5:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "5",
+          "heading": "Rule 5",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 6,
+          "score": 0.50698,
+          "chunk_id": "HR-90:6:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "6",
+          "heading": "Rule 6",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 7,
+          "score": 0.47481,
+          "chunk_id": "HR-90:7:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "7",
+          "heading": "Rule 7",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 8,
+          "score": 0.44264,
+          "chunk_id": "HR-90:8:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "8",
+          "heading": "Rule 8",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        }
+      ],
+      "label": "Synthetic policies for a fictional company. Not real HR, legal or security advice.",
+      "warning": "This answer may leave out a rule or exception. Check the policy before you act."
+    },
+    "not covered": {
+      "outcome": "not covered",
+      "claims": [],
+      "citations": [],
+      "missing": "Whether giraffes are allowed.",
+      "sections_used": [
+        "HR-90:1:1",
+        "HR-90:2:1",
+        "HR-90-OLD:3:1",
+        "HR-90:4:1",
+        "HR-90:5:1",
+        "HR-90:6:1",
+        "HR-90:7:1",
+        "HR-90:8:1"
+      ],
+      "usage": {
+        "input_tokens": 2100,
+        "output_tokens": 90,
+        "cost_usd": 0.00026,
+        "attempts": 1,
+        "model": "gpt-6-luna",
+        "seconds": 0.79
+      },
+      "message": "I don't know. I didn't find an answer in the policy documents.",
+      "sections": [
+        {
+          "rank": 1,
+          "score": 0.66783,
+          "chunk_id": "HR-90:1:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "1",
+          "heading": "Rule 1",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 2,
+          "score": 0.63566,
+          "chunk_id": "HR-90:2:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "2",
+          "heading": "Rule 2",
+          "first_page": 2,
+          "last_page": 3,
+          "status": "current"
+        },
+        {
+          "rank": 3,
+          "score": 0.60349,
+          "chunk_id": "HR-90-OLD:3:1",
+          "doc_id": "HR-90-OLD",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "3",
+          "heading": "Rule 3",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "superseded"
+        },
+        {
+          "rank": 4,
+          "score": 0.57132,
+          "chunk_id": "HR-90:4:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "4",
+          "heading": "Rule 4",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 5,
+          "score": 0.53915,
+          "chunk_id": "HR-90:5:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "5",
+          "heading": "Rule 5",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 6,
+          "score": 0.50698,
+          "chunk_id": "HR-90:6:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "6",
+          "heading": "Rule 6",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 7,
+          "score": 0.47481,
+          "chunk_id": "HR-90:7:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "7",
+          "heading": "Rule 7",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        },
+        {
+          "rank": 8,
+          "score": 0.44264,
+          "chunk_id": "HR-90:8:1",
+          "doc_id": "HR-90",
+          "title": "Made-up Policy",
+          "chapter": "none",
+          "section": "8",
+          "heading": "Rule 8",
+          "first_page": 1,
+          "last_page": 1,
+          "status": "current"
+        }
+      ],
+      "label": "Synthetic policies for a fictional company. Not real HR, legal or security advice.",
+      "warning": "This answer may leave out a rule or exception. Check the policy before you act."
+    }
+  },
+  "stream_errors": {
+    "too_slow": {
+      "code": "too_slow",
+      "message": "This answer took too long. Please try again."
+    },
+    "failed": {
+      "code": "failed",
+      "message": "Something went wrong, so there is no answer. Please try again in a minute."
+    },
+    "cost_per_day": {
+      "code": "cost_per_day",
+      "message": "The app has reached its spending limit for today. Please try again in about 9 hours."
+    }
+  },
+  "refusals": {
+    "question_length": {
+      "status": 422,
+      "body": {
+        "code": "question_length",
+        "message": "Your question is 540 characters long. Please shorten it to 500 or fewer.",
+        "retry_after": null
+      }
+    },
+    "bad_request": {
+      "status": 422,
+      "body": {
+        "code": "bad_request",
+        "message": "Please send one question of up to 500 characters.",
+        "retry_after": null
+      }
+    },
+    "not_allowed": {
+      "status": 403,
+      "body": {
+        "code": "not_allowed",
+        "message": "This web page isn't allowed to use PolicyLens.",
+        "retry_after": null
+      }
+    },
+    "visitor_per_minute": {
+      "status": 429,
+      "body": {
+        "code": "visitor_per_minute",
+        "message": "You've reached the limit of 5 questions a minute. Please try again in 42 seconds.",
+        "retry_after": 42
+      }
+    },
+    "visitor_per_day": {
+      "status": 429,
+      "body": {
+        "code": "visitor_per_day",
+        "message": "You've reached the limit of 30 questions a day. Please try again in about 9 hours.",
+        "retry_after": 32400
+      }
+    },
+    "everyone_per_day": {
+      "status": 429,
+      "body": {
+        "code": "everyone_per_day",
+        "message": "The app has answered all the questions it can today. Please try again in about 9 hours.",
+        "retry_after": 32400
+      }
+    },
+    "cost_per_day": {
+      "status": 429,
+      "body": {
+        "code": "cost_per_day",
+        "message": "The app has reached its spending limit for today. Please try again in about 9 hours.",
+        "retry_after": 32400
+      }
+    },
+    "at_once": {
+      "status": 503,
+      "body": {
+        "code": "at_once",
+        "message": "The app is busy with other questions. Please try again in 5 seconds.",
+        "retry_after": 5
+      }
+    },
+    "not_ready": {
+      "status": 503,
+      "body": {
+        "code": "not_ready",
+        "message": "PolicyLens isn't ready. Please try again in a few minutes.",
+        "retry_after": null
+      }
+    },
+    "not_found": {
+      "status": 404,
+      "body": {
+        "code": "not_found",
+        "message": "That section isn't in these policies.",
+        "retry_after": null
+      }
+    }
+  },
+  "source": {
+    "chunk_id": "HR-90:1:1",
+    "doc_id": "HR-90",
+    "title": "Made-up Policy",
+    "chapter": "none",
+    "section": "1",
+    "heading": "Rule 1",
+    "first_page": 1,
+    "last_page": 1,
+    "status": "current",
+    "set": 1,
+    "doc_number": "HR-90",
+    "version": "1.0",
+    "effective_date": "2026-01-01",
+    "text": "1. Rule 1\n\n1.1 You can claim up to £40 a day for meals."
+  },
+  "health": {
+    "ready": {
+      "status": 200,
+      "body": {
+        "status": "ready"
+      }
+    },
+    "not ready": {
+      "status": 503,
+      "body": {
+        "status": "not ready"
+      }
+    }
+  }
+}

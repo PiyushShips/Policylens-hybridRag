@@ -57,3 +57,7 @@ data/grading/
 # GSA PDFs that aren't cleared for publishing (000-corpus, R15; see data/gsa/sources.csv)
 data/gsa/gsa-access-control.pdf
 data/gsa/gsa-identification-authentication.pdf
+
+# Playwright reports
+frontend/test-results/
+frontend/playwright-report/

@@ -26,6 +26,7 @@ Final draft, locked 2026-12-19. This is the single source of truth and replaces 
 | Answer model | OpenAI `gpt-6-luna` |
 | Evaluation | pytest, own test questions, `gpt-6-luna` as judge (changed from `gpt-6.1-terra` on 2026-12-23 to cut cost; see `specs/005-answers/spec.md`, decision 6) |
 | Version control and tests | GitHub, GitHub Actions |
+| Page tests, test only | `vitest`, `@playwright/test` and `@axe-core/playwright` (added 2026-12-28) |
 | Development | Claude Code, spec-driven, plain Markdown specs |
 
 **Deferred to their own specs:** tracing (Langfuse Hobby).
@@ -156,7 +157,7 @@ Built in number order, except 008 and 009. The quality comparison in 008 runs af
 | 004-hybrid | Qdrant vector + BM25, same chunks, embeddings and questions | "After" results saved and compared, better or not |
 | 005-answers | Cited answers, and "I don't know" when not covered | Faithfulness, citation, refusal and cost results saved and compared with the targets |
 | 006-api | Streaming chat, source lookup, health check, usage limits | Memory on the laptop is 450 MB or less (checked early); API tests pass; latency and cost on the laptop logged over 100+ requests |
-| 007-react-ui | Chat, clickable citations, "How it was retrieved" view | A visitor can ask a question and open its source |
+| 007-react-ui | A page for asking one question at a time (changed 2026-12-28 from "Chat"), clickable citations, "How it was retrieved" view | A visitor can ask a question and open its source |
 | 008-reranker | Compare vector search alone, with FlashRank and with Cohere on the same questions | Quality and added delay saved for all three; go-live decision recorded with evidence |
 | 009-complete-answers | Answers that include everything the person needs, and never suggest there is no rule when one wasn't found | Before and after saved on the same new questions and compared with the targets; which version the app uses is recorded with evidence |
 | 010-deployment | Choose the host, put the app online | Host choice recorded with evidence; memory fits the host; no Set 2 files online; p95 latency and cost logged over 100+ requests to the deployed app; wake-up time reported separately, if the host sleeps |
