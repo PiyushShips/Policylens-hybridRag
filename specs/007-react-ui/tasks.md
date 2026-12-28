@@ -47,7 +47,7 @@ From T3 on, every task also runs these **page checks** on each view it adds, in 
   - **Covers:** R19
   - **Test:** both jobs pass on GitHub, with skipped tests listed by name. A page test broken on purpose, on a separate branch that the user pushes, makes the run fail. The branch isn't merged.
 
-- [ ] **T9. Ten real questions, and the report (paid)**
+- [x] **T9. Ten real questions, and the report (paid)**
   - **Do:** write `visit.py`. It starts the real backend and the built page, asks the 10 questions in a real browser, and opens every citation. Show the user the 10 questions first. Test it with a fake OpenAI, then the user commits before the run. Then write `report.md` and update `CLAUDE.md` and the README's status table.
   - **Covers:** R13, R18
   - **Test:** none of the 10 questions is in a test set. The file has 10 entries with no missing field, comes from committed code and holds no key. In all 10, the page shows what the API sent and every citation opens. The page adds 100 milliseconds or less in the slowest. The spending stop works in a test, and the cost is in `spending.json`. The report shows each metric next to its target. All Python and page tests pass. The user compares the page with the 9 mockups and accepts it.

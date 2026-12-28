@@ -164,7 +164,7 @@ Approved by the user on 2026-12-28, following the recommendations in the draft.
 
 ## Done when
 
-- [ ] Every check in R1-R19 passes
-- [ ] On the laptop, a visitor can ask a question and open its source
-- [ ] The results of R18 and the metrics are saved from committed code
-- [ ] The user has compared the page with the mockups and accepted it
+- [x] Every check in R1-R19 passes
+- [x] On the laptop, a visitor can ask a question and open its source
+- [x] The results of R18 and the metrics are saved from committed code
+- [x] The user has compared the page with the mockups and accepted it

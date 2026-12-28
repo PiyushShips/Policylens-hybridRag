@@ -6,7 +6,7 @@ PolicyLens answers questions about HR and IT security policies. It cites the pol
 
 ## Status
 
-In progress. Search, written answers and the API are built and measured on a laptop. The web app comes next, so there is no live demo yet.
+In progress. Search, written answers, the API and the web page are built and measured on a laptop. Nothing is online yet, so there is no live demo.
 
 | Step | State |
 |---|---|
@@ -18,9 +18,9 @@ In progress. Search, written answers and the API are built and measured on a lap
 | Cited answers and "I don't know" | Done |
 | More complete answers experiment | Done, not used |
 | API | Done, runs on a laptop |
-| Web app | Next |
+| Web app | [Done](eval/results/007-react-ui/report.md), runs on a laptop |
 | Reranker test | Planned |
-| Putting the app online | Planned |
+| Putting the app online | Next |
 
 ## Results
 
@@ -122,7 +122,7 @@ policy PDFs -> pymupdf4llm -> section chunks -> OpenAI embeddings -> Qdrant Edge
 question -> usage limits -> top 8 sections -> gpt-6-luna -> citations checked -> answer with sources
 ```
 
-Built with Python, LangChain, OpenAI `text-embedding-3-small`, OpenAI `gpt-6-luna`, FastAPI, Chroma for the baseline and Qdrant Edge for the app. The React web app comes next.
+Built with Python, LangChain, OpenAI `text-embedding-3-small`, OpenAI `gpt-6-luna`, FastAPI, Chroma for the baseline and Qdrant Edge for the app. The page is built with React, Vite, TypeScript and Tailwind.
 
 The API uses only the synthetic policies. It limits how much each visitor can ask and what it can spend in a day. GitHub Actions runs the free tests on every push.
 
