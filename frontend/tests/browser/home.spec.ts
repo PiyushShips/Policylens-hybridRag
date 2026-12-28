@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 import { gzipSync } from "node:zlib"
 import { EXAMPLES, LABEL } from "../../src/words.ts"
+import { keep } from "../measured.ts"
 import samples from "../samples.json" with { type: "json" }
 import { written } from "../fake-backend.ts"
 import { claims, isFinished, isWorking, plan, timesAsked } from "./helpers.ts"
@@ -247,6 +248,7 @@ test.describe("page checks", () => {
     await expect.poll(() => Object.keys(sizes).length).toBeGreaterThan(2)
     expect(Object.keys(sizes).filter((url) => !url.startsWith(baseURL!))).toEqual([])
     const total = Object.values(sizes).reduce((sum, size) => sum + size, 0)
+    keep("first_view_bytes", total)
     console.log(`first view: ${(total / 1000).toFixed(1)} KB compressed`)
     expect(total).toBeLessThanOrEqual(300_000)
   })

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, type Locator, type Page } from "@playwright/test"
+import { keep } from "../measured.ts"
 
 const SIZES = [
   { width: 320, height: 640 },
@@ -68,6 +69,7 @@ export async function checkPage(page: Page, name: string) {
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze()
     const found = violations.map((one) => `${one.id}: ${one.nodes.map((node) => node.html).join(" ")}`)
+    keep("accessibility_failures", found.length)
     expect(found, `${name} at ${size.width}`).toEqual([])
     await page.screenshot({ path: `build/screens/${name}-${size.width}-${browser}.png` })
   }
@@ -91,5 +93,7 @@ export async function reaction(page: Page, target: Locator, act: () => Promise<v
     })
   })
   await act()
-  return page.evaluate(() => (window as unknown as { reaction: Promise<number> }).reaction)
+  const time = await page.evaluate(() => (window as unknown as { reaction: Promise<number> }).reaction)
+  keep("reaction_ms", time)
+  return time
 }
